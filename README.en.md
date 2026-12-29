@@ -14,6 +14,7 @@ Fullsee is a free iPhone app for full-screen previews and debugging of Web Demos
 
 | What do you want to do? | Reference |
 | --- | --- |
+| Pair a device, save without opening, or diagnose an unresponsive button | [Walkthrough and examples](./Guide.en.md) |
 | Connect an agent, deploy or update a project, inspect screenshots, elements, errors, network requests and live logs | [Fullsee operations and API for AI agents](./Fullsee.en.md) |
 | Save images to Photos, generate PDFs, recognize text, read aloud, record audio, schedule reminders or use SQLite | [Built-in Capacitor plugins, JavaScript examples and browser support](./Capacitor.en.md) |
 
@@ -43,9 +44,7 @@ With **AI Connection**, your desktop agent can install a single HTML file or a w
 
 1. Tap the AI connection status at the top right of the Fullsee home screen. Turn on **Allow computer connections**. Keep this screen open during pairing and allow local network access if prompted.
 2. Use the same Wi-Fi network on both devices. A nearby Mac can also connect directly to an iPhone or iPad over peer-to-peer Wi-Fi. Keep Wi-Fi on for both devices, even if they’re on different networks.
-3. Send the following sentence to your AI and tell it which project to install or debug.
-
-> Find `_fullsee-api._tcp` via Bonjour (LAN or Mac peer-to-peer). Follow its HTTPS home page to connect.
+3. Tap **Copy message and links**, paste into your desktop AI chat and specify the project to install or debug. If neither GitHub nor Gitee is reachable, use the [connection guide](./Guide.en.md) for direct discovery.
 
 Check the computer name and compare the eight-character codes. If they match, tap **Allow** in Fullsee and keep it in the foreground. There’s no need to install a plugin, enter an IP address or send the code back to your AI.
 
