@@ -4,7 +4,7 @@
 
 **Full-screen & offline previews**
 
-Fullsee is a free iPhone App for previewing and debugging Web Demos in full screen. Open a local HTML file, import a website as a zip, or scan a QR code to preview a public URL or a development server on your local network. Test touch controls and responsive layouts on a real phone and inspect JavaScript logs and network requests. Your saved frontend can run offline and call your own backend APIs when connected. No Fullsee account required.
+Fullsee is a free iPhone app for full-screen previews and debugging of Web Demos. Open a local HTML file, import a static website as a zip, or scan a QR code to preview a public URL or a development server on your local network. Try an AI-generated browser game, a flashcard app or a prototype on a real phone. Test touch controls in portrait and landscape, check JavaScript errors and inspect network requests. Save the page and its assets for offline demos, or connect to your own backend. No Fullsee account required.
 
 [Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS 15.0 or later
 
@@ -37,9 +37,9 @@ I hope AI helps each of us make something we love.
 
 ## Frequently asked questions
 
-### How can my AI coding assistant install a Demo on my phone?
+### How do I get an HTML project from Codex or Claude Code onto my iPhone?
 
-In versions with **AI Connection**, your desktop AI assistant can install a Demo in Fullsee, preview it and debug it. If you’re vibe coding, try asking “Update the Demo on my phone and check whether the error is gone.”
+With **AI Connection**, your desktop agent can install a single HTML file or a whole frontend zip in Fullsee. After the first pairing, you can keep vibe coding without packaging and sending files by hand. Try asking “Update that same Demo on my phone, open it and check whether the error is gone.”
 
 1. Tap the AI connection status at the top right of the Fullsee home screen. Turn on **Allow computer connections**. Keep this screen open during pairing and allow local network access if prompted.
 2. Use the same Wi-Fi network on both devices. A nearby Mac can also connect directly to an iPhone or iPad over peer-to-peer Wi-Fi. Keep Wi-Fi on for both devices, even if they’re on different networks.
@@ -61,11 +61,23 @@ If you don’t see the AI connection status at the top right, or your AI can onl
 
 Fullsee saves imported Demos on your iPhone so you can open them again later. Optional iCloud sync keeps Demos and recent previews available on devices using the same Apple Account. Fullsee does not upload your code to its servers.
 
-### Can I run a Web Demo offline if it has a backend?
+### Can I play my HTML game with my computer off? Will it remember my progress?
 
-Yes. Fullsee supports Web Demos that use your own backend. Once the frontend and all required assets are saved on your phone, a Demo that needs no server calls can run entirely offline.
+Import the game with its scripts, images and sounds. If it needs no server calls, you can play offline by reopening the same project in Fullsee. A preview URL pointing to your computer stops working when the development server shuts down.
 
-If your Demo calls server APIs, the client can still run offline. Local features such as viewing saved data or editing drafts can keep working. Features that contact the server, such as signing in, syncing or fetching the latest data, still need a network connection.
+The game needs to save progress itself. Try asking your AI assistant to “Remember my level and pick up where I left off when I reopen the game.” For a simple level number, the browser’s built-in `localStorage` is enough.
+
+### Can a Web Demo use my own backend and still work offline?
+
+Yes. Once the frontend and its assets are on the phone, local features such as reviewing saved flashcards can work offline. Signing in, syncing and fetching new data still require a connection to your server.
+
+### Can an HTML page save an image directly to Photos on iPhone?
+
+Yes. In Fullsee builds with Capacitor, a local Demo on iOS 16 or later can use `MediaSaver.savePhoto` to save a poster, flashcard or game scorecard to Photos. Ask your agent to make the same button work in a browser too.
+
+> Save the image to Photos in Fullsee. In a regular browser, let me download it or press and hold the original image to save it.
+
+[Try the single-file HTML example and browse all 25 Capacitor capabilities](./Capacitor.en.md)
 
 ### How do I preview a website in full screen before publishing it?
 
@@ -75,7 +87,7 @@ Connect your computer and iPhone to the same Wi-Fi network. Start your developme
 
 For a public website, scan its QR code or paste its URL to open it in full screen. You can skip adding each site to your Home Screen.
 
-### How do I debug a blank page or a button that won’t respond?
+### My page works on desktop. Why is it blank or unresponsive on iPhone?
 
 **Debug on your phone.** Open **Debug console** (vConsole) from the preview menu. For a blank page, check the Console logs for JavaScript errors and look for failed network requests. If a button won’t respond, inspect the HTML element, its styles and its position.
 
