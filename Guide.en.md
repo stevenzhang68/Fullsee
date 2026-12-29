@@ -2,7 +2,7 @@
 
 # Fullsee developer walkthrough · Deploy HTML and debug a Save button
 
-[About Fullsee and download](./README.en.md) · [Fullsee Skill](./fullsee-skill.en.md) · [Desktop API](./Fullsee.en.md) · [Capacitor plugins](./Capacitor.en.md)
+[About Fullsee and download](./README.en.md) · [Fullsee Skill](./fullsee-skill.en.md) · [Desktop API](./fullsee-api-for-agent.en.md) · [Capacitor plugins](./fullsee-capacitor.en.md)
 
 This walkthrough follows a page with an unresponsive Save button. Connect to an iPhone or iPad from your computer, deploy the HTML, inspect the page and verify the fix. For device setup, see the [first connection steps in the README](./README.en.md).
 
@@ -51,7 +51,7 @@ Before deployment or debugging, use `GET /v1/capabilities` to check this device,
 
 **Preview a development server.** To see live changes, send a JSON object with `url` to `POST /v1/preview`. Keep the server running and provide an address reachable from the device. Avoid `localhost` and loopback addresses.
 
-**Deploy locally for native features.** To save a poster to Photos, check `localRuntime=capacitor` and `plugins`, then use the [Capacitor catalog](./Capacitor.en.md) to implement the button. This requires a Fullsee build with the runtime on iOS or iPadOS 16 or later. Keep a download option for URL previews and regular browsers.
+**Deploy locally for native features.** To save a poster to Photos, check `localRuntime=capacitor` and `plugins`, then use the [Capacitor catalog](./fullsee-capacitor.en.md) to implement the button. This requires a Fullsee build with the runtime on iOS or iPadOS 16 or later. Keep a download option for URL previews and regular browsers.
 
 `GET /v1/projects` returns a `projects` array of local projects. `GET /v1/projects/{projectId}` returns one record. Check `projectId`, `name`, `kind`, `canUpdate` and any `entry` and `revision`. Outside the source tree, associate each device and source path with the saved project ID and revision. Update only when `canUpdate=true` and the revision matches the recorded one. Avoid overwriting manual imports, ambiguous names or conflicting revisions.
 

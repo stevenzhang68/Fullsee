@@ -71,7 +71,7 @@ HTML と必要な画像やスクリプト、音声を Fullsee に取り込めば
 
 HTML に保存ボタンを用意し、タップしたときに JavaScript から `MediaSaver.savePhoto` を呼び出します。使えるのは、Capacitor ランタイムを内蔵した Fullsee に取り込んだローカル Demo に限ります（iOS / iPadOS 16 以降）。
 
-Safari などのブラウザ向けに画像のダウンロード処理も用意すれば、同じ HTML を使えます。[「写真」への保存とダウンロードを切り替える HTML の例](./Capacitor.ja.md) をご覧ください。
+Safari などのブラウザ向けに画像のダウンロード処理も用意すれば、同じ HTML を使えます。[「写真」への保存とダウンロードを切り替える HTML の例](./fullsee-capacitor.ja.md) をご覧ください。
 
 ### 公開前の Web ページを全画面でプレビューするには？
 
@@ -89,4 +89,4 @@ Safari などのブラウザ向けに画像のダウンロード処理も用意�
 
 > 今「保存」をタップしたけど、何も起きません。原因を調べてくれますか？
 
-[開発者向けの実例](./Guide.ja.md) · [API リファレンス](./Fullsee.ja.md)
+[開発者向けの実例](./Guide.ja.md) · [API リファレンス](./fullsee-api-for-agent.ja.md)

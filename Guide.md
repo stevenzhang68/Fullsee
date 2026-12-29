@@ -2,7 +2,7 @@
 
 # Fullsee 开发者示例 · 用 API 部署 HTML 并排查按钮失灵
 
-[产品介绍与下载](./README.md) · [Fullsee Skill](./fullsee-skill.md) · [电脑端操作 API](./Fullsee.md) · [Capacitor 插件](./Capacitor.md)
+[产品介绍与下载](./README.md) · [Fullsee Skill](./fullsee-skill.md) · [电脑端操作 API](./fullsee-api-for-agent.md) · [Capacitor 插件](./fullsee-capacitor.md)
 
 以一个点了「保存」却没有反应的网页为例，演示如何从电脑连接 iPhone 或 iPad、部署 HTML、检查页面并验证修复。设备端准备见 [README 中的首次连接步骤](./README.md)。
 
@@ -51,7 +51,7 @@ require(info.service == "Fullsee" and info.protocol == 1 and info.deviceId == de
 
 **预览开发中的网页。** 只想看电脑上的最新改动时，用 `POST /v1/preview` 提交带 `url` 的 JSON。保持开发服务运行，使用手机能访问的地址，避免 `localhost` 和回环地址。
 
-**需要原生能力时选本地部署。** 如果要把海报存入相册，先核对 `localRuntime=capacitor` 和 `plugins`，再参考 [Capacitor 清单](./Capacitor.md) 为网页添加保存按钮。支持该运行时的版本要求 iOS 或 iPadOS 16 及以上。网址预览和普通浏览器保留下载图片的方式。
+**需要原生能力时选本地部署。** 如果要把海报存入相册，先核对 `localRuntime=capacitor` 和 `plugins`，再参考 [Capacitor 清单](./fullsee-capacitor.md) 为网页添加保存按钮。支持该运行时的版本要求 iOS 或 iPadOS 16 及以上。网址预览和普通浏览器保留下载图片的方式。
 
 `GET /v1/projects` 返回本地项目数组 `projects`。`GET /v1/projects/{projectId}` 返回单项。核对 `projectId`、`name`、`kind`、`canUpdate` 和可用的 `entry`、`revision`。在源码目录外按设备和源码路径保存项目 ID 与版本。仅在 `canUpdate=true` 且版本与本地记录一致时更新。重名、版本冲突或手动导入的项目不能直接覆盖。
 

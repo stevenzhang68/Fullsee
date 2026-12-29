@@ -62,7 +62,7 @@ Yes. Once the frontend and its assets are on your device, local features such as
 
 ### Can an HTML page save images directly to Photos?
 
-Yes. Ask your agent to add a **Save to Photos** button to a poster. A local Demo with Capacitor can save directly to Photos. In a regular browser, the same page can offer a download or let you press and hold the image. [Try the HTML example and browse the plugin catalog](./Capacitor.en.md)
+Yes. Ask your agent to add a **Save to Photos** button to a poster. A local Demo with Capacitor can save directly to Photos. In a regular browser, the same page can offer a download or let you press and hold the image. [Try the HTML example and browse the plugin catalog](./fullsee-capacitor.en.md)
 
 ### How do I preview a website in full screen before publishing it?
 
@@ -74,4 +74,4 @@ Connect your iPhone or iPad and computer to the same Wi-Fi network. Start your d
 
 **With a connected agent** — Keep the preview open and say, “I just tapped Save and nothing happened. Can you check why?” The agent can inspect the screenshot, logs and network requests directly.
 
-[Developer walkthrough](./Guide.en.md) · [Fullsee API reference](./Fullsee.en.md)
+[Developer walkthrough](./Guide.en.md) · [Fullsee API reference](./fullsee-api-for-agent.en.md)

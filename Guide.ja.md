@@ -2,7 +2,7 @@
 
 # Fullsee 開発者向けの実例 · HTML の転送と「保存」ボタンのデバッグ
 
-[製品紹介とダウンロード](./README.ja.md) · [Fullsee Skill](./fullsee-skill.ja.md) · [パソコン向け操作 API](./Fullsee.ja.md) · [Capacitor プラグイン](./Capacitor.ja.md)
+[製品紹介とダウンロード](./README.ja.md) · [Fullsee Skill](./fullsee-skill.ja.md) · [パソコン向け操作 API](./fullsee-api-for-agent.ja.md) · [Capacitor プラグイン](./fullsee-capacitor.ja.md)
 
 「保存」を押しても反応しないページを例に、パソコンから iPhone または iPad の Fullsee に接続し、HTML を転送して原因を調べ、修正を確認するまでの手順を紹介します。端末側の準備は [README の初回接続手順](./README.ja.md) を参照してください。
 
@@ -51,7 +51,7 @@ require(info.service == "Fullsee" and info.protocol == 1 and info.deviceId == de
 
 **開発中のページを確認する場合**　最新の変更を見るには `url` を含む JSON を `POST /v1/preview` に送ります。開発サーバーは起動したままにし、`localhost` やループバックを避けてスマホから接続できるアドレスを使います。
 
-**端末の機能を使う場合**　ローカルにデプロイします。ポスターを写真に保存するには `localRuntime=capacitor` と `plugins` を確認し、[Capacitor 一覧](./Capacitor.ja.md)を参考にボタンを実装します。対応する Fullsee と iOS または iPadOS 16 以降が必要です。URL プレビューや通常のブラウザ用にはダウンロード手段を残します。
+**端末の機能を使う場合**　ローカルにデプロイします。ポスターを写真に保存するには `localRuntime=capacitor` と `plugins` を確認し、[Capacitor 一覧](./fullsee-capacitor.ja.md)を参考にボタンを実装します。対応する Fullsee と iOS または iPadOS 16 以降が必要です。URL プレビューや通常のブラウザ用にはダウンロード手段を残します。
 
 `GET /v1/projects` はローカルの一覧を `projects` 配列で返します。`GET /v1/projects/{projectId}` は 1 件を返します。`projectId`、`name`、`kind`、`canUpdate` と、取得できた `entry`、`revision` を確認します。端末とソースのパスごとにプロジェクト ID とバージョンをソースの外に記録します。`canUpdate=true` で記録とバージョンが一致する場合のみ更新し、同名で対象が曖昧な場合や、競合、手動インポートがある場合は上書きを避けます。
 

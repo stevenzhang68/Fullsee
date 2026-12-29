@@ -62,7 +62,7 @@ Codex、Claude Code、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等
 
 ### 网页生成的图片能直接保存到相册吗？
 
-可以。你可以让 AI 给海报加一个「保存到相册」按钮。在支持 Capacitor 的本地 Demo 里直接写入相册，在普通浏览器里提供下载或长按保存。[查看可运行的 HTML 示例和内置插件清单](./Capacitor.md)
+可以。你可以让 AI 给海报加一个「保存到相册」按钮。在支持 Capacitor 的本地 Demo 里直接写入相册，在普通浏览器里提供下载或长按保存。[查看可运行的 HTML 示例和内置插件清单](./fullsee-capacitor.md)
 
 ### 怎么全屏预览还没上线的网页？
 
@@ -74,4 +74,4 @@ Codex、Claude Code、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等
 
 **直接问 AI**　已连接电脑端 AI 时，保持预览页打开，告诉它「我刚点了保存，页面没反应，帮我查一下」。AI 可以直接查看设备上的页面截图、日志和网络请求。
 
-[开发者实操示例](./Guide.md) · [Fullsee API 参考](./Fullsee.md)
+[开发者实操示例](./Guide.md) · [Fullsee API 参考](./fullsee-api-for-agent.md)

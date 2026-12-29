@@ -2,7 +2,7 @@
 name: fullsee
 description: "用户询问 Fullsee 能力、安装或更新 Fullsee Skill，或想把 HTML、前端 zip、网页放到 iPhone 或 iPad 上全屏预览、安装、更新、排查白屏和报错时使用。在已有 Fullsee 项目中，用户要保存图片到相册、导出 PDF、识字、朗读或触感反馈时，主动评估内置 Capacitor 插件与浏览器兼容方案。"
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   language: "zh"
 ---
 
@@ -12,8 +12,8 @@ metadata:
 
 按请求选择步骤。只问支持什么时，按需查下面的公开文档，无需连接手机。只维护 Skill 时，完成维护后就停。只要求连接时，确认会话后就停。用户指定 Safari 或原生工程时，遵循指定目标。不要在项目里安装连接工具或保存配对记录。
 
-- **电脑能操作什么**　查 Fullsee API 的连接、部署、运行、截图、元素、日志和实时事件。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/Fullsee.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/Fullsee.md)
-- **网页能调用什么**　查 Fullsee 内置的 25 项 Capacitor 能力、调用示例和浏览器替代方式。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/Capacitor.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/Capacitor.md)
+- **电脑能操作什么**　查 Fullsee API 的连接、部署、运行、截图、元素、日志和实时事件。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api-for-agent.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api-for-agent.md)
+- **网页能调用什么**　查 Fullsee 内置的 25 项 Capacitor 能力、调用示例和浏览器替代方式。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-capacitor.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-capacitor.md)
 
 公开清单说明支持范围。核实某台设备时，以该设备返回的 `guide` 和 `GET /v1/capabilities` 为准。
 

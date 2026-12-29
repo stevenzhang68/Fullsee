@@ -1,8 +1,8 @@
-简体中文 · [English](./Capacitor.en.md) · [日本語](./Capacitor.ja.md)
+简体中文 · [English](./fullsee-capacitor.en.md) · [日本語](./fullsee-capacitor.ja.md)
 
 # Fullsee 内置 Capacitor 插件清单与 JavaScript 用法
 
-[Fullsee 首页](./README.md) · [AI 操作与 API](./Fullsee.md) · [Fullsee Skill](./fullsee-skill.md)
+[Fullsee 首页](./README.md) · [AI 操作与 API](./fullsee-api-for-agent.md) · [Fullsee Skill](./fullsee-skill.md)
 
 用 HTML 做的海报可以直接存进 iPhone 相册，单词卡可以朗读，纸质单据可以扫描、识字再导出 PDF。**Fullsee 的本地 Web Demo 运行环境内置 Capacitor iOS 9.2.1，选用官方和社区生态中的 25 项能力**，包括 24 个原生插件和通过 JavaScript 事件实现的 Motion。下表对应这一版本。其他版本请按设备返回的清单判断。
 
