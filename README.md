@@ -6,7 +6,7 @@ English · [简体中文](./fullsee-readme.zh.md) · [日本語](./fullsee-readm
 
 Fullsee is a free app for previewing and debugging web demos in full screen on iPhone and iPad. Open a local HTML file, import a website as a zip file, or scan a QR code to preview a public site or a local development server. Try out a game, a flashcard app, or a web prototype you built with AI. Test touch controls in portrait and landscape, check JavaScript errors, and inspect network requests. No account required.
 
-You can use Fullsee on its own or tap **AI Connection** in the upper-right corner of the home screen to connect an **AI coding agent** on your computer. Your agent can install, preview, debug, and update demos for you. After the first pairing, just keep Fullsee open in the foreground so your agent can find the device and reconnect automatically.
+You can use Fullsee on its own or turn on **Allow AI connections** to let an **AI coding agent** on your computer install, preview, debug, and update web demos. After pairing, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find your device and reconnect whenever it needs to.
 
 Import the page and its assets together to give an offline demo, even with your computer turned off. Features that rely on a server, such as signing in or looking up live data, still need a network connection.
 
@@ -32,7 +32,7 @@ Once you’ve installed the [Fullsee Skill](./skills/fullsee/SKILL.md) and paire
 
 Your assistant connects automatically. If you ask it to install or update a demo, it saves the demo for you to open when you’re ready. You can also ask it to run the demo, check the logs, track down a bug, or test a fix.
 
-**First-time setup.** Tap **AI Connection** in the upper-right corner of the home screen and turn on **Allow computer connections**. Tap **Copy message and links**, paste the message into your desktop AI client, and ask it to install the skill and connect. Check that the computer name and pairing code match on both screens, then tap **Allow**. Keep Fullsee in the foreground while you work.
+**First-time setup.** Tap the AI button in the upper-right corner of the home screen and turn on **Allow AI connections**. Tap **Copy prompt**, paste it into your desktop AI client, and ask it to install the skill and connect. Leave the panel open. Check that the computer name and pairing code match on both screens, then tap **Allow**. Once paired, you can close the panel.
 
 ---
 

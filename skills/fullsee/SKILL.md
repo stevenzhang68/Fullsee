@@ -2,7 +2,7 @@
 name: fullsee
 description: "Use Fullsee when the user wants to try a web page on their phone, preview a web demo in full screen, give an offline demo, or debug a site on an iPhone or iPad. Connect to the device, install or update HTML files and zip archives, preview a development URL, and diagnose runtime issues. For Fullsee projects, suggest built-in Capacitor plugins and browser alternatives for saving to Photos, recognizing text, reading aloud, or exporting PDFs. Also use this skill to install, update, or reuse the Fullsee Skill across projects."
 metadata:
-  version: "1.2.3"
+  version: "1.2.4"
   language: "en"
 ---
 
@@ -22,7 +22,7 @@ If the user just wants you to learn how Fullsee works, read this skill and brief
 
 ## Connect to a device
 
-The AI client must be able to run local commands on the user’s computer and reach their device. For the first connection, ask the user to open Fullsee, tap **AI Connection** in the upper-right corner of the home screen, turn on **Allow computer connections**, and leave that panel open. Both devices can usually connect over the same Wi-Fi network. A nearby Mac can also use peer-to-peer Wi-Fi even if the devices are on different networks.
+The AI client must be able to run local commands on the user’s computer and reach their device. For first-time pairing, ask the user to tap the AI button in the upper-right corner of the Fullsee home screen, turn on **Allow AI connections**, and keep the panel open to check the code. After pairing, the switch can stay on and the panel can close. With Fullsee in the foreground, discover the device and verify the session as needed, even when `pairing=false`. Both devices can usually connect over the same Wi-Fi network. A nearby Mac can also use peer-to-peer Wi-Fi even if the devices are on different networks.
 
 **Find the device.** Browse for `_fullsee-api._tcp.local.` with Bonjour. Identify each device by the `id` in its TXT record. On a Mac using Network.framework, enable `includePeerToPeer` for both discovery and connection. If the target is unclear, ask the user to choose. Repeat discovery on every reconnect so the user never has to supply an IP address.
 

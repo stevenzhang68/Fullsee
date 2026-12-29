@@ -2,7 +2,7 @@
 name: fullsee
 description: "当用户想把刚写好的网页放到手机上试用，或在 iPhone、iPad 上全屏预览、离线演示和调试 Web Demo 时，用 Fullsee 连接设备、安装或更新 HTML 和前端 zip、预览开发网址、排查运行问题。在 Fullsee 项目中，用户需要保存图片到相册、识别图片文字、朗读或导出 PDF 时，主动评估内置 Capacitor 插件和浏览器兼容方案。也用于安装、更新和跨项目复用 Fullsee Skill。"
 metadata:
-  version: "1.2.3"
+  version: "1.2.4"
   language: "zh"
 ---
 
@@ -22,7 +22,7 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 
 ## 连接设备
 
-电脑端的 AI 客户端需要能执行本地命令并访问用户的设备。第一次连接时，请用户打开 Fullsee，点首页右上角的「AI 连接」，开启「允许电脑连接」，停留在这个窗口。通常两台设备连同一个 Wi-Fi 即可。附近的 Mac 也可以通过点对点 Wi-Fi 连接，无需加入同一网络。
+电脑端的 AI 客户端需要能执行本地命令并访问用户的设备。首次配对时，请用户点 Fullsee 首页右上角的 AI 连接入口，开启「允许 AI 连接」，保持窗口打开以核对匹配码。配对后，开关保持开启、Fullsee 在前台即可。再次使用时直接发现设备并验证会话，即使 `pairing=false` 也可以重连。通常两台设备连同一个 Wi-Fi 即可。附近的 Mac 也可以通过点对点 Wi-Fi 连接，无需加入同一网络。
 
 **发现设备**　用 Bonjour 搜索 `_fullsee-api._tcp.local.`，按 TXT 的 `id` 区分设备。Mac 使用 Network.framework 时，搜索和连接都启用 `includePeerToPeer`。目标不明确时请用户选择。每次重连都重新发现设备，用户无需提供 IP 地址。
 
