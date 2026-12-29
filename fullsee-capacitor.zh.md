@@ -4,18 +4,22 @@
 
 [Fullsee 首页](./fullsee-readme.zh.md) · [AI 操作与 API](./fullsee-api.zh.md) · [Fullsee Skill](./skills/fullsee/SKILL.zh.md)
 
-用 HTML 做的海报可以直接存进 iPhone 相册，单词卡可以朗读，纸质单据可以扫描、识字再导出 PDF。**Fullsee 的本地 Web Demo 运行环境内置 Capacitor iOS 9.2.1，选用官方和社区生态中的 25 项能力**，包括 24 个原生插件和通过 JavaScript 事件实现的 Motion。下表对应这一版本。其他版本请按设备返回的清单判断。
+在 iOS / iPadOS 16 及以上，Fullsee 的本地 Web Demo 可以用 JavaScript 调用 iPhone 和 iPad 的原生功能。单个 HTML 文件就能把生成的海报保存到相册、朗读单词卡，或把练习记录导出为 PDF。
 
-## 怎么用
+本页介绍 **Fullsee 内置的 Capacitor 9.2.1 运行时**所提供的 25 项能力，包括 24 个原生插件和通过 JavaScript 事件实现的 Motion。不同版本的可用能力以设备返回的清单为准。
+
+## 如何在本地 HTML 或前端项目中调用插件
 
 - **单个 HTML**　导入手机，在入口同源的主页面用 `window.Capacitor.Plugins` 调用。无需安装 npm、Vue、React、Ionic 或 Xcode，也无需先连接 AI。
 - **已有 Capacitor 或前端工程**　按需导入下表对应的 npm 包，在电脑构建，把含 `index.html` 和资源的静态目录打成 zip 导入。Fullsee 运行构建产物。项目附带的 Swift 代码、其他原生插件及原生工程配置不会随 zip 安装。
 - **电脑端 AI**　配对后用 `GET /v1/capabilities` 查 `localRuntime`、`capacitor` 和 `plugins`，逐项看 `name`、`methods`、`call`、`result`、`browser`。用 `GET /v1/runtime` 确认当前页面是 `kind=local`。电脑端通过 Fullsee API 部署和调试，原生插件由网页 JavaScript 调用。
 - **哪些地方能用**　运行时要求 iOS / iPadOS 16 及以上的本地 Demo。普通网址、局域网开发服务和 iOS 15 使用网页能力。不要依赖跨域跳转页或 iframe 获取原生接口。
 
-## 能自动降级到浏览器吗？
+## 离开 Fullsee 后，网页还能在普通浏览器里运行吗？
 
-单文件离开 Fullsee 后需要自己写网页分支。使用 npm 包构建时，只有包提供了 Web 实现、运行在 Web 平台且具备相应条件时，才能走这个实现。iOS 缺少某个插件时可能返回 `UNIMPLEMENTED`。注册成功也不能保证系统权限、硬件或调用结果。下表最后一列区分包内行为、配置需求和需要手写的替代方式。
+可以，前提是网页为需要原生能力的操作保留了浏览器用法。例如，同一个海报生成器在 Fullsee 里可以保存到相册，放到普通浏览器里可以下载图片。
+
+单个 HTML 直接调用 `window.Capacitor.Plugins` 时，需要自己检测插件并编写浏览器分支。通过 npm 引入插件时，只有插件提供 Web 实现且浏览器满足相应条件，才能自动使用该实现。设备缺少插件时，调用可能返回 `UNIMPLEMENTED`。下方各表的最后一列说明每项能力在浏览器里如何实现。
 
 ## 单个 HTML 示例 · 保存到相册或下载图片
 

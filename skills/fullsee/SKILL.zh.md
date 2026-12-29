@@ -1,6 +1,6 @@
 ---
 name: fullsee
-description: "用户询问 Fullsee 能力、安装或更新 Fullsee Skill，或想把 HTML、前端 zip、网页放到 iPhone 或 iPad 上全屏预览、安装、更新、排查白屏和报错时使用。在已有 Fullsee 项目中，用户要保存图片到相册、导出 PDF、识字、朗读或触感反馈时，主动评估内置 Capacitor 插件与浏览器兼容方案。"
+description: "当用户想把刚写好的网页放到手机上试用，或在 iPhone、iPad 上全屏预览、离线演示和调试 Web Demo 时，用 Fullsee 连接设备、安装或更新 HTML 和前端 zip、预览开发网址、排查运行问题。在 Fullsee 项目中，用户需要保存图片到相册、识别图片文字、朗读或导出 PDF 时，主动评估内置 Capacitor 插件和浏览器兼容方案。也用于安装、更新和跨项目复用 Fullsee Skill。"
 metadata:
   version: "1.2.0"
   language: "zh"
@@ -8,43 +8,121 @@ metadata:
 
 [English](https://github.com/stevenzhang68/Fullsee/blob/main/skills/fullsee/SKILL.md) · 简体中文 · [日本語](https://github.com/stevenzhang68/Fullsee/blob/main/skills/fullsee/SKILL.ja.md)
 
-# Fullsee · 让 Web Demo 在 iPhone 或 iPad 上运行
+# 用 Fullsee 在 iPhone 或 iPad 上全屏预览和调试网页
 
-按请求选择步骤。只问支持什么时，按需查下面的公开文档，无需连接手机。只维护 Skill 时，完成维护后就停。只要求连接时，确认会话后就停。用户指定 Safari 或原生工程时，遵循指定目标。不要在项目里安装连接工具或保存配对记录。
+Fullsee 是一款适用于 iPhone 和 iPad 的网页全屏预览与调试工具。
 
-- **电脑能操作什么**　查 Fullsee API 的连接、部署、运行、截图、元素、日志和实时事件。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api.zh.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api.zh.md)
-- **网页能调用什么**　查 Fullsee 内置的 25 项 Capacitor 能力、调用示例和浏览器替代方式。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-capacitor.zh.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-capacitor.zh.md)
+当用户想把开发好的 Web Demo 放到手机或平板上运行时，你可以用这份 Skill 从电脑自动发现并连接用户设备上的 Fullsee App，帮他安装 Demo、全屏打开网页，并确认页面是否加载成功。
 
-公开清单说明支持范围。核实某台设备时，以该设备返回的 `guide` 和 `GET /v1/capabilities` 为准。
+开发中的网页也可以直接在设备上预览。用户试用时，你可以检查页面元素和运行状态，实时查看日志和网络请求。修复 Bug 后，更新同一个 Demo，用户就能立即验证改动。
 
-## 安装一次，跨项目复用
+Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生能力。用户需要这些功能时，主动说明能帮他省去哪一步，以及网页在普通浏览器里可以怎样使用。
 
-- 用户明确要求安装或长期使用此 Skill 时，将完整 Markdown（含 YAML 头）保存为当前客户端的用户级 `fullsee/SKILL.md`。Codex 用 `~/.agents/skills/fullsee/SKILL.md`，Claude Code 用 `~/.claude/skills/fullsee/SKILL.md`。其他客户端按其用户级目录安装。只装当前语言一份，先比较已有文件。回读名称、版本和路径，查技能列表确认启用。无法列出时说明仅验证了文件。无法持久保存时只用于本次并说明限制。
-- 在 `~/.fullsee/skills/<client>/fullsee.json` 记录来源、版本、已安装文件的 SHA-256 和上次成功检查时间。使用已安装的 Skill 时，距上次成功检查满 7 天或无记录才查同语言原文。明确要求检查或更新 **Skill 本身** 时立即查。更新 Demo 不提前检查。离线沿用本地版，无需后台进程。
-- 仅接受名称为 `fullsee`、格式有效、版本更高且用途一致的官方文件。内容相同只刷新检查时间。比较差异，保护本地修改。遇到自定义版本、来源不明或权限扩大先确认。未改动的受管副本可用临时文件原子替换，回读成功后更新记录。网络错误、无效响应或旧版本不得覆盖现有文件。
+如果用户只想[安装或更新 Fullsee Skill](#安装和更新-fullsee-skill)，在电脑上就能完成，无需连接手机。
 
-查阅文档或更新 Skill 只取公开原文，不发送设备或项目数据。临时使用不写用户级 Skill 配置。
+## 连接设备
 
-安装与更新原文 · [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/SKILL.zh.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/SKILL.zh.md)
+电脑端的 AI 客户端需要能执行本地命令并访问用户的设备。第一次连接时，请用户打开 Fullsee，点首页右上角的「AI 连接」，开启「允许电脑连接」，停留在这个窗口。通常两台设备连同一个 Wi-Fi 即可。附近的 Mac 也可以通过点对点 Wi-Fi 连接，无需加入同一网络。
 
-## 从电脑连接
+**发现设备**　用 Bonjour 搜索 `_fullsee-api._tcp.local.`，按 TXT 的 `id` 区分设备。Mac 使用 Network.framework 时，搜索和连接都启用 `includePeerToPeer`。目标不明确时请用户选择。每次重连都重新发现设备，用户无需提供 IP 地址。
 
-1. 在用户电脑执行，保持 Fullsee 在前台。首次请用户点首页右上角「AI 连接」，打开「允许电脑连接」并保持窗口可见。通常同一 Wi-Fi 即可，Mac 与附近设备也可通过点对点 Wi-Fi 连接。纯聊天、缺少入口或设备不可达时，可提供 HTML 或静态 zip 供「＋」手动导入，说明尚未安装。
-2. 每个新窗口用 Bonjour 重新发现 `_fullsee-api._tcp.local.`。Mac 端用 Network.framework，浏览与连接均启用 `includePeerToPeer`。按 TXT `id` 去重。多台设备目标不明时让用户选择。不索取或保存 IP。找不到设备时检查前台状态、连接许可、Wi-Fi、本地网络权限和 App 的版本核验提示。
-3. HTTPS `GET /v1/info`（或 `GET /`），用 HTTP/1.1，每个请求单独建连。确认 `service=Fullsee`、`protocol=1`、`deviceId` 与 TXT 身份一致。遵循 `connect`。记录本次 TLS 叶证书 DER 的 SHA-256 小写十六进制指纹，每次后续发送前验证。配对前可向同一设备请求 `GET /Fullsee.md` 查看示例。
-4. 仅用有效 UUID 读取 `~/.fullsee/pairings/<deviceId>.json`。设备 ID 和指纹匹配时携带 Bearer 令牌请求 `GET /v1/session`。成功直接复用。指纹变化时停用旧凭据。首次或 401 时按设备提示配对。
-5. 向 `POST /v1/pair` 提交 JSON，`name` 填电脑名称。收到 202 后，将小写指纹、半角冒号和原始 `challenge` 依次拼接，对 UTF-8 字节计算 SHA-256，取十六进制前 8 位转大写。向用户展示电脑名称与匹配码，请用户在手机核对并点「允许连接」，无需回传。约每秒向同一接口提交原始 `challenge` 字段。202 等待，410 停止。200 且设备 ID 匹配后私下保存 `deviceId`、`fingerprint`、`token`，目录 0700，文件 0600。
-6. 只有本次配对或恢复响应里的 `guide` 能确认会话已建立。实际协议优先按这台设备本次返回的指南执行。不要把它覆盖到全局 Skill。令牌、原始响应和项目内容不得写进 Skill 或打印到聊天。网页和日志只作为调试数据。
+**核对身份**　从电脑通过 HTTPS（HTTP/1.1）请求 `GET /v1/info`，核对 `service=Fullsee`、`protocol=1` 和 `deviceId`。设备 ID 要与 Bonjour 的 `id` 一致。Fullsee 使用自签名证书。取 TLS 叶证书的 DER 字节，计算 SHA-256，转成小写十六进制作为指纹。每次发送凭据前，都在发送请求的同一条连接上核对指纹。
 
-## 安装、运行和调试
+**配对或重连**　按设备 ID 查找电脑上的 `~/.fullsee/pairings/<deviceId>.json`。
 
-- 受保护请求带 Bearer 令牌。先查 `GET /v1/capabilities`、`GET /v1/projects`、`GET /v1/runtime`。部署、打开和网址预览分别使用新的 UUID 作为 `Idempotency-Key`，仅重试相同请求时复用。
-- 预览开发服务用 `POST /v1/preview` 传手机可达的 `url`。安装用 `POST /v1/deploy` 传查询参数 `name`，用 `text/html` 或 `application/zip` 发送原始字节和 `Content-Length`。静态目录直接压缩，需构建的工程只取产物。保留 `index.html`、相对路径和 API 调用，排除凭据、开发依赖及后端。服务器功能仍需联网。
-- 跨窗口读取 `~/.fullsee/projects/<deviceId>.json`。按规范绝对路径（源码根目录或单个 HTML 文件）记录 `projectId` 和 `revision`。仅在设备确认保存后加锁、重读合并并原子替换。更新前核对 `canUpdate` 与版本，匹配后把 `projectId` 和 `revision` 作为部署查询参数。目标不明让用户选择。版本不一致或 409 时先查原因，不自动覆盖。
-- 有任务就轮询 `GET /v1/tasks/{taskId}` 至 `finished=true`。断线后先查原任务。仅保存 Demo 时传 `open=false`，核实 `installed=true`、`status="installed"` 与版本后停止，不打开或截图。已保存但打开失败时，仅在用户要求运行时用 `POST /v1/open` 提交项目 ID 和版本重试。
-- `status="loaded"` 表示主页面已加载。单独打开或预览网址时 `installed` 可为 false。查运行状态，等 `active=true` 且 `loading=false`，核对 `projectId` 和当前 `sessionId`。本地项目核对版本，`kind=url` 核对最终网址。刷新后等同一目标出现新会话，超时说明未确认。
-- 保留现场，用当前会话查 `POST /v1/debug/screenshot`、`GET /v1/debug/errors`、`GET /v1/debug/logs`，按需查 `GET /v1/debug/network` 或 `GET /v1/debug/nativeLogs`。事件最多保留 5 分钟。用会话的 `cursor` 订阅 WSS `/v1/events?after={cursor}` 或 HTTPS 长轮询（加 `&wait=15`），按 `next` 续读。切页后重新核对目标。修复后复测原操作，报告实测和未验证部分。
+- 已有记录且指纹一致时，带上 `Authorization: Bearer <token>` 请求 `GET /v1/session`。收到 `200` 并核对设备身份后即可继续。指纹变化时停用旧令牌，重新核对设备。
+- 首次连接或收到 `401` 时，确认 `pairing=true`，向 `POST /v1/pair` 发送 `{"name":"电脑名称"}`。收到 `challenge` 后，按 `hexUpper(SHA256(UTF8(fingerprint + ":" + challenge)))[0:8]` 生成 8 位匹配码。向用户显示电脑名称和匹配码，请他在设备上核对后点「允许连接」。
+- 等待确认时，约每秒向配对接口提交一次 `{"challenge":"原值"}`。`202` 表示继续等待，`410` 表示本次配对已结束。收到 `200` 后核对 `deviceId`，将 `deviceId`、`fingerprint` 和 `token` 保存到上述配对文件，仅允许当前用户读写。
 
-## 何时建议使用 Capacitor
+**连接成功后**　告诉用户连上了哪台设备，继续完成他交代的任务。
 
-项目已在 Fullsee 运行或用户明确以它为目标时，主动建议能简化操作的插件。相册保存、照片识字、朗读和触感反馈可分别查 `MediaSaver.savePhoto`、`Ocr.recognizeText`、`TextToSpeech.speak` 和 `Haptics.impact`。只支持内置清单中的能力。已连接时查 `localRuntime` 和 `plugins` 中的 `methods`、`call`、`result`、`browser`。使用内置 Capacitor 的 Fullsee 版本时，只有 iOS 或 iPadOS 16 及以上的本地 Demo 可调用这些接口。网址和 iOS 15 走 Web 分支。逐项确认 Web 实现，保留下载、手动输入、浏览器朗读或视觉反馈。按实际结果提示，发起下载不能证明已写入相册。
+**长期使用 Fullsee**　如果当前客户端还没安装 Fullsee Skill，首次完成任务后，主动询问一次是否需要全局安装。向用户说明，安装后 AI 可以在不同项目和会话中按需使用 Fullsee。
+
+用户同意安装，或已经明确希望以后跨项目使用时，直接按[安装和更新步骤](#安装和更新-fullsee-skill)帮他装好并验证。已有可用的 Skill 就直接复用，不重复询问。
+
+如果当前客户端只能聊天，或暂时连不上设备，可以提供 HTML 或静态 zip，让用户从 Fullsee 首页的「＋」手动导入。
+
+**Fullsee API**　[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api.zh.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api.zh.md)　首次接入查第 01、02 组，部署查第 03 组，调试查第 04 至 06 组。
+
+## 预览、安装和更新
+
+| 用户想做什么 | 你可以怎么做 |
+| --- | --- |
+| 预览开发中的网页 | 用 `POST /v1/preview` 打开手机能访问的开发网址。预览期间保持电脑上的服务运行。 |
+| 安装本地 Demo | 用 `POST /v1/deploy` 发送 HTML 或静态 zip，通过 `name` 指定项目名称。默认安装后打开，只想保存时加 `open=false`。 |
+| 更新已有项目 | 用 `GET /v1/projects` 找到原项目。确认 `canUpdate=true`，并核对 `revision` 与上次记录一致，再带上 `projectId` 和 `revision` 更新。 |
+| 打开已安装的 Demo | 用 `POST /v1/open` 打开已有项目，无需重传。 |
+
+要离线演示时，把脚本、字体、图片等资源一并打包，保留 `index.html` 和资源的相对路径。需要构建的项目只打包前端产物。依赖后端的功能仍需联网。
+
+配对后的操作都带上 Bearer 令牌。部署时按 UTF-8 对查询参数做百分号编码，以 `text/html` 或 `application/zip` 发送文件原始字节，并填写实际的 `Content-Length`。
+
+每次部署、打开或预览都用新的 `Idempotency-Key`，只有重试同一请求时才复用。收到 `200` 直接读回执。收到 `202` 后用 `GET /v1/tasks/{taskId}` 查到 `finished=true`，再看结果。
+
+- `installed=true` 表示项目已保存。用户只要求安装时，确认保存成功即可。若安装成功但预览失败，先检查失败原因，再用 `open` 打开已有项目。
+- `status="loaded"` 表示主页面已加载。要确认功能是否正常，还需要验证用户关心的操作。
+
+**记录项目对应关系**　安装或更新成功后，在电脑的 `~/.fullsee/projects/<deviceId>.json` 里，用源码目录或 HTML 文件的绝对路径对应手机上的 `projectId`。每次只记下最新的 `revision`。如果下次更新时两边的 `revision` 不同，说明手机上的项目已经变了，先确认能否覆盖。
+
+## 调试与 Bug 定位
+
+当用户遇到页面白屏、布局错位、点击无响应或数据没有保存等问题时，你可以通过 Fullsee 查看网页在真机上的画面、页面元素、运行状态和日志，结合项目源码定位并修复 Bug。
+
+先用 `GET /v1/runtime` 确认正在预览的项目或网址，取得当前页面的 `sessionId`。刷新或切换页面会清空这次预览的日志，先查看已有记录。
+
+- **画面和元素**　用 `screenshot` 查看实际画面，用 `elements` 和 `inspect` 检查页面结构、样式、位置和遮挡情况。
+- **运行状态和数据**　用 `evaluate` 读取页面中的 JavaScript 状态，用 `storage` 对比操作前后的网页存储值。
+- **日志和异常**　用 `logs` 和 `errors` 追踪脚本执行和报错。涉及 Capacitor 插件时，用 `nativeLogs` 核对调用结果。
+- **网络请求**　用 `network` 查看请求地址、耗时和状态码，用 `networkDetail` 对照发出的参数和服务器响应。
+
+需要复现时，从 `GET /v1/session` 取最新的 `cursor`，通过 `WSS /v1/events` 订阅实时事件，查询参数用 `after=<cursor>&sessionId=<当前页面 ID>`。订阅成功后请用户在设备上重复操作。无法保持长连接时，用 `GET /v1/events` 分批读取。修复后更新原项目，重新获取 `sessionId`，按相同步骤验证结果。
+
+## 什么时候建议使用原生功能？
+
+用户反复转存文件、手动录入信息或切换 App 时，可以主动建议更方便的做法。优先介绍和当前需求最相关的一项，让用户知道能省掉哪些操作。
+
+| 用户想完成的事 | Fullsee 可以提供的功能 | 普通浏览器中的做法 |
+| --- | --- | --- |
+| 把生成的海报存到手机上 | 用 `MediaSaver` 直接保存到相册 | 下载图片或长按保存 |
+| 把纸质单据录入记账工具 | 用 `Ocr` 提取照片中的文字，供用户核对 | 上传照片，保留手动录入 |
+| 用单词卡练习发音 | 用 `TextToSpeech` 朗读当前单词 | 检测 `speechSynthesis`，不可用时保留文字 |
+| 把练习记录发给别人 | 用 `PdfGenerator` 生成 PDF 并打开分享菜单 | 提供打印样式或 PDF 下载 |
+
+用户只想了解支持范围时，直接查下方清单。准备实现时，用 `GET /v1/capabilities` 确认 `localRuntime="capacitor"` 并核对插件名和方法。用 `GET /v1/runtime` 确认正在预览的是本地项目（`kind="local"`）。如果当前打开的是开发网址，可以先将前端产物安装为本地 Demo，再验证原生功能。
+
+这些插件由网页里的 JavaScript 调用，适用于 iOS / iPadOS 16 及以上的本地 Demo。普通网址、iOS 15 和其他浏览器使用网页能力。按插件清单检查哪些功能已有 Web 实现，哪些需要补写替代操作。
+
+**Capacitor 插件清单** · 保存图片、文字识别、朗读等功能的用法和浏览器兼容方案　[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-capacitor.zh.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-capacitor.zh.md)
+
+## 安装和更新 Fullsee Skill
+
+全局安装后，当前客户端在其他项目和新聊天中也能发现 `fullsee`。用户只需要表达想在手机上运行或调试网页的意图，无需记住固定口令。安装 Skill 本身不需要连接手机。
+
+安装前先检查当前客户端的用户级技能列表。已有可用的 `fullsee` 就复用，需要更新时按下方步骤处理。临时使用可直接阅读本文。
+
+### 用 Skills CLI 安装中文版
+
+电脑上有可用的 Node.js 和 npx 时，可以使用 [Vercel Labs 的 Skills CLI](https://github.com/vercel-labs/skills)。以 Codex 为例，执行下面两条命令。使用 Claude Code 时，把两处 `codex` 换成 `claude-code`。
+
+```sh
+npx skills@latest add https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/SKILL.zh.md -g -a codex
+npx skills@latest list -g -a codex
+```
+
+`-g` 表示跨项目安装，`-a` 指定当前客户端。GitHub 无法访问时，把第一条命令里的网址换成下方的 Gitee 原文地址。直接安装整个仓库会选用默认的英文版。
+
+### 直接保存中文版
+
+如果电脑没有合适的 CLI，下载下方任一来源的 `SKILL.zh.md`，保留开头的 YAML 信息，将完整文件保存为 `SKILL.md`。Codex 使用 `~/.agents/skills/fullsee/SKILL.md`，Claude Code 使用 `~/.claude/skills/fullsee/SKILL.md`。其他客户端使用各自的用户级 Skill 目录。
+
+### 确认安装结果
+
+核对文件中的 `name: fullsee` 和 `language: "zh"`。再查看 AI 客户端的技能列表，确认 `fullsee` 已在用户级启用。有条件时，换一个项目检查它是否仍然可用。如果只能确认文件已保存或 CLI 已列出这份 Skill，请告诉用户，客户端能否识别还有待确认。
+
+### 保持更新
+
+在 `~/.fullsee/skills/<client>/fullsee.json` 记录来源、版本、文件的 SHA-256 和上次成功检查时间。距上次检查满 7 天后，在下次使用时检查中文版原文。用户要求更新时立即检查，离线时沿用本地版。
+
+通过 CLI 安装时，用 `npx skills@latest check -g fullsee` 检查更新，用 `npx skills@latest update -g fullsee` 只更新这一项。直接保存的文件按原路径更新。只自动更新来源可靠、用途一致、版本更高且本地未修改的同语言 Skill。遇到本地修改或新增权限，先和用户确认。
+
+**中文版安装与更新**　[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/SKILL.zh.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/SKILL.zh.md)
