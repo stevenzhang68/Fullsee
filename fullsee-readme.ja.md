@@ -28,13 +28,13 @@ Web ページと必要なファイルをまとめて取り込めば、パソコ�
 
 ### **01 · AI を Fullsee に接続して Web Demo をインストールするには？**
 
-Codex、Claude Code、Gemini、DeepSeek、Qwen、Doubao、Kimi、WorkBuddy など、パソコン上でコマンドを実行して iPhone や iPad にアクセスできる AI クライアントに対応しています。
-
 通常は両方の機器を同じ Wi-Fi に接続します。Mac と近くの iPhone や iPad なら、同じネットワークに接続していなくても、ピアツーピア Wi-Fi で直接つながります。
 
 **初回のペアリング**　Fullsee のホーム画面右上の AI ボタンをタップし、「AI の接続を許可」をオンにします。「プロンプトをコピー」をタップし、パソコンの AI に貼り付けて、[Fullsee Skill](./skills/fullsee/SKILL.ja.md) のインストールと端末への接続を依頼します。両方の画面でパソコン名とペアリングコードが一致することを確認し、「許可」をタップします。ペアリングが完了したら、この画面は閉じてかまいません。
 
 **ペアリング後**　設定をオンにしたまま Fullsee を開き、AI に「この Demo を Fullsee に入れて」「さっき画面が固まった原因を調べて」と頼んでみてください。AI が自動で端末を見つけて接続します。インストールや更新だけを頼んだ場合、AI は Demo を保存するだけなので、好きなときに自分で開けます。
+
+Codex、Claude Code、Gemini、DeepSeek、Qwen、Doubao、Kimi、WorkBuddy など、パソコン上でコマンドを実行して iPhone や iPad にアクセスできる AI クライアントに対応しています。
 
 ---
 

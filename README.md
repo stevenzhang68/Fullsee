@@ -28,13 +28,13 @@ Versions of Fullsee with **Capacitor 9.2.1** give local demos access to 25 featu
 
 ### **01 · How do I get my AI assistant to connect to Fullsee and deploy a web demo?**
 
-You can use Codex, Claude Code, Gemini, DeepSeek, Qwen, Doubao, Kimi, WorkBuddy, or another desktop AI client, provided it can run local commands and reach your device.
-
 Connecting both devices to the same Wi-Fi network is usually enough. A nearby Mac can also connect directly to an iPhone or iPad over peer-to-peer Wi-Fi, even if they’re on different networks.
 
 **First-time setup.** Tap the AI button in the upper-right corner of the Fullsee home screen and turn on **Allow AI connections**. Tap **Copy prompt**, paste it into your desktop AI client, and ask it to install the [Fullsee Skill](./skills/fullsee/SKILL.md) and connect. Check that the computer name and pairing code match on both screens, then tap **Allow**. Once paired, you can close the panel.
 
 **After pairing.** Leave the switch on and open Fullsee when you’re ready. Try asking your assistant, “Install this demo in Fullsee” or “The page just froze. Can you find out why?” It finds your device and connects automatically. If you only ask it to install or update a demo, it saves the demo for you to open when you’re ready.
+
+You can use Codex, Claude Code, Gemini, DeepSeek, Qwen, Doubao, Kimi, WorkBuddy, or another desktop AI client, provided it can run local commands and reach your device.
 
 ---
 

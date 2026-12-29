@@ -28,13 +28,13 @@ Fullsee 是一款适用于 iPhone 和 iPad 的 Web Demo 全屏预览与调试工
 
 ### **01 · 如何让 AI 连接 Fullsee 并部署 Web Demo？**
 
-Codex、Claude Code、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等电脑端 AI 客户端，只要能执行本地命令并访问你的设备，就可以连接 Fullsee。
-
 通常两台设备连同一 Wi-Fi 即可。Mac 与附近的 iPhone 或 iPad 也可以通过点对点 Wi-Fi 连接，无需加入同一网络。
 
 **首次连接**　点 Fullsee 首页右上角的 AI 连接入口，开启「允许 AI 连接」。点「复制提示词」，发给电脑上的 AI，让它安装 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 并连接设备。核对电脑名称和匹配码后，点「允许连接」。配对成功后就可以关掉这个窗口。
 
 **配对后**　保持 Fullsee 在前台，直接告诉 AI「把这个 Demo 装到 Fullsee」或「刚才页面卡住了，帮我查查哪里有 Bug」。AI 会自动发现并连接设备。如果只要求安装或更新，AI 会保存 Demo，留给你自己打开。
+
+Codex、Claude Code、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等电脑端 AI 客户端，只要能执行本地命令并访问你的设备，就可以连接 Fullsee。
 
 ---
 
