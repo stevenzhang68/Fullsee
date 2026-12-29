@@ -1,18 +1,16 @@
-[简体中文](./fullsee-api-for-agent.md) · [English](./fullsee-api-for-agent.en.md) · 日本語
+[简体中文](./fullsee-api.md) · [English](./fullsee-api.en.md) · 日本語
 
 # Fullsee API v1 · パソコン向け API リファレンス
 
-[接続手順と実例](./Guide.ja.md) · [Fullsee Skill](./fullsee-skill.ja.md) · [Capacitor プラグイン](./fullsee-capacitor.ja.md) · [トップ](./README.ja.md)
+[Fullsee Skill](./fullsee-skill.ja.md) · [Capacitor プラグイン](./fullsee-capacitor.ja.md) · [トップ](./README.ja.md)
 
-パソコンから Fullsee を操作するコーディングエージェント（Coding Agent）と開発者向けのリファレンスです。Demo のインストールや更新は第 03 節、画面が真っ白になる場合やボタンが反応しない場合は第 04・05 節、操作しながらログを追う方法は第 06 節をご覧ください。Web ページから写真の保存や文字認識などのネイティブ機能を直接使う場合は、[Capacitor プラグイン](./fullsee-capacitor.ja.md)を参照してください。
+Fullsee API を使うと、パソコンから端末に接続して Web Demo をデプロイし、デバッグできます。インストールや更新は第 03 節、画面が真っ白になる場合やボタンが反応しない場合は第 04・05 節、ログをリアルタイムで確認する方法は第 06 節をご覧ください。プロジェクトの削除、iOS アプリのインストール、システム画面の操作には対応していません。
 
 **リクエストの共通仕様**　各パスの接続先は Bonjour で検出した端末です。HTTPS で HTTP/1.1 を使い、リクエストごとに接続を開いて `Host` を送ります。第 01 節の API とペアリングだけは認証不要です。それ以外は `Authorization: Bearer <token>` を付けます。ネイティブクライアントを使い、`Origin`、`Sec-Fetch-Site`、`Transfer-Encoding`、`Content-Encoding` は送信しません。
 
-**例の読み方**　例ではリクエストのパス、パラメーター、レスポンスの一部だけを示します。`P`、`R`、`T`、`S` は、それぞれ実際の `projectId`、`revision`、`taskId`、`sessionId` に置き換えます。クエリの値は UTF-8 でパーセントエンコードします。POST では本文の実際のバイト数を `Content-Length` に指定します。ファイルのアップロード以外は `application/json` で送ります。上限は 64 KiB、プロジェクトを開く場合と URL をプレビューする場合は各 32 KiB です。失敗したらまず `error` と `message` を確認します。
+**例の読み方**　`P`、`R`、`T`、`S` は、それぞれ実際の `projectId`、`revision`、`taskId`、`sessionId` に置き換えます。クエリの値は UTF-8 でパーセントエンコードします。POST では本文の実際のバイト数を `Content-Length` に指定します。ファイルのアップロード以外は `application/json` で送ります。上限は 64 KiB、プロジェクトを開く場合と URL をプレビューする場合は各 32 KiB です。失敗したらまず `error` と `message` を確認します。
 
 ## 01 · 端末の検出とドキュメント
-
-ユーザーのパソコンで Bonjour を使って `_fullsee-api._tcp.local.` を検索します。Mac で Network.framework を使う場合は、検出時と接続時の両方で `includePeerToPeer` を有効にします。TXT レコードの `id` が同じアドレスは同一端末のものとしてまとめ、接続のたびに検出し直します。
 
 | リクエスト | 用途 | パラメーター | レスポンスの見方 |
 | --- | --- | --- | --- |
@@ -21,7 +19,20 @@
 | `GET /Fullsee.md` | 公開ドキュメントと端末のバージョンが異なる場合や、初めての接続で例が必要な場合に、端末に付属のガイドを読みます。 | なし。検出した端末にこのパスでリクエストします。 | `text/markdown` の本文に、このバージョンの接続例と呼び出し例があります。セッションの `guide` を取得済みなら省略できます。 |
 | `GET /v1/openapi.json` | クライアントの実装時やパラメーターの確認時に、このバージョンで使えるパス、メソッド、リクエスト本文の構造を調べます。 | なし。 | `application/json` 形式の OpenAPI 3.0.3 定義です。`paths` の下でパスとメソッドを選び、パラメーターとレスポンスの定義を確認します。 |
 
-**例 · 端末の Wi-Fi が変わった場合**　端末を検出し直し、TXT の `v="1"` と、`id` が応答の `deviceId` に一致することを確認してから、端末 ID でパソコンのペアリング記録を探します。今回の TLS 接続で受け取ったリーフ証明書の DER バイト列から SHA-256 を計算し、小文字の十六進数でフィンガープリントを求めます。以降はリクエストの送信前に毎回照合し、変わっていたら古いトークンの使用を中止します。
+**例 · Wi-Fi が変わった端末をもう一度見つける**
+
+接続するたびに端末を検出し直します。以下は擬似コードです。Mac で Network.framework を使う場合は、検出時と接続時の両方で `includePeerToPeer` を有効にします。
+
+```text
+services = browse("_fullsee-api._tcp.local.", peerToPeer = onMac)
+device = selectOne(groupBy(services.where(txt.v == "1"), txt.id))
+tls = connectTLS(device.endpoint, peerToPeer = onMac)
+fingerprint = hexLower(SHA256(tls.leafCertificateDER))
+info = getPublic(tls, "/v1/info")
+require(info.service == "Fullsee" and info.protocol == 1 and info.deviceId == device.txt.id)
+```
+
+Fullsee は自己署名証明書を使います。`deviceId` でペアリング記録を探し、認証情報を送る前に毎回証明書のフィンガープリントを照合します。変わっていたら古いトークンの使用を中止します。初回のペアリングと再接続の手順は [Fullsee Skill](./fullsee-skill.ja.md) をご覧ください。
 
 ## 02 · ペアリング、セッション、端末の機能
 
@@ -60,6 +71,23 @@ HTML や静的サイトの zip を端末に保存するには `deploy`、イン�
 
 **アップロードの条件**　`text/html` または `application/zip` を使います。ファイルは空でなく、64 MiB 以下であることが条件です。新しい名前は 255 文字以内かつ UTF-8 で 4096 バイト以内です。`name_conflict`、`unlinked_project`、`revision_conflict` が返った場合は、上書きする前に対象プロジェクトとソースの対応、バージョンを確認し直します。
 
+**例 · HTML ファイルを 1 つだけ保存し、まだ開かない**
+
+波括弧内を実際の値に置き換えます。この HTML 本文は UTF-8 で 90 バイトです。末尾に改行はありません。本文を変更した場合は `Content-Length` を計算し直してください。
+
+```http
+POST /v1/deploy?name=Counter&open=false HTTP/1.1
+Host: {host}:{port}
+Authorization: Bearer {token}
+Idempotency-Key: {uuid}
+Content-Type: text/html
+Content-Length: 90
+
+<!doctype html><meta charset="utf-8"><title>Counter</title><button id="save">Save</button>
+```
+
+`finished=true`、`installed=true`、`status="installed"` を確認したら、プロジェクト ID とバージョンを記録して終了します。次回も保存だけなら、`?projectId=P&revision=R&open=false` と新しい `Idempotency-Key` を使います。更新対象をプレビュー中なら先に閉じます。
+
 **例 · インストール後にページが開かなかったら、もう一度アップロードする？**
 
 ```json
@@ -75,7 +103,7 @@ HTML や静的サイトの zip を端末に保存するには `deploy`、イン�
 ```
 
 - この応答は、ファイルの保存には成功したものの、別の画面が開いていたためプレビューできなかったことを示します。その画面を閉じてから、上の `open` でプロジェクト `P` のバージョン `R` を開きます。`load_timeout` は 45 秒以内に読み込み完了の応答が届かなかったことを示します。まず現在のページを確認します。
-- 保存だけなら `?name=Counter&open=false` を指定します。成功時の最終状態は `status="installed"` です。更新対象をプレビュー中なら先に閉じます。端末に残るタスクの結果は直近 64 件です。`404 task_missing` の場合は、まずプロジェクト一覧を確認します。
+- 端末に残るタスクの結果は直近 64 件です。`404 task_missing` の場合はプロジェクト一覧とバージョンを確認してから、再送するか判断します。
 
 ## 04 · 現在のページとデバッグ
 
@@ -93,6 +121,8 @@ HTML や静的サイトの zip を端末に保存するには `deploy`、イン�
 | `POST /v1/reload` | 開発サーバーのページを修正した後に読み込み直したり、再読み込み後も進捗が残るかを確認したりします。 | JSON `{"sessionId": "S"}` | `reloading=true` は再読み込みの開始を示します。外側の `sessionId` はまだ古い ID です。実行状態を再取得し、対象ページの読み込みが終わったら新しい ID を使います。 |
 
 **例 · 「保存」ボタンの上に何かが重なっている？**
+
+再読み込みの前に `runtime` で表示中のページを確認し、`errors` を調べます。次に `inspect` でボタンを調べ、`screenshot` で取得した画面と照らし合わせます。
 
 ```http
 POST /v1/debug/inspect
@@ -123,6 +153,8 @@ POST /v1/debug/inspect
 
 ボタンは表示領域内にあり、無効にもなっていません。それでも中心でヒットしたのは `#mask` です。次は同じ API で `#mask` の位置と `pointer-events` を調べます。`hitTarget=true` でも、分かるのはその位置でボタン自身か子孫要素にヒットすることまでです。クリックハンドラーが動いたかどうかはログで確認します。
 
+**ボタンをタップできて、エラーも出ないときは？**　第 03 節の HTML はボタンを表示するだけで、クリック時の処理がありません。Demo を開いてタップしても保存されません。保存処理を追加して同じプロジェクトを更新し、実機でもう一度タップして保存された値を確認します。システムのダイアログや実際のジェスチャーが必要な操作は、ユーザーに端末上で行ってもらいます。
+
 ## 05 · ログ、例外、ネットワーク
 
 問題を再現する前に `/v1/session?guide=0` から `cursor` を取得し、その後でユーザーに一度操作してもらいます。以下の GET はすべて、クエリに `after`、`limit`、`wait`、`sessionId` を任意で指定できます。既定値は第 06 節を参照してください。例では再現前のカーソルを `42` とします。
@@ -145,12 +177,12 @@ GET /v1/debug/network?after=42&sessionId=S
 
 ## 06 · イベントの取得とリアルタイム購読
 
-イベントは `seq` 順に並び、`time`、`type`、`data` を含みます。クエリパラメーターはすべて任意です。`after` の既定値は 0 で、指定した値より大きい番号のイベントだけを取得します。`limit` の既定値は 100、範囲は 1–200 です。`sessionId` は現在のページの照合に使います。すでに閉じたページの履歴は取得できません。
+イベントは `seq` 順に並び、`time`（ミリ秒）、`type`、`data` を含みます。クエリパラメーターはすべて任意です。`after` の既定値は 0 で、指定した値より大きい番号のイベントだけを取得します。`limit` の既定値は 100、範囲は 1–200 です。`sessionId` は現在のページの照合に使います。すでに閉じたページの履歴は取得できません。
 
 | リクエスト | 用途 | パラメーター | レスポンスの見方 |
 | --- | --- | --- | --- |
 | `GET /v1/events` | 直近の状況を一度だけ調べたい場合や、クライアントで WebSocket を維持しにくい場合に、タスク、ページ、ログ、ネットワークのイベントを HTTPS でまとめて取得します。 | `?after=42&limit=50&wait=15&sessionId=S`。`wait` の既定値は 0、最長 25 秒です。 | `events[]` を処理し、空でも `next` を保存します。`more=true` ならすぐに続きを取得します。`gap=true` は記録の一部を取得できないことを示します。 |
-| `WSS /v1/events` | ときどきしか起きない問題を調べるときに、端末で操作を続けてもらいながら、パソコンでエラーや通信をリアルタイムに追います。 | 同じ端末への接続に Bearer トークンを付けてアップグレードします。クエリは `?after=42&limit=50&sessionId=S` です。 | `101` の後、テキストフレームごとにイベントのまとまりが JSON で届きます。読み取り専用なので、購読や受信確認のメッセージは送りません。切断後は最後の `next` から再開します。 |
+| `WSS /v1/events` | ときどきしか起きない問題を調べるときに、端末で操作を続けてもらいながら、パソコンでエラーや通信をリアルタイムに追います。 | 同じ端末への接続に Bearer トークンを付けてアップグレードします。クエリは `?after=42&limit=50&sessionId=S` です。 | `101` の後、テキストフレームごとにイベントのまとまりが JSON で届きます。読み取り専用なので、購読や受信確認のメッセージは送りません。切断後は最後の `next` から再開します。`ping/pong` を処理し、操作コマンドは HTTPS で送ります。 |
 
 **例 · 今回の操作で発生した記録だけを AI に調べてもらう**
 

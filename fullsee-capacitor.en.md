@@ -2,7 +2,7 @@
 
 # Fullsee built-in Capacitor plugins and JavaScript examples
 
-[Fullsee home](./README.en.md) · [Agent operations and API](./fullsee-api-for-agent.en.md) · [Fullsee Skill](./fullsee-skill.en.md)
+[Fullsee home](./README.en.md) · [Agent operations and API](./fullsee-api.en.md) · [Fullsee Skill](./fullsee-skill.en.md)
 
 Save a poster to Photos, read a flashcard aloud, or scan a receipt, recognize its text and export a PDF. **Fullsee’s local Web Demo runtime includes Capacitor iOS 9.2.1 and 25 capabilities from the official and community ecosystem.** There are 24 native plugins and Motion, implemented with JavaScript events. This page covers that runtime. Check the device catalog for other versions.
 

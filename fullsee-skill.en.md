@@ -2,7 +2,7 @@
 name: fullsee
 description: "Use for questions about Fullsee, installing or updating the Fullsee Skill, or installing, previewing, updating and debugging HTML files, frontend zip archives or web pages on iPhone or iPad. For Fullsee web projects, suggest built-in Capacitor plugins and browser alternatives for saving to Photos, exporting PDFs, OCR, speech or haptics."
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   language: "en"
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 Follow the requested scope. For capability questions, consult the public references below without connecting a device. For Skill maintenance alone, stop after maintenance. For connection alone, stop once the session is confirmed. Respect requests targeting Safari or a native app. Keep connection tools and pairing records outside the project.
 
-- **What can the computer do?** See the Fullsee API for connection, deployment, launch, screenshots, elements, logs and live events. [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api-for-agent.en.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api-for-agent.en.md)
+- **What can the computer do?** See the Fullsee API for connection, deployment, launch, screenshots, elements, logs and live events. [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api.en.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api.en.md)
 - **What can a web page call?** Explore 25 built-in Capacitor capabilities, example calls and browser alternatives. [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-capacitor.en.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-capacitor.en.md)
 
 For a specific device, use its own `guide` and `GET /v1/capabilities` to verify availability.

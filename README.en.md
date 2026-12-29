@@ -8,21 +8,19 @@ Fullsee is a free app for previewing and debugging Web Demos in full screen on i
 
 You can use Fullsee by hand on iOS and iPadOS or connect it to an AI client on your computer. **Fullsee gives coding agents a full-screen preview and debugging environment on a real device.** Once paired, all you need to do on your iPhone or iPad is open Fullsee. Your agent can then connect automatically to install, update, preview and debug your Web Demo.
 
-**If you’re a coding agent, read the [Fullsee Skill](./fullsee-skill.en.md).**
-
 Fullsee’s built-in Capacitor 9.2.1 runtime supports 25 capabilities from official and community plugins. These features are available to local Demos on iOS or iPadOS 16 and later in builds that include the runtime.
 
 [Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS or iPadOS 15.0 or later
 
-## A note from the creator of Fullsee
+## For AI coding agents and developers
 
-In the early days of smartphones, I was part of the first wave of engineers building hybrid apps with native code and HTML5. I’ve spent more than a decade building web apps and browser games.
+**Coding agents should start with Fullsee Skill.** For specific calls, choose the reference that matches your task.
 
-I like to try an idea on a real device as soon as it runs. A jump button might look perfectly placed on a computer screen. One round with the phone in your hands will tell you whether your thumb can comfortably reach it.
-
-Now you can tell your AI assistant, “Move the jump button down a little.” It edits the code and updates the game in Fullsee, so you can immediately try another round. You can even ask it to add a light tap of haptic feedback through Capacitor while keeping the game playable in a regular browser.
-
-That’s what I wanted to bring to Fullsee from my years in hybrid development. I hope AI helps each of us make something we love.
+| Document | When to use it |
+| --- | --- |
+| [fullsee-skill.en.md](./fullsee-skill.en.md) | **Teach an agent to use Fullsee.** Discover and connect to a device, install, update and debug Web Demos, and decide when to suggest native features. Install as a user-level skill to reuse it across projects and chats. |
+| [fullsee-api.en.md](./fullsee-api.en.md) | **Control Fullsee from a computer.** Find parameters, response fields and examples for deploying a Demo, opening a preview, taking a screenshot, inspecting elements or streaming logs. |
+| [fullsee-capacitor.en.md](./fullsee-capacitor.en.md) | **Use native features from a web page.** Find JavaScript examples for saving images to Photos, recognizing text and reading aloud, along with OS requirements and browser alternatives. |
 
 ## Frequently asked questions
 
@@ -42,11 +40,11 @@ If your client supports user-level skills, send it this request.
 
 > Install `fullsee-skill.en.md` from `stevenzhang68/Fullsee` on GitHub as a user-level skill and check that it’s discoverable. If GitHub is unavailable, use `stevenzhang6868/fullsee` on Gitee.
 
-The next time you’re vibe coding, try “Update the same Demo in Fullsee and check whether the error is gone.” The Skill asks the agent to check for updates on the first use after seven days and to keep using the local copy offline.
+The next time you’re vibe coding, try “Update the same Demo in Fullsee and check whether the error is gone.”
 
 ### How do I open a local HTML file or zip on iPhone or iPad?
 
-- **One HTML file** — Tap **+** in Fullsee and select the `.html` file from Files. Even if the import button only mentions zip, you can select a single HTML file without compressing it.
+- **One HTML file** — Tap **+** in Fullsee and select the `.html` file from Files. No zip required.
 - **A website with several files** — Put `index.html`, CSS, JavaScript and images in a zip, keeping their relative paths intact. If your frontend requires a build step, export the static site first.
 - **A file in another app** — Choose **Share** or **Open in**, then select Fullsee. You can also paste a direct zip download link into Fullsee.
 
@@ -54,7 +52,9 @@ Imported Demos stay on your device. Fullsee does not upload your code to its ser
 
 ### Can I play my HTML game with my computer off? Will it remember my progress?
 
-Import the game with its scripts, images and sounds. If it needs no server calls, you can play offline. The game needs to save progress itself. Try asking your AI assistant to “Remember my level and pick up where I left off when I reopen the game.”
+If you opened a development URL hosted on your computer, switching it off stops the server. Import the game with its scripts, images and sounds to play offline, provided the game needs no server calls.
+
+The game needs to save progress itself. Try asking your AI assistant to “Remember my level and pick up where I left off when I reopen the game.”
 
 ### Can a Web Demo use my own backend and still work offline?
 
@@ -62,7 +62,7 @@ Yes. Once the frontend and its assets are on your device, local features such as
 
 ### Can an HTML page save images directly to Photos?
 
-Yes. Ask your agent to add a **Save to Photos** button to a poster. A local Demo with Capacitor can save directly to Photos. In a regular browser, the same page can offer a download or let you press and hold the image. [Try the HTML example and browse the plugin catalog](./fullsee-capacitor.en.md)
+Yes. Ask your agent to add a **Save to Photos** button to a poster. A local Demo with Capacitor can save directly to Photos. In a regular browser, the same page can offer a download or let you press and hold the image.
 
 ### How do I preview a website in full screen before publishing it?
 
@@ -74,4 +74,12 @@ Connect your iPhone or iPad and computer to the same Wi-Fi network. Start your d
 
 **With a connected agent** — Keep the preview open and say, “I just tapped Save and nothing happened. Can you check why?” The agent can inspect the screenshot, logs and network requests directly.
 
-[Developer walkthrough](./Guide.en.md) · [Fullsee API reference](./fullsee-api-for-agent.en.md)
+## A note from the creator of Fullsee
+
+In the early days of smartphones, I was part of the first wave of engineers building hybrid apps with native code and HTML5. I’ve spent more than a decade building web apps and browser games.
+
+I like to try an idea on a real device as soon as it runs. A jump button might look perfectly placed on a computer screen. One round with the phone in your hands will tell you whether your thumb can comfortably reach it.
+
+Now you can tell your AI assistant, “Move the jump button down a little.” It edits the code and updates the game in Fullsee, so you can immediately try another round. You can even ask it to add a light tap of haptic feedback through Capacitor while keeping the game playable in a regular browser.
+
+That’s what I wanted to bring to Fullsee from my years in hybrid development. I hope AI helps each of us make something we love.

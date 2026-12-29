@@ -2,7 +2,7 @@
 name: fullsee
 description: "Fullsee の機能を調べるとき、Fullsee Skill 自体を導入・更新するとき、HTML、フロントエンドの zip、Web ページを iPhone や iPad でプレビュー、インストール、更新、デバッグするときに使う。Fullsee 向けの Web プロジェクトでは、写真への保存、PDF 出力、文字認識、読み上げ、触覚フィードバックに使える内蔵 Capacitor プラグインとブラウザでの代替手段を提案する。"
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   language: "ja"
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 依頼の範囲に合わせて進めます。機能についての質問には端末に接続せず、必要な公開資料を参照して答えます。Skill の管理だけなら作業後に、接続だけならセッションの確立を確認した時点で終了します。Safari やネイティブアプリが指定された場合はその指定に従います。接続ツールやペアリング記録はプロジェクトの外に置きます。
 
-- **パソコンからできること**　接続、デプロイ、起動、スクリーンショット、要素の確認、ログ、リアルタイムのイベントは Fullsee API ガイドを参照します。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api-for-agent.ja.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api-for-agent.ja.md)
+- **パソコンからできること**　接続、デプロイ、起動、スクリーンショット、要素の確認、ログ、リアルタイムのイベントは Fullsee API ガイドを参照します。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api.ja.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api.ja.md)
 - **Web ページから呼び出せる機能**　呼び出し例とブラウザでの代替手段は内蔵の Capacitor プラグイン 25 件の一覧を参照します。[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-capacitor.ja.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-capacitor.ja.md)
 
 特定の端末で使える機能は、その端末が返す `guide` と `GET /v1/capabilities` で確認します。

@@ -1,18 +1,16 @@
-[简体中文](./fullsee-api-for-agent.md) · English · [日本語](./fullsee-api-for-agent.ja.md)
+[简体中文](./fullsee-api.md) · English · [日本語](./fullsee-api.ja.md)
 
 # Fullsee API v1 · Desktop API reference
 
-[Setup and examples](./Guide.en.md) · [Fullsee Skill](./fullsee-skill.en.md) · [Capacitor plugins](./fullsee-capacitor.en.md) · [Home](./README.en.md)
+[Fullsee Skill](./fullsee-skill.en.md) · [Capacitor plugins](./fullsee-capacitor.en.md) · [Home](./README.en.md)
 
-This reference is for coding agents and developers working with Fullsee from a computer. To install or update a Demo, see section 03. For a blank screen or an unresponsive button, see sections 04 and 05. To follow logs as someone uses the device, see section 06. For native features your page can call directly, such as saving to Photos or recognizing text, see [Capacitor plugins](./fullsee-capacitor.en.md).
+Use the Fullsee API from a computer to connect to a device, deploy Web Demos and debug them. See section 03 for installation and updates, sections 04–05 for blank screens or unresponsive buttons, and section 06 for live logs. The API cannot delete projects, install iOS apps or control system UI.
 
 **Requests**  All paths are relative to the device discovered through Bonjour. Use HTTPS with HTTP/1.1, open a separate connection for each request and include `Host`. The endpoints in section 01 and the pairing endpoint are public. Include `Authorization: Bearer <token>` on all other requests. Use a native client and omit `Origin`, `Sec-Fetch-Site`, `Transfer-Encoding` and `Content-Encoding`.
 
-**Examples**  Examples show only the relevant request paths, parameters or response excerpts. Replace `P`, `R`, `T` and `S` with the actual `projectId`, `revision`, `taskId` and `sessionId`, respectively. Percent-encode query values using UTF-8. For POST requests, set `Content-Length` to the number of bytes in the body. Except for file uploads, send `application/json`. The limit is 64 KiB, or 32 KiB when opening a project or previewing a URL. If a request fails, read `error` and `message` first.
+**Examples**  Replace `P`, `R`, `T` and `S` with the actual `projectId`, `revision`, `taskId` and `sessionId`, respectively. Percent-encode query values using UTF-8. For POST requests, set `Content-Length` to the number of bytes in the body. Except for file uploads, send `application/json`. The limit is 64 KiB, or 32 KiB when opening a project or previewing a URL. If a request fails, read `error` and `message` first.
 
 ## 01 · Device discovery and documentation
-
-Browse for `_fullsee-api._tcp.local.` using Bonjour on the user’s computer. On a Mac using Network.framework, enable `includePeerToPeer` for both discovery and connection. Group addresses by the `id` in the TXT record and rediscover the device each time you reconnect.
 
 | Request | When to use it | Inputs | How to read the response |
 | --- | --- | --- | --- |
@@ -21,9 +19,20 @@ Browse for `_fullsee-api._tcp.local.` using Bonjour on the user’s computer. On
 | `GET /Fullsee.md` | Read the guide bundled with the device when you need first-time setup examples or the public docs describe a different version. | None. Request this path from the device you discovered. | The `text/markdown` body includes connection and API examples for this build. Skip this request if the session already returned `guide`. |
 | `GET /v1/openapi.json` | When building a client or checking parameters, look up the paths, methods and request bodies supported by this version. | None. | The response is an OpenAPI 3.0.3 document in `application/json`. Find the method under the relevant entry in `paths` to check parameters and response definitions. |
 
-**Example · The device switched Wi-Fi networks**
+**Example · Find the same device after it changes Wi-Fi networks**
 
-Rediscover the device. If the TXT record has `v="1"` and its `id` matches the returned `deviceId`, look up the local pairing record by device ID. Compute SHA-256 over the DER bytes of the leaf certificate from the current TLS connection and encode the fingerprint in lowercase hexadecimal. Verify it before sending each subsequent request. If it changes, stop using the old token.
+Rediscover the device each time you connect. The following example is pseudocode. On Mac, enable `includePeerToPeer` for both discovery and connection in Network.framework.
+
+```text
+services = browse("_fullsee-api._tcp.local.", peerToPeer = onMac)
+device = selectOne(groupBy(services.where(txt.v == "1"), txt.id))
+tls = connectTLS(device.endpoint, peerToPeer = onMac)
+fingerprint = hexLower(SHA256(tls.leafCertificateDER))
+info = getPublic(tls, "/v1/info")
+require(info.service == "Fullsee" and info.protocol == 1 and info.deviceId == device.txt.id)
+```
+
+Fullsee uses a self-signed certificate. Find the pairing record by `deviceId` and verify the certificate fingerprint before sending credentials on each connection. Stop using the old token if the fingerprint changes. See [Fullsee Skill](./fullsee-skill.en.md) for pairing and reconnection.
 
 ## 02 · Pairing, sessions and capabilities
 
@@ -62,6 +71,23 @@ Use `deploy` to save HTML or a static zip to the device, `open` to revisit an in
 
 **Upload requirements**  Upload a nonempty file of up to 64 MiB as `text/html` or `application/zip`. New names can contain up to 255 characters and must fit within 4096 UTF-8 bytes. On `name_conflict`, `unlinked_project` or `revision_conflict`, verify the project association and version before attempting any overwrite.
 
+**Example · Install one HTML file without opening it**
+
+Replace the placeholders in braces. The HTML body is 90 UTF-8 bytes with no trailing newline. Recalculate `Content-Length` if you edit it.
+
+```http
+POST /v1/deploy?name=Counter&open=false HTTP/1.1
+Host: {host}:{port}
+Authorization: Bearer {token}
+Idempotency-Key: {uuid}
+Content-Type: text/html
+Content-Length: 90
+
+<!doctype html><meta charset="utf-8"><title>Counter</title><button id="save">Save</button>
+```
+
+Once `finished=true`, `installed=true` and `status="installed"`, record the project ID and revision and stop. For a later save-only update, use `?projectId=P&revision=R&open=false` with a fresh `Idempotency-Key`. Close the preview first if that project is open.
+
 **Example · The page did not open after installation. Should I upload again?**
 
 ```json
@@ -77,7 +103,7 @@ Use `deploy` to save HTML or a static zip to the device, `open` to revisit an in
 ```
 
 - The files were saved, but another screen prevented the preview from opening. Close that screen and use the `open` request above to open revision `R` of project `P`. A `load_timeout` means Fullsee received no confirmation within 45 seconds. Check the current page first.
-- To save without opening, use `?name=Counter&open=false`. A successful task ends with `status="installed"`. If you are updating a project that is open in preview, close it first. On `404 task_missing`, check the project list. The device keeps only the latest 64 task results.
+- The device keeps the latest 64 task receipts. On `404 task_missing`, check the project list and revision before deciding whether to upload again.
 
 ## 04 · Current page and debugging
 
@@ -95,6 +121,8 @@ Verify the current page first, then include its `sessionId` in the JSON body of 
 | `POST /v1/reload` | Reload a page after editing it on the development server or check whether saved progress survives a reload. | JSON `{"sessionId": "S"}` | `reloading=true` means the reload has started. The outer `sessionId` still belongs to the old page. Check the runtime again, wait for the target page to finish loading and use its new ID. |
 
 **Example · Is something covering the Save button?**
+
+Before reloading, verify the page with `runtime` and read `errors`. Use `inspect` to check the button and compare the result with a `screenshot`.
 
 ```http
 POST /v1/debug/inspect
@@ -125,6 +153,8 @@ POST /v1/debug/inspect
 
 The button is in the viewport and is not disabled, but the hit test at its center found `#mask`. Use the same endpoint to check the position and `pointer-events` of `#mask`. If `hitTarget=true`, the test confirms only that this point hits the button or a descendant. Check the logs to see whether the click handler ran.
 
+**What if the button receives taps but no errors appear?** The HTML in section 03 draws a button without a click handler. Opening that Demo and tapping the button will never save anything. Add the handler, update the same project, tap again on the device and check the saved value. Let the user handle system prompts and actions that require a physical gesture.
+
 ## 05 · Logs, errors and network requests
 
 Before reproducing an issue, get the `cursor` from `/v1/session?guide=0`, then ask the user to perform the action once. All GET endpoints below accept the optional query parameters `after`, `limit`, `wait` and `sessionId`. See section 06 for defaults. These examples assume a starting cursor of `42`.
@@ -147,12 +177,12 @@ If the `data` field of an event contains `{"id": "N", "method": "POST", "url": "
 
 ## 06 · Events and live subscriptions
 
-Events are ordered by `seq` and include `time`, `type` and `data`. All query parameters are optional. The default `after` is 0. Only events with a sequence number greater than this value are returned. The default `limit` is 100, with a range of 1–200. Use `sessionId` to verify the current page. It cannot retrieve the history of a closed page.
+Events are ordered by `seq` and include `time` (milliseconds), `type` and `data`. All query parameters are optional. The default `after` is 0. Only events with a sequence number greater than this value are returned. The default `limit` is 100, with a range of 1–200. Use `sessionId` to verify the current page. It cannot retrieve the history of a closed page.
 
 | Request | When to use it | Inputs | How to read the response |
 | --- | --- | --- | --- |
 | `GET /v1/events` | Read task, page, log and network events together over HTTPS for a one-time check or when the client cannot keep a WebSocket open. | `?after=42&limit=50&wait=15&sessionId=S`. The default `wait` is 0 seconds, with a maximum of 25 seconds. | Process `events[]` and save `next` even if the array is empty. Read again immediately if `more=true`. A `gap=true` response means some records are unavailable. |
-| `WSS /v1/events` | Watch errors and network requests live on the computer while the user operates the device. This helps track intermittent problems over repeated attempts. | Upgrade the connection on the same device with the Bearer token and the query `?after=42&limit=50&sessionId=S`. | After `101`, each JSON text frame contains one batch of events. The stream is read-only. Do not send subscription or acknowledgment messages. Resume from the last `next` after a disconnect. |
+| `WSS /v1/events` | Watch errors and network requests live on the computer while the user operates the device. This helps track intermittent problems over repeated attempts. | Upgrade the connection on the same device with the Bearer token and the query `?after=42&limit=50&sessionId=S`. | After `101`, each JSON text frame contains one batch of events. The stream is read-only. Do not send subscription or acknowledgment messages. Resume from the last `next` after a disconnect. Handle `ping/pong` frames and send commands over HTTPS. |
 
 **Example · Show the agent only events from this action**
 
