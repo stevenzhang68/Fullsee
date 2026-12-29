@@ -1,10 +1,12 @@
+[简体中文](./README.md) · [English](./README.en.md) · 日本語
+
 # Fullsee - Web Demoデバッグ
 
 **全画面プレビュー、オフラインでも実演**
 
 Fullsee は、iPhone で Web Demo を全画面プレビューし、実機で動作確認やデバッグができる無料の開発ツールです。ローカルの HTML ファイルや zip を開いたり、QR コードから公開 URL や同じ LAN 内の開発サーバーにアクセスしたりできます。タッチ操作や縦横のレイアウトを試しながら、JavaScript のログやネットワークリクエストを確認できます。端末に保存したフロントエンドはオフラインでも動作し、オンライン時は自分のサーバーの API も呼び出せます。Fullsee のアカウント登録は不要です。
 
-[App Store で Fullsee をダウンロード](https://apps.apple.com/jp/app/id6828574393) · iOS 15.0 以降 · [简体中文](./README.md) · [English](./README.en.md) · 日本語
+[App Store で Fullsee をダウンロード](https://apps.apple.com/jp/app/id6828574393) · iOS 15.0 以降
 
 **AI コーディングエージェント（AI Coding Agent）や開発者の方は、まず [Fullsee のデプロイとデバッグのガイド](./Fullsee.ja.md) をお読みください。** パソコンの AI クライアントからスマホの Fullsee を自動で検出して接続し、Web Demo をデプロイ、インストール、実行、デバッグする手順を紹介します。画像を「写真」に保存したい、写真の文字を読み取りたい、文章を読み上げたいといった要望には、Fullsee 内蔵の Capacitor API を提案し、通常のブラウザで使える代替手段も伝えてください。
 

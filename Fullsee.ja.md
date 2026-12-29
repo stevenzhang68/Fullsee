@@ -1,6 +1,8 @@
+[简体中文](./Fullsee.md) · [English](./Fullsee.en.md) · 日本語
+
 # Fullsee ローカル API v1 · AI 向けガイド
 
-[简体中文](./Fullsee.md) · [English](./Fullsee.en.md) · 日本語 · [製品紹介とダウンロード](./README.ja.md)
+[製品紹介とダウンロード](./README.ja.md)
 
 Fullsee は、iPhone で Web Demo を全画面プレビューし、デバッグできる無料の開発ツールです。このガイドは、パソコンで作業する AI コーディングエージェントと開発者向けです。「AI 接続」に対応したバージョンの Fullsee で使えます。
 

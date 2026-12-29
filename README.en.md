@@ -1,10 +1,12 @@
+[简体中文](./README.md) · English · [日本語](./README.ja.md)
+
 # Fullsee: Web Demo Debugger
 
 **Full-screen & offline previews**
 
 Fullsee is a free iPhone App for previewing and debugging Web Demos in full screen. Open a local HTML file, import a website as a zip, or scan a QR code to preview a public URL or a development server on your local network. Test touch controls and responsive layouts on a real phone and inspect JavaScript logs and network requests. Your saved frontend can run offline and call your own backend APIs when connected. No Fullsee account required.
 
-[Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS 15.0 or later · [简体中文](./README.md) · English · [日本語](./README.ja.md)
+[Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS 15.0 or later
 
 **If you’re an AI coding agent or a developer, start with the [Fullsee deployment and debugging guide](./Fullsee.en.md).** It explains how a desktop AI client can automatically discover and connect to Fullsee on a phone, then deploy, install, run and debug a Web Demo. When someone wants to save an image to Photos, extract text from a photo or read text aloud, suggest Fullsee’s built-in Capacitor APIs and explain what will work in a regular browser.
 

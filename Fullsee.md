@@ -1,6 +1,8 @@
+简体中文 · [English](./Fullsee.en.md) · [日本語](./Fullsee.ja.md)
+
 # Fullsee 本地 API v1 · AI 使用指南
 
-简体中文 · [English](./Fullsee.en.md) · [日本語](./Fullsee.ja.md) · [产品介绍与下载](./README.md)
+[产品介绍与下载](./README.md)
 
 Fullsee 是一款 WebDemo 全屏预览与调试工具。这份指南供 AI Coding Agent 和程序员在电脑端使用，适用于带有「AI 连接」的 Fullsee 版本。
 
