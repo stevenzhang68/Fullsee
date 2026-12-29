@@ -1,4 +1,4 @@
-[English](./README.md) · [简体中文](./README.zh.md) · 日本語
+[English](./README.md) · [简体中文](./fullsee-readme.zh.md) · 日本語
 
 # Fullsee - Web Demoデバッグ
 

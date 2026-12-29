@@ -2,7 +2,7 @@
 
 # Fullsee 内蔵 Capacitor プラグイン一覧と JavaScript の使い方
 
-[Fullsee トップ](./README.ja.md) · [AI からの操作と API](./fullsee-api.ja.md) · [Fullsee Skill](./skills/fullsee/SKILL.ja.md)
+[Fullsee トップ](./fullsee-readme.ja.md) · [AI からの操作と API](./fullsee-api.ja.md) · [Fullsee Skill](./skills/fullsee/SKILL.ja.md)
 
 HTML で作ったポスターを「写真」に保存したり、単語帳を読み上げたり、レシートをスキャンして文字を読み取り PDF に出力したりできます。**Fullsee はローカルの Web Demo 用に Capacitor iOS 9.2.1 を内蔵し、公式・コミュニティの 25 の機能に対応しています。** 内訳はネイティブプラグイン 24 個と、JavaScript イベントを使う Motion です。以下はこのランタイムの一覧です。別のバージョンでは端末の対応状況を確認してください。
 

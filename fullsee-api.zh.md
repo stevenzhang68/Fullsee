@@ -2,7 +2,7 @@
 
 # Fullsee API v1 · 电脑端接口参考
 
-[Fullsee Skill](./skills/fullsee/SKILL.zh.md) · [Capacitor 插件](./fullsee-capacitor.zh.md) · [首页](./README.zh.md)
+[Fullsee Skill](./skills/fullsee/SKILL.zh.md) · [Capacitor 插件](./fullsee-capacitor.zh.md) · [首页](./fullsee-readme.zh.md)
 
 电脑上的 Coding Agent 或开发者可以用 Fullsee API 连接设备、部署和调试 Web Demo。安装与更新看第 03 组，排查白屏或按钮失灵看第 04、05 组，实时观察日志看第 06 组。API 不提供删除项目、安装 iOS App 或控制系统界面的操作。
 

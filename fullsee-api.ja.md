@@ -2,7 +2,7 @@
 
 # Fullsee API v1 · パソコン向け API リファレンス
 
-[Fullsee Skill](./skills/fullsee/SKILL.ja.md) · [Capacitor プラグイン](./fullsee-capacitor.ja.md) · [トップ](./README.ja.md)
+[Fullsee Skill](./skills/fullsee/SKILL.ja.md) · [Capacitor プラグイン](./fullsee-capacitor.ja.md) · [トップ](./fullsee-readme.ja.md)
 
 Fullsee API を使うと、パソコンから端末に接続して Web Demo をデプロイし、デバッグできます。インストールや更新は第 03 節、画面が真っ白になる場合やボタンが反応しない場合は第 04・05 節、ログをリアルタイムで確認する方法は第 06 節をご覧ください。プロジェクトの削除、iOS アプリのインストール、システム画面の操作には対応していません。
 
