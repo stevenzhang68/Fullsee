@@ -42,7 +42,9 @@ Fullsee は自己署名証明書を使います。`deviceId` でペアリング�
 | --- | --- | --- | --- |
 | `POST /v1/pair` | このパソコンを初めて接続するときや、トークンが無効になって再ペアリングするときに使います。ユーザーが端末でパソコン名とペアリングコードを照合し、接続を許可するとトークンを取得できます。 | 初回は `{"name": "My Mac"}`。名前は UTF-8 で 96 バイト以内です。<br>以降は約 1 秒ごとに `{"challenge": "<受け取った値>"}` を送信します。 | 初回の `202` で `challenge` と `expiresIn=90`（秒）を受け取ります。以降は `202` なら待機を続け、`410` なら中止します。`200` で `deviceId`、`clientId`、`cursor` と、一度だけ発行される `token` が返ります。 |
 | `GET /v1/session` | プロジェクトの切り替え、新しいチャットの開始、端末のネットワーク変更後に再接続します。デバッグ前に最新のイベントカーソルを取得することもできます。 | 保存済みのトークンを使います。 | `200` で `deviceId`、`clientId`、`cursor` が返ります。端末 ID を照合してから操作を続けます。`401` なら再ペアリングします。 |
-| `GET /v1/capabilities` | アップロード前に、端末が受け取れるファイル形式を確認します。ローカルの Web ページに画像の保存機能を追加する場合は、対応するプラグインの有無も調べます。 | なし。 | `appVersion`、`osVersion`、`protocol`、`deploy` を確認します。<br>実行環境は `localRuntime` と `urlRuntime`、プラグインは `capacitor` と `plugins` で調べます。ほかに `events`、`cloudEnabled` があります。`deployOpenDefault=false` なら、既定では保存だけ行います。`debug` に `close` があれば、プレビューを閉じられます。旧版ではこの 2 項目がない場合があります。 |
+| `GET /v1/capabilities` | アップロード前に、端末が受け取れるファイル形式を確認します。ローカルの Web ページに画像の保存機能を追加する場合は、対応するプラグインの有無も調べます。 | なし。 | `appVersion`、`appBuild`、`buildId`、`osVersion`、`protocol`、`deploy` を確認します。<br>実行環境は `localRuntime` と `urlRuntime`、プラグインは `capacitor` と `plugins` で調べます。ほかに `events`、`cloudEnabled` があります。`deployOpenDefault=false` なら、既定では保存だけ行います。`debug` に `close` があれば、プレビューを閉じられます。旧版ではこの 2 項目がない場合があります。 |
+
+**ビルドの識別**　`appVersion` は Fullsee のバージョン、`appBuild` は文字列形式のビルド番号です。`buildId` はパッケージ作成時に生成される UUID で、再起動しても変わりません。同じバージョンとビルド番号で作り直すと新しい ID になります。ID は一致の確認にだけ使います。デモの版とページのセッションは `GET /v1/runtime` の `revision` と `sessionId` で確認します。旧版や情報を取得できない場合は `appBuild` や `buildId` が省略されることがあります。バージョン番号だけでは同じパッケージかどうかはわかりません。
 
 画像を写真ライブラリに保存できるか調べるには、まず `localRuntime="capacitor"` を確認し、`plugins` で `MediaSaver` の `methods` に `savePhoto` が含まれているかを調べます。最後に第 04 節の手順で、プレビュー中のプロジェクトがローカルにあることを確認します。URL のプレビューには Web 環境が使われます。
 
@@ -179,10 +181,17 @@ POST /v1/debug/inspect
 | リクエスト | 用途 | パラメーター | レスポンスの見方 |
 | --- | --- | --- | --- |
 | `GET /v1/debug/logs` | コンソール出力、例外、ネイティブ機能の呼び出しなどを時系列で追い、処理がどこまで進んだかを確認します。 | `?after=42&sessionId=S`。`limit`、`wait` も指定できます。 | `events[].type` と `data` を順に確認します。コンソールの記録には `level`、`message`、`args` があります。通信は `network` で別途確認します。 |
-| `GET /v1/debug/errors` | ページが報告した例外だけを抽出し、発生時刻とエラーメッセージを手がかりに該当するコードを探します。 | `?after=42&limit=20&sessionId=S`。`wait` も指定できます。 | `events[].data.message` を読みます。エラーが記録されていなくても、HTTP ステータスとプラグインの呼び出し結果は別途確認します。 |
-| `GET /v1/debug/nativeLogs` | vConsole を開かずに、ページが呼び出した Capacitor のネイティブメソッドとその応答を確認します。 | `?after=42&wait=5&sessionId=S`。`limit` も指定できます。 | `data.callId` で同じ `plugin`、`method` の呼び出しを特定し、`phase` を `started` から `resolved` または `rejected` まで追います。失敗時は `code` と `message` を確認します。 |
+| `GET /v1/debug/errors` | ページが報告したエラーだけを抽出し、発生時刻とエラーメッセージを手がかりに該当するコードを探します。 | `?after=42&limit=20&sessionId=S`。`wait` も指定できます。 | `events[].data.source` と `data.message` を確認します。エラーが記録されていなくても、HTTP ステータスとプラグインの呼び出し結果は別途確認します。 |
+| `GET /v1/debug/nativeLogs` | vConsole を開かずに、ページが呼び出した Capacitor のネイティブメソッドとその応答を確認します。 | `?after=42&wait=5&sessionId=S`。`limit` も指定できます。 | `data.source="native"` はプラグインブリッジからの記録です。`data.callId` で同じ `plugin`、`method` の呼び出しを特定し、`phase` を `started` から `resolved` または `rejected` まで追います。失敗時は `code` と `message` を確認します。 |
 | `GET /v1/debug/network` | Web ページからのリクエストを一覧で確認し、送信先、レスポンスのステータス、所要時間から通信の失敗や遅延の原因を調べます。 | `?after=42&sessionId=S`。`limit`、`wait` も指定できます。 | `events[].data.id` が同じ更新をまとめ、`method`、`url`、`readyState`、`status`、`durationMs` を確認します。途中で `status=0` が出ても、まだ失敗とは判断できません。 |
 | `POST /v1/debug/networkDetail` | リクエスト ID から通信の詳細を取得し、実際に送信したパラメーターとサーバーの応答を照合します。 | JSON `{"sessionId": "S", "id": "N"}`。`id` には上の行の `data.id` をそのまま使います。 | `id`、`url`、`method`、`status`、`durationMs` を確認します。`requestHeaders`、`body` を `responseHeaders`、`response` と照合します。`truncated` は応答のスナップショットが途中で切り詰められたかを示します。 |
+
+**イベントの発生元**　`logs` と `/v1/events`（HTTPS、WSS）でも同じ `data.source` を確認できます。旧版では省略される場合があります。発生元は記録の経路を示します。操作の結果は別途確認してください。
+
+- `type="error"` は `errors` に記録されます。`console` は `console.error` の呼び出し、`exception` は未捕捉の JavaScript 例外、`unhandledRejection` は未処理の Promise の拒否、`resource` は画像やスクリプトなどの読み込み失敗を示します。`unknown` の場合や旧版でフィールドがない場合は発生元を不明とします。
+- `type="native"` は `nativeLogs` に記録されます。呼び出し開始時も応答時も発生元は `native` です。拒否は `phase="rejected"` で確認します。ブリッジは拒否を `errors` に重複して記録しません。
+
+リソースの読み込みエラーはウィンドウに届いたものだけが対象です。文書に追加していない `new Image()` の失敗は `resource` に記録されないことがあります。デバッグ用のフレームワークが同じ例外をコンソールにも出力すると、`exception` と `console` の両方が記録されます。記録の件数がそのまま不具合の件数になるとは限りません。
 
 **プラグインの動作確認**　`resolved` はプラグインが正常に応答したことを示します。ユーザーが操作をキャンセルした場合にも返ることがあります。`data.permissions` があれば権限の状態（例 `{"photos":"denied"}`）を確認します。`data.outcome` には、 `cancelled`（キャンセル）、`notCompleted`（未完了）、`permissionDenied`（権限の拒否）、`timeout`（タイムアウト）のいずれかが記録されることがあります。メソッドごとにページが受け取った値と実際の動作を照合します。音や振動などはユーザーが確認するまで、呼び出し結果だけを報告します。
 

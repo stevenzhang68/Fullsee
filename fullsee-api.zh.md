@@ -42,7 +42,9 @@ Fullsee 使用自签名证书。用 `deviceId` 查找配对记录，在每条 HT
 | --- | --- | --- | --- |
 | `POST /v1/pair` | 首次授权这台电脑，或旧令牌失效时重新配对。先让用户在设备上核对电脑名称和匹配码，再领取令牌。 | 首次发 `{"name": "My Mac"}`，名称最多 96 个 UTF-8 字节。<br>之后约每秒发 `{"challenge": "<原值>"}`。 | 首次 `202` 返回 `challenge` 和 `expiresIn=90` 秒。后续 `202` 继续等，`410` 停止。`200` 返回 `deviceId`、`clientId`、`cursor` 和只发放一次的 `token`。 |
 | `GET /v1/session` | 换项目、重开聊天或设备换网后恢复连接。调试前也可以用它获取最新的事件游标。 | 使用已保存的令牌。 | `200` 返回 `deviceId`、`clientId` 和 `cursor`。核对设备身份后即可继续操作。`401` 时重新配对。 |
-| `GET /v1/capabilities` | 上传前确认设备能接收什么文件。要给本地网页加「保存到相册」时，先查这台设备有没有相应插件。 | 无。 | 查看 `appVersion`、`osVersion`、`protocol`、`deploy`。<br>运行环境见 `localRuntime`、`urlRuntime`，插件见 `capacitor`、`plugins`。另有 `events`、`cloudEnabled`。`deployOpenDefault=false` 表示默认只安装。`debug` 包含 `close` 时可关闭预览。旧版可能缺少这两项。 |
+| `GET /v1/capabilities` | 上传前确认设备能接收什么文件。要给本地网页加「保存到相册」时，先查这台设备有没有相应插件。 | 无。 | 查看 `appVersion`、`appBuild`、`buildId`、`osVersion`、`protocol`、`deploy`。<br>运行环境见 `localRuntime`、`urlRuntime`，插件见 `capacitor`、`plugins`。另有 `events`、`cloudEnabled`。`deployOpenDefault=false` 表示默认只安装。`debug` 包含 `close` 时可关闭预览。旧版可能缺少这两项。 |
+
+**核对构建**　`appVersion` 是 Fullsee 版本，`appBuild` 是字符串形式的构建号。`buildId` 是打包时生成的 UUID，同一安装包重启后不变。同版本、同构建号重新打包也会得到新 ID。只比较是否相同，不用它判断新旧。Demo 版本和页面会话分别看 `GET /v1/runtime` 的 `revision` 和 `sessionId`。旧版或信息不可用时可能缺少 `appBuild` 或 `buildId`，此时无法仅凭版本号确认是同一个包。
 
 要确认能否保存图片，先看 `localRuntime="capacitor"`，再检查 `plugins` 中 `MediaSaver` 的 `methods` 是否包含 `savePhoto`。最后用第 04 组确认正在预览本地项目。网址预览走 Web 环境。
 
@@ -179,10 +181,17 @@ POST /v1/debug/inspect
 | 请求 | 用途 | 输入参数 | 返回值与判断 |
 | --- | --- | --- | --- |
 | `GET /v1/debug/logs` | 按时间顺序查看控制台输出、异常和原生调用等事件，确定程序执行到了哪一步。 | `?after=42&sessionId=S`。可加 `limit`、`wait`。 | 依次看 `events[].type` 和 `data`。控制台记录有 `level`、`message`、`args`。要看请求另查 `network`。 |
-| `GET /v1/debug/errors` | 单独查看网页上报的异常，结合出错时间和错误信息定位对应代码。 | `?after=42&limit=20&sessionId=S`。可加 `wait`。 | 读 `events[].data.message`。没有错误记录时，仍需单独检查 HTTP 状态和插件调用结果。 |
-| `GET /v1/debug/nativeLogs` | 追踪网页调用的 Capacitor 原生方法和回调，无需打开 vConsole。 | `?after=42&wait=5&sessionId=S`。可加 `limit`。 | 按 `data.callId` 串起同一 `plugin`、`method` 的 `phase`。从 `started` 追到 `resolved` 或 `rejected`，失败时查看 `code`、`message`。 |
+| `GET /v1/debug/errors` | 单独查看网页错误，结合出错时间和错误信息定位对应代码。 | `?after=42&limit=20&sessionId=S`。可加 `wait`。 | 查看 `events[].data.source` 和 `data.message`。没有错误记录时，仍需单独检查 HTTP 状态和插件调用结果。 |
+| `GET /v1/debug/nativeLogs` | 追踪网页调用的 Capacitor 原生方法和回调，无需打开 vConsole。 | `?after=42&wait=5&sessionId=S`。可加 `limit`。 | `data.source="native"` 表示来自插件桥。按 `data.callId` 串起同一 `plugin`、`method` 的 `phase`。从 `started` 追到 `resolved` 或 `rejected`，失败时查看 `code`、`message`。 |
 | `GET /v1/debug/network` | 查看网页发出的网络请求，对照目标地址、响应状态和耗时定位失败或延迟。 | `?after=42&sessionId=S`。可加 `limit`、`wait`。 | 按 `events[].data.id` 合并同一请求的更新。检查 `method`、`url`、`readyState`、`status` 和 `durationMs`。中途的 `status=0` 还不能判定失败。 |
 | `POST /v1/debug/networkDetail` | 按请求 ID 查看请求和响应的详细内容，核对实际发送的参数和服务端返回的结果。 | JSON `{"sessionId": "S", "id": "N"}`。`id` 使用上一行 `data.id` 的原值。 | 核对 `id`、`url`、`method`、`status`、`durationMs`。对照 `requestHeaders`、`body` 与 `responseHeaders`、`response`。`truncated` 标记响应快照是否截断。 |
+
+**事件来源**　`logs` 和 `/v1/events`（HTTPS、WSS）保留相同的 `data.source`。新字段按事件类型读取，旧版可能省略。来源说明记录的产生方式，无法证明操作结果。
+
+- `type="error"` 出现在 `errors` 中。`console` 表示调用了 `console.error`，`exception` 表示未捕获的 JavaScript 异常，`unhandledRejection` 表示未处理的 Promise 拒绝，`resource` 表示图片、脚本等资源加载失败。来源为 `unknown` 或旧版缺少字段时，保留为未知。
+- `type="native"` 出现在 `nativeLogs` 中。开始和回调的来源都是 `native`，拒绝看 `phase="rejected"`。插件拒绝不会额外写入 `errors`。
+
+只记录传到窗口的资源错误。未加入文档的 `new Image()` 可能没有 `resource` 记录。调试框架可能把同一次异常再打印到控制台，分别产生 `exception` 和 `console` 两条记录。记录数不能直接当作故障数。
 
 **核实插件效果**　有些插件即使在用户取消操作时也会返回 `resolved`。部分调用会在 `data.permissions` 里列出权限状态（如 `{"photos":"denied"}`），或用 `data.outcome` 标明 `cancelled`（已取消）、`notCompleted`（未完成）、`permissionDenied`（权限被拒绝）或 `timeout`（超时）。逐项对照网页返回值和实际效果。声音、振动等需要用户确认的效果，确认前只报告调用结果。
 
