@@ -1,24 +1,18 @@
 [简体中文](./Guide.md) · English · [日本語](./Guide.ja.md)
 
-# Fullsee guide · Connect a device, deploy a web page and debug it
+# Fullsee developer walkthrough · Deploy HTML and debug a Save button
 
 [About Fullsee and download](./README.en.md) · [Fullsee Skill](./fullsee-skill.en.md) · [Desktop API](./Fullsee.en.md) · [Capacitor plugins](./Capacitor.en.md)
 
-The Fullsee v1 API lets desktop agents and developers deploy and debug Web Demos inside Fullsee. It cannot delete projects, install iOS apps or control system screens remotely.
+This walkthrough follows a page with an unresponsive Save button. Connect to an iPhone or iPad from your computer, deploy the HTML, inspect the page and verify the fix. For device setup, see the [first connection steps in the README](./README.en.md).
 
-## 1. Connect a desktop AI assistant to your phone
-
-Open **AI Connection** at the top right of Fullsee, turn on **Allow computer connections** and allow local network access if prompted. Leave the panel open for first pairing. The same Wi-Fi network usually works. A nearby Mac and iPhone or iPad can also connect peer to peer with Wi-Fi on, even on different networks.
-
-Tap **Copy message and links** and paste into an AI client that can run local commands on your computer and reach your phone. The agent can read the Skill from either GitHub or Gitee. If both are unreachable, send the following request instead.
-
-> Find `_fullsee-api._tcp` via Bonjour on the LAN or a Mac peer-to-peer connection. Follow the HTTPS home page instructions to connect.
-
-Compare the computer name and the eight-character code on both screens. If they match, tap **Allow** on the device. Keep Fullsee in the foreground. Try “Install this HTML file on my phone and leave it closed” or “Open that project and find out why the Save button does nothing.”
-
-If your version lacks **AI Connection** or your assistant can only chat, ask for an HTML file or a static zip and import it with **+** in Fullsee. The steps below are for the AI agent or developer working on the computer.
+## 1. Discover the device and establish a session
 
 **If the current pairing or resumed session already returned `guide`, continue with that device’s instructions.** If the user only asked to connect, report the result and stop.
+
+If the public Skill is unavailable, send this request directly to the agent.
+
+> Find `_fullsee-api._tcp` via Bonjour on the LAN or a Mac peer-to-peer connection. Follow the HTTPS home page instructions to connect.
 
 ### Discover the device
 
@@ -131,3 +125,5 @@ The example HTML renders a button without attaching a click handler. Even with n
 - **No device found** — Keep Fullsee in the foreground, check Wi-Fi and local network access on both devices, then rediscover. On a Mac, try nearby peer-to-peer discovery before changing networks. If prompted, complete the app’s online version check.
 - **`401` or `403 pair_closed`** — Pair again after a `401`. For `pair_closed`, ask the user to open AI Connection in Fullsee.
 - **`409 revision_conflict` or `409 page_changed`** — Read the latest project or runtime. Confirm the intended target before proceeding. Never replay an old command on a different page.
+
+The Fullsee v1 API lets desktop agents and developers deploy and debug Web Demos inside Fullsee. It cannot delete projects, install iOS apps or control system screens remotely.

@@ -1,24 +1,18 @@
 简体中文 · [English](./Guide.en.md) · [日本語](./Guide.ja.md)
 
-# Fullsee 实操指南 · 连接手机、部署网页和调试
+# Fullsee 开发者示例 · 用 API 部署 HTML 并排查按钮失灵
 
 [产品介绍与下载](./README.md) · [Fullsee Skill](./fullsee-skill.md) · [电脑端操作 API](./Fullsee.md) · [Capacitor 插件](./Capacitor.md)
 
-Fullsee API v1 供电脑上的 AI 和开发者操作 Fullsee 内的 Web Demo。它支持部署和调试，不提供删除项目、安装 iOS App 或远程控制系统界面的接口。
+以一个点了「保存」却没有反应的网页为例，演示如何从电脑连接 iPhone 或 iPad、部署 HTML、检查页面并验证修复。设备端准备见 [README 中的首次连接步骤](./README.md)。
 
-## 1. 让电脑上的 AI 连接手机
-
-打开 Fullsee 首页右上角的「AI 连接」，开启「允许电脑连接」，按提示允许本地网络访问。首次配对请留在这个窗口。电脑和手机通常连同一 Wi-Fi 即可。附近的 Mac 与 iPhone 或 iPad 也能点对点连接，双方打开 Wi-Fi 即可。
-
-点「复制说明和链接」，粘贴给能在电脑上执行命令并访问手机的 AI 客户端。复制内容包含 GitHub 和 Gitee 两个 Skill 链接，读取任意一份即可。两站都无法访问时，也可以直接发下面这句话。
-
-> 用 Bonjour 找 `_fullsee-api._tcp`（内网或 Mac 点对点），按 HTTPS 首页提示连接。
-
-核对电脑名称和两边的 8 位匹配码，一致后在手机上点「允许连接」。保持 Fullsee 在前台。接下来可以说「把这个 HTML 装到手机上，先别打开」，也可以说「打开刚才的项目，看看保存按钮为什么没反应」。
-
-如果找不到「AI 连接」入口，或 AI 只能聊天，可以让 AI 交付 HTML 或静态 zip，从 Fullsee 的「＋」手动导入。下文的发现、请求和调试步骤由电脑端 AI 或开发者执行。
+## 1. 发现设备并建立会话
 
 **如果本次配对或恢复会话已返回 `guide`，直接按设备指南继续。** 仅要求连接时，报告结果后停止。
+
+如果电脑无法读取公开 Skill，可以把这句话直接发给 AI。
+
+> 用 Bonjour 找 `_fullsee-api._tcp`（内网或 Mac 点对点），按 HTTPS 首页提示连接。
 
 ### 在电脑上发现设备
 
@@ -131,3 +125,5 @@ POST /v1/debug/screenshot
 - **找不到设备**　确认 Fullsee 在前台且允许连接，检查两端的 Wi-Fi 和本地网络访问权限，再重新发现。Mac 优先尝试附近的点对点连接。若手机提示需要完成版本核验，先按提示联网核验。
 - **401 或 403 pair_closed**　凭据失效时重新配对。配对窗口未打开时，请用户打开「AI 连接」。
 - **409 revision_conflict 或 409 page_changed**　重新读取项目版本或当前页面，确认目标后再继续。不要在新页面上重放旧命令。
+
+Fullsee API v1 供电脑上的 AI 和开发者操作 Fullsee 内的 Web Demo。它支持部署和调试，不提供删除项目、安装 iOS App 或远程控制系统界面的接口。
