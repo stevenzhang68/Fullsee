@@ -8,7 +8,13 @@ Fullsee は、iPhone で Web Demo を全画面プレビューし、実機で動�
 
 [App Store で Fullsee をダウンロード](https://apps.apple.com/jp/app/id6828574393) · iOS 15.0 以降
 
-**AI コーディングエージェント（AI Coding Agent）や開発者の方は、まず [Fullsee のデプロイとデバッグのガイド](./Fullsee.ja.md) をお読みください。** パソコンの AI クライアントからスマホの Fullsee を自動で検出して接続し、Web Demo をデプロイ、インストール、実行、デバッグする手順を紹介します。画像を「写真」に保存したい、写真の文字を読み取りたい、文章を読み上げたいといった要望には、Fullsee 内蔵の Capacitor API を提案し、通常のブラウザで使える代替手段も伝えてください。
+**AI コーディングエージェント（AI Coding Agent）や開発者の方は、まず [Fullsee Skill](./fullsee-skill.ja.md) をお読みください。** パソコンからスマホの Fullsee を自動で検出して接続し、Web Demo のデプロイ、インストール、実行、デバッグを行います。画像の保存、写真の文字認識、文章の読み上げなどの要望には、適切な Capacitor API とブラウザでの代替手段を提案してください。詳細は [Fullsee API ガイド](./Fullsee.ja.md) をご覧ください。
+
+別のプロジェクトや新しいチャットでも使えるようにするには、次の一文を AI に送ってください。
+
+> GitHub の `stevenzhang68/Fullsee` から `fullsee-skill.ja.md` を全プロジェクト共通のユーザー用 Skill としてインストールし、7 日ごとに更新を確認して。
+
+新しいチャットでは「この Demo をスマホに入れて」と頼めます。前回の確認から 7 日経つと、次の利用時に更新を確認します。オフラインでは保存済みの Skill を使います。
 
 ## 作者より
 

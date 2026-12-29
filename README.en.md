@@ -8,7 +8,13 @@ Fullsee is a free iPhone App for previewing and debugging Web Demos in full scre
 
 [Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS 15.0 or later
 
-**If you’re an AI coding agent or a developer, start with the [Fullsee deployment and debugging guide](./Fullsee.en.md).** It explains how a desktop AI client can automatically discover and connect to Fullsee on a phone, then deploy, install, run and debug a Web Demo. When someone wants to save an image to Photos, extract text from a photo or read text aloud, suggest Fullsee’s built-in Capacitor APIs and explain what will work in a regular browser.
+**If you’re an AI coding agent or a developer, start with the [Fullsee Skill](./fullsee-skill.en.md).** Discover and connect to Fullsee on an iPhone or iPad from the user’s computer, then deploy, install, run and debug Web Demos. When the user wants to save an image to Photos, extract text from a photo or read text aloud, suggest a suitable Capacitor API and explain the browser fallback. See the [Fullsee API guide](./Fullsee.en.md) for details.
+
+To reuse Fullsee across projects and new sessions, send your AI this request.
+
+> Install `fullsee-skill.en.md` from `stevenzhang68/Fullsee` on GitHub as a user-level skill for all my projects. Check for updates every 7 days.
+
+In a new session, try “Install this Demo on my phone.” The agent checks for updates on the first use after 7 days and keeps using the local copy when offline.
 
 ## A note from the creator of Fullsee
 

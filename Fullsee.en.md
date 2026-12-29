@@ -2,9 +2,11 @@
 
 # Fullsee local API v1 · Guide for AI assistants
 
-[About Fullsee and download](./README.en.md)
+[Install the Fullsee Skill](./fullsee-skill.en.md) · [About Fullsee and download](./README.en.md)
 
 Fullsee is a free iPhone tool for full-screen Web Demo previews and debugging. This guide is for AI coding agents and developers working on a computer with a version of Fullsee that supports AI Connection.
+
+When the user asks to reuse Fullsee across projects and sessions, save the entire `fullsee-skill.en.md`, including its YAML header, as `fullsee/SKILL.md` in the client’s user-level skills directory. Follow its update instructions. Use the device’s `guide` only for the current session.
 
 **If you received a `guide` in a successful pairing or session response, you’re connected.** Use the guide from that device for this session. Continue with the user’s request. If they only asked to connect, confirm the connection and stop there.
 

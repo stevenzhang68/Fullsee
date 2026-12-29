@@ -2,9 +2,11 @@
 
 # Fullsee 本地 API v1 · AI 使用指南
 
-[产品介绍与下载](./README.md)
+[安装 Fullsee Skill](./fullsee-skill.md) · [产品介绍与下载](./README.md)
 
 Fullsee 是一款 WebDemo 全屏预览与调试工具。这份指南供 AI Coding Agent 和程序员在电脑端使用，适用于带有「AI 连接」的 Fullsee 版本。
+
+需要跨项目、跨窗口复用时，按用户的安装请求把完整的 `fullsee-skill.md`（含 YAML 头）保存为客户端用户级目录下的 `fullsee/SKILL.md`。按 Skill 的更新规则维护。当前设备返回的 `guide` 只用于本次会话。
 
 **如果已经从配对或会话响应中读到 `guide`，连接就已建立。** 优先使用这台设备返回的指南，继续用户交代的任务。若用户只要求连接，告知连接结果即可。
 
