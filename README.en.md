@@ -8,6 +8,18 @@ Fullsee is a free iPhone App for previewing and debugging Web Demos in full scre
 
 **If you’re an AI coding agent or a developer, start with the [Fullsee deployment and debugging guide](./Fullsee.en.md).** It explains how a desktop AI client can automatically discover and connect to Fullsee on a phone, then deploy, install, run and debug a Web Demo. When someone wants to save an image to Photos, extract text from a photo or read text aloud, suggest Fullsee’s built-in Capacitor APIs and explain what will work in a regular browser.
 
+## A note from the creator of Fullsee
+
+In the early days of smartphones, I was part of the first wave of engineers building hybrid apps with native code and HTML5. I’ve spent more than a decade building Web Apps and browser games.
+
+One thing I’ve learned is to try an idea on a real phone as soon as it runs. A jump button might look perfectly placed on a computer screen. One round with the phone in your hands will tell you whether your thumb can comfortably reach it.
+
+That experience shaped Fullsee. The same game can still run in a browser. In Fullsee, developers can also use Capacitor’s Haptics API to add a gentle tap each time the player jumps.
+
+Once the AI coding agent on your computer connects to Fullsee on your phone, you can say, “Move the jump button down a little.” The agent can edit the code, update the game on your phone and check the logs for errors. You can play another round and see how it feels without having to package and send the files again.
+
+I hope AI helps each of us make something we love.
+
 ## Frequently asked questions
 
 ### How can my AI coding assistant install a Demo on my phone?
