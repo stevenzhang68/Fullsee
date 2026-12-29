@@ -1,4 +1,4 @@
-[简体中文](./README.md) · [English](./README.en.md) · 日本語
+[English](./README.md) · [简体中文](./README.zh.md) · 日本語
 
 # Fullsee - Web Demoデバッグ
 
@@ -18,7 +18,7 @@ Capacitor 9.2.1 ランタイムを内蔵した Fullsee では、iOS / iPadOS 16 
 
 | ドキュメント | 用途 |
 | --- | --- |
-| [fullsee-skill.ja.md](./fullsee-skill.ja.md) | **AI に Fullsee の使い方を教える。** 端末の自動検出と接続、Web Demo のインストール・更新・デバッグの手順や、ネイティブ機能を提案する場面を説明します。ユーザー共通の Skill としてインストールすると、別のプロジェクトやチャットでも使えます。 |
+| [SKILL.ja.md](./skills/fullsee/SKILL.ja.md) | **AI に Fullsee の使い方を教える。** 端末の自動検出と接続、Web Demo のインストール・更新・デバッグの手順や、ネイティブ機能を提案する場面を説明します。ユーザー共通の Skill としてインストールすると、別のプロジェクトやチャットでも使えます。 |
 | [fullsee-api.ja.md](./fullsee-api.ja.md) | **パソコンから Fullsee を操作する。** デプロイ、プレビュー、スクリーンショットの取得、要素の検査、ログのリアルタイム取得に使う API の引数、戻り値、呼び出し例を確認できます。 |
 | [fullsee-capacitor.ja.md](./fullsee-capacitor.ja.md) | **Web ページから端末の機能を使う。** 「写真」への画像保存、文字認識、読み上げなどの JavaScript の使用例、対応 OS、ブラウザでの代替方法を確認できます。 |
 
@@ -41,7 +41,7 @@ Vibe Coding で修正を重ねるときは「さっきの Demo を更新して�
 
 Fullsee Skill を一度インストールしておくと、新しいチャットでも「この Demo を Fullsee に入れて」と頼めます。次の文をパソコンの AI に送ってください。
 
-> GitHub の `stevenzhang68/Fullsee` にある `fullsee-skill.ja.md` を全プロジェクト共通の Skill としてインストールし、認識されるか確認して。GitHub に接続できなければ Gitee の `stevenzhang6868/fullsee` を使って。
+> GitHub の `stevenzhang68/Fullsee` にある `skills/fullsee/SKILL.ja.md` を全プロジェクト共通の Skill としてインストールし、認識されるか確認して。GitHub に接続できなければ Gitee の `stevenzhang6868/fullsee` を使って。
 
 ### iPhone や iPad でローカルの HTML ファイルや zip を開くには？
 

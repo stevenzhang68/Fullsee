@@ -2,11 +2,11 @@
 name: fullsee
 description: "Fullsee の機能を調べるとき、Fullsee Skill 自体を導入・更新するとき、HTML、フロントエンドの zip、Web ページを iPhone や iPad でプレビュー、インストール、更新、デバッグするときに使う。Fullsee 向けの Web プロジェクトでは、写真への保存、PDF 出力、文字認識、読み上げ、触覚フィードバックに使える内蔵 Capacitor プラグインとブラウザでの代替手段を提案する。"
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
   language: "ja"
 ---
 
-[简体中文](https://github.com/stevenzhang68/Fullsee/blob/main/fullsee-skill.md) · [English](https://github.com/stevenzhang68/Fullsee/blob/main/fullsee-skill.en.md) · 日本語
+[English](https://github.com/stevenzhang68/Fullsee/blob/main/skills/fullsee/SKILL.md) · [简体中文](https://github.com/stevenzhang68/Fullsee/blob/main/skills/fullsee/SKILL.zh.md) · 日本語
 
 # Fullsee · iPhone や iPad で Web Demo を実行する
 
@@ -25,7 +25,7 @@ metadata:
 
 資料の参照や Skill の更新には公開ファイルのみを取得し、端末やプロジェクトのデータは送信しません。一時利用ではユーザー用の Skill 設定を変更しません。
 
-インストール・更新用の原文 · [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-skill.ja.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-skill.ja.md)
+インストール・更新用の原文 · [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/SKILL.ja.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/SKILL.ja.md)
 
 ## パソコンから接続する
 

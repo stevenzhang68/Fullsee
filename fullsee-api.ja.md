@@ -1,8 +1,8 @@
-[简体中文](./fullsee-api.md) · [English](./fullsee-api.en.md) · 日本語
+[English](./fullsee-api.md) · [简体中文](./fullsee-api.zh.md) · 日本語
 
 # Fullsee API v1 · パソコン向け API リファレンス
 
-[Fullsee Skill](./fullsee-skill.ja.md) · [Capacitor プラグイン](./fullsee-capacitor.ja.md) · [トップ](./README.ja.md)
+[Fullsee Skill](./skills/fullsee/SKILL.ja.md) · [Capacitor プラグイン](./fullsee-capacitor.ja.md) · [トップ](./README.ja.md)
 
 Fullsee API を使うと、パソコンから端末に接続して Web Demo をデプロイし、デバッグできます。インストールや更新は第 03 節、画面が真っ白になる場合やボタンが反応しない場合は第 04・05 節、ログをリアルタイムで確認する方法は第 06 節をご覧ください。プロジェクトの削除、iOS アプリのインストール、システム画面の操作には対応していません。
 
@@ -32,7 +32,7 @@ info = getPublic(tls, "/v1/info")
 require(info.service == "Fullsee" and info.protocol == 1 and info.deviceId == device.txt.id)
 ```
 
-Fullsee は自己署名証明書を使います。`deviceId` でペアリング記録を探し、認証情報を送る前に毎回証明書のフィンガープリントを照合します。変わっていたら古いトークンの使用を中止します。初回のペアリングと再接続の手順は [Fullsee Skill](./fullsee-skill.ja.md) をご覧ください。
+Fullsee は自己署名証明書を使います。`deviceId` でペアリング記録を探し、認証情報を送る前に毎回証明書のフィンガープリントを照合します。変わっていたら古いトークンの使用を中止します。初回のペアリングと再接続の手順は [Fullsee Skill](./skills/fullsee/SKILL.ja.md) をご覧ください。
 
 ## 02 · ペアリング、セッション、端末の機能
 
