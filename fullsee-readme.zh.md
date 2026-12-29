@@ -26,7 +26,7 @@ Fullsee 是一款适用于 iPhone 和 iPad 的 Web Demo 全屏预览与调试工
 
 ## 常见问题
 
-### 如何让 AI 连接 Fullsee 并部署 Web Demo？
+### **01 · 如何让 AI 连接 Fullsee 并部署 Web Demo？**
 
 装好 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 并完成首次配对后，打开 Fullsee，直接告诉 AI「把这个 Demo 装到 Fullsee」或「刚才页面卡住了，帮我查查哪里有 Bug」。
 
@@ -34,55 +34,74 @@ AI 会自动连接设备，帮你安装和运行 Demo，也能查看运行日志
 
 **首次连接**　在首页右上角点「AI 连接」，开启「允许电脑连接」。点「复制说明和链接」，发给电脑上的 AI，让它安装 Skill 并连接设备。核对电脑名称和匹配码后，点「允许连接」。使用期间保持 Fullsee 在前台。
 
-### 哪些 AI 客户端可以连接 Fullsee？
+---
+
+### **02 · 哪些 AI 客户端可以连接 Fullsee？**
 
 Codex、Claude Code、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等电脑端 AI 客户端，只要能执行本地命令并访问你的设备，就可以连接 Fullsee。
 
 通常两台设备连同一 Wi-Fi 即可。Mac 与附近的 iPhone 或 iPad 也可以通过点对点 Wi-Fi 连接，无需加入同一网络。
 
-### 我的 Demo 会被上传吗？
+---
+
+### **03 · 我的 Demo 会被上传吗？**
 
 Fullsee 默认在本机保存和运行 Demo，不会将代码或存档上传到 Fullsee 的服务器。只有开启同步后，Fullsee 才会将它们同步到你自己的 iCloud。
 
 Demo 自身的联网请求由网页代码决定。连接 AI 调试时，你授权的电脑可以读取当前页面和运行日志。
 
-### 前端代码和网页存档能同步吗？
+---
+
+### **04 · 前端代码和网页存档能同步吗？**
 
 可以。在各台设备上登录同一 Apple 账户，打开 Fullsee「设置」中的「iCloud 自动同步」即可。支持 iOS / iPadOS 16 及以上版本。
 
 Fullsee 会同步本地 Demo 的前端代码，以及保存在 localStorage、IndexedDB（IDB）和 OPFS 中的数据。你只需告诉 AI 想同步哪些内容，让它选择合适的存储方式。
 
-### Demo 可以离线运行吗？
+---
+
+### **05 · Demo 可以离线运行吗？**
 
 可以。将网页和所需资源一起导入 Fullsee，就能离线打开。依赖服务器接口或在线资源的功能仍需联网。
 
+---
 
-### 如何用 Fullsee 在真机上调试网页、定位 Bug？
+### **06 · 如何用 Fullsee 在真机上调试网页、定位 Bug？**
 
 - **手动调试**　打开预览菜单里的「页面调试台」（vConsole），查看页面元素、JavaScript 报错和网络请求。
 - **AI 调试**　保持预览页打开，告诉已连接的 AI 你遇到了什么问题。它可以结合真机画面、页面状态、运行日志和源码定位问题，修复后在原项目中验证。
 
-### Fullsee 支持用 Three.js 开发的 3D Demo 吗？
+---
+
+### **07 · Fullsee 支持用 Three.js 开发的 3D Demo 吗？**
 
 支持。iOS / iPadOS 26 起，系统的 WebKit 支持 [WebGPU](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)，无需在 Fullsee 中手动开启。实际能否使用取决于设备、网页的运行环境和 Demo 采用的渲染方式。
 
-### 什么是 Capacitor 增强？
+---
+
+### **08 · 什么是 Capacitor 增强？**
 
 在 iOS / iPadOS 16 及以上版本，开发者可以通过 Fullsee 内置的 [Capacitor 插件](./fullsee-capacitor.zh.md)，用 JavaScript 为本地 Demo 添加保存图片到相册、文字识别、语音朗读等原生功能。
 
 你不用自己挑选插件。AI 读过 Fullsee Skill 后，会根据你的需求推荐合适的插件，并说明如何兼容普通浏览器。
 
-### 如何给 Demo 配上图标？
+---
+
+### **09 · 如何给 Demo 配上图标？**
 
 让 AI 在入口 HTML 的 `<head>` 中设置网页图标。打开 Demo 时，Fullsee 会自动读取 `apple-touch-icon` 或 `rel="icon"`，保留已有的自定义图标。
 
 zip 项目请把图标图片一起打包。单个 HTML 文件可以直接嵌入 PNG 图标。
 
-### 能在手机桌面上为单个 Demo 添加快捷入口吗？
+---
+
+### **10 · 能在手机桌面上为单个 Demo 添加快捷入口吗？**
 
 目前还不支持通过主屏幕小组件直接打开指定的 Demo。你可以先把常用的 Demo 加入 Fullsee 收藏夹。
 
-### 如何避免页面顶部与灵动岛重叠？
+---
+
+### **11 · 如何避免页面顶部与灵动岛重叠？**
 
 让 AI 适配不同机型和横竖屏的安全区。背景可以铺满屏幕，标题、按钮等重要内容要避开灵动岛、刘海和底部手势区域。
 
