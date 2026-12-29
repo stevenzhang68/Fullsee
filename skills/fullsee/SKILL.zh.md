@@ -2,7 +2,7 @@
 name: fullsee
 description: "当用户想把刚写好的网页放到手机上试用，或在 iPhone、iPad 上全屏预览、离线演示和调试 Web Demo 时，用 Fullsee 连接设备、安装或更新 HTML 和前端 zip、预览开发网址、排查运行问题。在 Fullsee 项目中，用户需要保存图片到相册、识别图片文字、朗读或导出 PDF 时，主动评估内置 Capacitor 插件和浏览器兼容方案。也用于安装、更新和跨项目复用 Fullsee Skill。"
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   language: "zh"
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 Fullsee 是一款适用于 iPhone 和 iPad 的网页全屏预览与调试工具。
 
-当用户想把开发好的 Web Demo 放到手机或平板上运行时，你可以用这份 Skill 从电脑自动发现并连接用户设备上的 Fullsee App，帮他安装 Demo、全屏打开网页，并确认页面是否加载成功。
+当用户想把 Web Demo 装到手机或平板上时，用这份 Skill 从电脑自动发现并连接设备上的 Fullsee。安装或更新后，把 Demo 留给用户自己打开。只有用户明确要求运行、预览，或委托你完成需要打开页面的调试、验证等任务时，才主动打开。
 
 开发中的网页也可以直接在设备上预览。用户试用时，你可以检查页面元素和运行状态，实时查看日志和网络请求。修复 Bug 后，更新同一个 Demo，用户就能立即验证改动。
 
@@ -49,9 +49,9 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 | 用户想做什么 | 你可以怎么做 |
 | --- | --- |
 | 预览开发中的网页 | 用 `POST /v1/preview` 打开手机能访问的开发网址。预览期间保持电脑上的服务运行。 |
-| 安装本地 Demo | 用 `POST /v1/deploy` 发送 HTML 或静态 zip，通过 `name` 指定项目名称。默认安装后打开，只想保存时加 `open=false`。 |
-| 更新已有项目 | 用 `GET /v1/projects` 找到原项目。确认 `canUpdate=true`，并核对 `revision` 与上次记录一致，再带上 `projectId` 和 `revision` 更新。 |
-| 打开已安装的 Demo | 用 `POST /v1/open` 打开已有项目，无需重传。 |
+| 安装本地 Demo | 用 `POST /v1/deploy?name=Counter&open=false` 发送 HTML 或静态 zip，将 `Counter` 换成项目名。 |
+| 更新已有项目 | 用 `GET /v1/projects` 找到原项目。确认 `canUpdate=true` 且 `revision` 与上次记录一致，再带上 `projectId`、`revision` 和 `open=false` 更新。 |
+| 按用户要求运行或验证 | 部署时指定 `open=true`。项目已安装时用 `POST /v1/open`，无需重传。 |
 
 要离线演示时，把脚本、字体、图片等资源一并打包，保留 `index.html` 和资源的相对路径。需要构建的项目只打包前端产物。依赖后端的功能仍需联网。
 
@@ -59,7 +59,7 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 
 每次部署、打开或预览都用新的 `Idempotency-Key`，只有重试同一请求时才复用。收到 `200` 直接读回执。收到 `202` 后用 `GET /v1/tasks/{taskId}` 查到 `finished=true`，再看结果。
 
-- `installed=true` 表示项目已保存。用户只要求安装时，确认保存成功即可。若安装成功但预览失败，先检查失败原因，再用 `open` 打开已有项目。
+- `installed=true` 表示项目已保存。只安装或更新时，记下 `projectId` 和 `revision` 即可。用户要求的预览若未成功，先查明原因，再用 `open` 打开已保存的项目。
 - `status="loaded"` 表示主页面已加载。要确认功能是否正常，还需要验证用户关心的操作。
 
 **记录项目对应关系**　安装或更新成功后，在电脑的 `~/.fullsee/projects/<deviceId>.json` 里，用源码目录或 HTML 文件的绝对路径对应手机上的 `projectId`。每次只记下最新的 `revision`。如果下次更新时两边的 `revision` 不同，说明手机上的项目已经变了，先确认能否覆盖。
@@ -75,7 +75,7 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 - **日志和异常**　用 `logs` 和 `errors` 追踪脚本执行和报错。涉及 Capacitor 插件时，用 `nativeLogs` 核对调用结果。
 - **网络请求**　用 `network` 查看请求地址、耗时和状态码，用 `networkDetail` 对照发出的参数和服务器响应。
 
-需要复现时，从 `GET /v1/session` 取最新的 `cursor`，通过 `WSS /v1/events` 订阅实时事件，查询参数用 `after=<cursor>&sessionId=<当前页面 ID>`。订阅成功后请用户在设备上重复操作。无法保持长连接时，用 `GET /v1/events` 分批读取。修复后更新原项目，重新获取 `sessionId`，按相同步骤验证结果。
+需要复现时，从 `GET /v1/session` 取最新的 `cursor`，通过 `WSS /v1/events` 订阅实时事件，查询参数用 `after=<cursor>&sessionId=<当前页面 ID>`。订阅成功后请用户在设备上重复操作。无法保持长连接时，用 `GET /v1/events` 分批读取。用户要求验证修复结果时，更新原项目，重新获取 `sessionId`，按相同步骤验证。
 
 ## 什么时候建议使用原生功能？
 

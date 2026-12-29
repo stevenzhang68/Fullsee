@@ -66,7 +66,7 @@ The `projectId` identifies the project. Use `revision` to check whether the proj
 | --- | --- | --- | --- |
 | `GET /v1/projects` | Find the right local project when the user asks to update a demo they installed earlier. | None. | `projects[]` includes samples and manual imports. It excludes URLs. Use the saved `projectId` to identify the project. Names alone can be ambiguous. |
 | `GET /v1/projects/{projectId}` | Check the revision on the device before updating to avoid overwriting newer work. | Pass `projectId` in the path, for example `/v1/projects/P`. | Check `projectId`, `name`, `kind`, and `entry` if present. Update only when `canUpdate=true` and `revision` matches your last saved record. |
-| `POST /v1/deploy` | Install a page for the first time or update the files in an existing project. Fullsee opens the project by default. You can also save it without opening it. | Use `?name=Counter` to create a project or `?projectId=P&revision=R` to update one. `open` defaults to `true`.<br>Send the raw HTML or zip bytes as the body. | On `202`, track progress using `taskId`. On `200`, read the task result directly. Once `installed=true`, save `projectId` and the new `revision`. |
+| `POST /v1/deploy` | Install or update a demo and leave it for the user to open. | Use `?name=Counter&open=false` to create a project or `?projectId=P&revision=R&open=false` to update one. If you omit `open`, the API defaults to `true`.<br>Send the raw HTML or zip bytes as the body. | On `202`, track progress using `taskId`. On `200`, read the result directly. Once `installed=true`, save `projectId` and the new `revision`. |
 | `POST /v1/open` | Open an installed project without uploading it again. | JSON `{"projectId": "P"}`. Include the optional `revision` to check the installed version. A mismatch returns `409 revision_conflict`. | Expect `202` or `200`. The main page has loaded when `status="loaded"`. Since this operation writes no files, `installed=false` is expected. |
 | `POST /v1/preview` | See the latest changes from a running development server on a real device or open a live site. | JSON `{"url": "https://example.org/", "name": "Preview"}`. The `name` is optional. The device must be able to reach the `url`. Avoid `localhost`. | Expect `202` or `200`. After the page loads, verify the final URL via `/v1/runtime`. URL previews use the web runtime and have no local `revision`. |
 | `GET /v1/tasks/{taskId}` | Check how a task finished. If the connection drops, look up the original task before uploading again. | Pass `taskId` in the path, for example `/v1/tasks/T`. | Wait for `finished=true`, then read `status`, `installed`, `projectId`, and `revision`. HTTP `200` can also return a failed task. Check `error` and `message`. |
@@ -79,11 +79,11 @@ The `projectId` identifies the project. Use `revision` to check whether the proj
 
 **Project names and revisions**  Project names are limited to 255 characters and 4096 UTF-8 bytes. On `name_conflict`, `unlinked_project`, or `revision_conflict`, confirm the project and revision before overwriting anything.
 
-**Example · Install an HTML file and verify the result**
+**Example · Install an HTML file and confirm it was saved**
 
-To install and open the demo right away, use `POST /v1/deploy?name=Counter`. On `200`, read the result directly. On `202`, use the returned `taskId` to poll `GET /v1/tasks/{taskId}` until `finished=true`. Check `installed` to see whether Fullsee saved the project, then check whether `status` is `loaded`. To debug the page, use `GET /v1/runtime` to confirm the current project and page.
+If the user asks only for an install or update, explicitly set `open=false`. On `200`, read the result directly. On `202`, use the returned `taskId` to poll `GET /v1/tasks/{taskId}` until `finished=true`. Confirm `installed=true` without opening the page.
 
-To save the project without opening it, add `open=false` as shown below.
+Change the example below to `open=true` only if the user explicitly asks you to run or preview the demo, or to perform a task that requires opening the page. In that case, also check for `status="loaded"`. To debug the page, use `GET /v1/runtime` to confirm the current project and page.
 
 This example installs a counter that increments each time you tap the button. Replace the placeholders in braces with actual values. The HTML body is 182 UTF-8 bytes with no trailing newline. Recalculate `Content-Length` if you edit it.
 
@@ -114,7 +114,7 @@ Once `finished=true`, `installed=true`, and `status="installed"`, record the pro
 }
 ```
 
-- The files were installed, but another screen prevented the preview from opening. Close that screen and call `POST /v1/open` for project `P`. If you see `load_timeout`, Fullsee received no confirmation that the page loaded within 45 seconds. Check the current page first.
+- The files were installed, but another screen prevented the preview from opening. If the user requested a preview, close that screen and call `POST /v1/open` for project `P`. If you see `load_timeout`, Fullsee received no confirmation that the page loaded within 45 seconds. Check the current page first.
 - Fullsee keeps the latest 64 task results in memory. They contain no project files. On `404 task_missing`, check the project list and the current `revision` before deciding whether to upload again.
 
 ## 04 · Inspect and debug a page

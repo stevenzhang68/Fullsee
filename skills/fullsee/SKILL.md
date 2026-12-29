@@ -2,7 +2,7 @@
 name: fullsee
 description: "Use Fullsee when the user wants to try a web page on their phone, preview a web demo in full screen, give an offline demo, or debug a site on an iPhone or iPad. Connect to the device, install or update HTML files and zip archives, preview a development URL, and diagnose runtime issues. For Fullsee projects, suggest built-in Capacitor plugins and browser alternatives for saving to Photos, recognizing text, reading aloud, or exporting PDFs. Also use this skill to install, update, or reuse the Fullsee Skill across projects."
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   language: "en"
 ---
 
@@ -12,7 +12,7 @@ English · [简体中文](https://github.com/stevenzhang68/Fullsee/blob/main/ski
 
 Fullsee is an iPhone and iPad app for previewing web pages in full screen and debugging them on the device.
 
-When the user wants to try a web demo on their phone or tablet, use this skill from their computer to find and connect to Fullsee. Install the demo, open it in full screen, and check that the page loaded.
+When the user wants a web demo on their phone or tablet, use this skill from their computer to find and connect to Fullsee. After installing or updating the demo, leave it for the user to open. Open it yourself only if they explicitly ask you to run or preview it, or to do something that requires opening the page, such as debugging or testing a fix.
 
 You can also preview a site directly from a development server. As the user tries it out, inspect elements and page state, stream logs, and monitor network requests. After fixing a bug, update the same demo so the user can test the change right away.
 
@@ -49,9 +49,9 @@ If the client can only chat or can’t reach the device, offer the user an HTML 
 | User’s goal | What to do |
 | --- | --- |
 | Preview a site in development | Use `POST /v1/preview` with a URL the device can reach. Keep the development server running during the preview. |
-| Install a local demo | Send an HTML file or a zip of the static site to `POST /v1/deploy`. Set the project name with `name`. Fullsee opens the demo by default. Add `open=false` to save it without opening it. |
-| Update an existing project | Find the original project with `GET /v1/projects`. Verify `canUpdate=true` and check that `revision` matches your last saved value. Send both `projectId` and `revision` with the update. |
-| Open an installed demo | Use `POST /v1/open` to open the existing project without uploading it again. |
+| Install a local demo | Send an HTML file or a zip of the static site to `POST /v1/deploy?name=Counter&open=false`. Replace `Counter` with the project name. |
+| Update an existing project | Find it with `GET /v1/projects`. Check that `canUpdate=true` and `revision` matches your last saved value. Include `projectId`, `revision`, and `open=false` in the update. |
+| Run or test a demo at the user’s request | Set `open=true` when deploying. If the demo is already installed, use `POST /v1/open` without uploading it again. |
 
 For offline use, package scripts, fonts, images, and other assets with `index.html`. Preserve relative paths. If the project needs a build step, package only the front-end build output. Features that depend on a backend still need a connection.
 
@@ -59,7 +59,7 @@ Include the Bearer token in requests after pairing. For deployments, percent-enc
 
 Generate a new UUID for the `Idempotency-Key` header each time you deploy, open, or preview a project. Reuse it only to retry the same request. On `200`, read the result directly. On `202`, poll `GET /v1/tasks/{taskId}` until `finished=true`, then check the result.
 
-- `installed=true` means Fullsee saved the project. For an install-only request, record the project ID and revision as described below. No preview is needed. If the user wanted a preview and it failed after installation, investigate the failure, then use `open` to retry with the saved project.
+- `installed=true` means Fullsee saved the project. For an install or update alone, record `projectId` and `revision` and stop there. If a requested preview failed after installation, investigate the failure, then use `open` to retry with the saved project.
 - `status="loaded"` means the main page loaded. To confirm a feature works, test the action the user cares about.
 
 **Keep track of the project.** After a successful install or update, map the absolute path of the source directory or HTML file to the device’s `projectId` in `~/.fullsee/projects/<deviceId>.json` on the computer. Store only the latest `revision`. If the revisions differ at the next update, the project on the device has changed. Check with the user before overwriting it.
@@ -75,7 +75,7 @@ Use `GET /v1/runtime` to confirm which project or URL is open and get its `sessi
 - **Logs and errors** — Trace script execution and exceptions with `logs` and `errors`. For Capacitor calls, check the results in `nativeLogs`.
 - **Network requests** — Use `network` to check URLs, timing, and status codes. Use `networkDetail` to compare request parameters with the server response.
 
-To reproduce a problem, get the latest `cursor` from `GET /v1/session`. Subscribe to `WSS /v1/events` with `after=<cursor>&sessionId=<current session ID>`. Once subscribed, ask the user to repeat the action on their device. If you can’t keep a connection open, fetch events in batches with `GET /v1/events`. After the fix, update the original project, get the new `sessionId`, and repeat the same steps to verify the result.
+To reproduce a problem, get the latest `cursor` from `GET /v1/session`. Subscribe to `WSS /v1/events` with `after=<cursor>&sessionId=<current session ID>`. Once subscribed, ask the user to repeat the action on their device. If you can’t keep a connection open, fetch events in batches with `GET /v1/events`. If the user asked you to test the fix, update the original project, get the new `sessionId`, and repeat the same steps.
 
 ## When to suggest native features
 

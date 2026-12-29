@@ -66,7 +66,7 @@ code = hexUpper(SHA256(UTF8(fingerprint + ":" + challenge)))[0:8]
 | --- | --- | --- | --- |
 | `GET /v1/projects` | 用户说「更新上次那个 Demo」时，先找出设备上已有的本地项目。 | 无。 | `projects[]` 包括示例和手动导入的项目，不含网址。用已保存的 `projectId` 定位，不能只靠名称判断。 |
 | `GET /v1/projects/{projectId}` | 覆盖之前核对设备上的版本，避免把手机上较新的内容替换掉。 | 路径传 `projectId`，如 `/v1/projects/P`。 | 核对 `projectId`、`name`、`kind` 和可用的 `entry`。仅当 `canUpdate=true` 且 `revision` 与上次记录一致时更新。 |
-| `POST /v1/deploy` | 第一次把网页装到手机，或把修改后的文件更新到同一个项目。默认安装后打开，也可以只保存。 | 新建 `?name=Counter`，更新 `?projectId=P&revision=R`。`open` 默认 `true`。<br>正文发 HTML 或 zip 原始字节。 | `202` 凭 `taskId` 查进度，`200` 直接读回执。`installed=true` 后记下 `projectId` 和新的 `revision`。 |
+| `POST /v1/deploy` | 安装或更新 Demo。通常只保存，留给用户自己打开。 | 新建 `?name=Counter&open=false`，更新 `?projectId=P&revision=R&open=false`。省略 `open` 时接口默认使用 `true`。<br>正文发送 HTML 或 zip 原始字节。 | `202` 凭 `taskId` 查进度，`200` 直接读回执。`installed=true` 后记下 `projectId` 和新的 `revision`。 |
 | `POST /v1/open` | 打开设备上已安装的项目，无需重新上传。 | JSON `{"projectId": "P"}`。可附带 `revision` 核对当前内容，不一致时返回 `409 revision_conflict`。 | `202` 或 `200`。以 `status="loaded"` 判断主页面已加载。这次没有写入文件，`installed=false` 是正常结果。 |
 | `POST /v1/preview` | 电脑上的开发服务还在运行，想在真机看最新改动，或直接打开线上网页。 | JSON `{"url": "https://example.org/", "name": "Preview"}`。`name` 可选。`url` 必须能从设备访问，避免 `localhost`。 | `202` 或 `200`。加载后到 `/v1/runtime` 核对最终网址。网址预览使用 Web 环境，没有本地 `revision`。 |
 | `GET /v1/tasks/{taskId}` | 提交后确认任务最终结果。连接中断时，也先用原任务号查询，避免重复上传。 | 路径传 `taskId`，如 `/v1/tasks/T`。 | 查到 `finished=true` 再读 `status`、`installed`、`projectId` 和 `revision`。HTTP `200` 也可能是失败回执，查看 `error`、`message`。 |
@@ -79,11 +79,11 @@ code = hexUpper(SHA256(UTF8(fingerprint + ":" + challenge)))[0:8]
 
 **项目名称和版本**　新名称最多 255 个字符、4096 个 UTF-8 字节。遇到 `name_conflict`、`unlinked_project` 或 `revision_conflict` 时，先重新核对项目归属和版本，避免直接覆盖。
 
-**示例 · 安装 HTML 并确认运行结果**
+**示例 · 安装 HTML 并确认保存结果**
 
-用户希望装到手机上马上试用时，用 `POST /v1/deploy?name=Counter`。收到 `200` 时直接读取结果。收到 `202` 时，按返回的 `taskId` 查询 `GET /v1/tasks/{taskId}`，直到 `finished=true`。先看 `installed` 确认是否已保存，再看 `status` 是否为 `loaded`。需要调试时，接着用 `GET /v1/runtime` 核对当前项目和页面。
+用户只要求安装或更新时，显式传入 `open=false`。收到 `200` 时直接读取回执，收到 `202` 时用 `taskId` 查询 `GET /v1/tasks/{taskId}`，直到 `finished=true`。确认 `installed=true` 即可，无需打开页面。
 
-如果用户只想保存，暂时不打开，就像下面这样加上 `open=false`。
+只有用户明确要求运行、预览，或委托 AI 完成需要打开页面的任务时，才将下面的参数改为 `open=true`。此时还要检查 `status="loaded"`，需要调试时用 `GET /v1/runtime` 核对当前项目和页面。
 
 这个例子会安装一个计数器，每点一次按钮，数字就加一。把花括号里的占位符换成实际值。HTML 正文是 182 个 UTF-8 字节，末尾无换行。修改正文后重新计算 `Content-Length`。
 
@@ -114,7 +114,7 @@ Content-Length: 182
 }
 ```
 
-- 这份回执表示安装成功，但打开预览时被其他界面占用。关闭占用的界面后，调用 `POST /v1/open` 打开项目 `P`。若出现 `load_timeout`，说明 45 秒内未收到加载回执，先核对当前页面。
+- 这份回执表示安装成功，但打开预览时被其他界面占用。如果用户要求预览，关闭占用的界面后可调用 `POST /v1/open` 打开项目 `P`。若出现 `load_timeout`，说明 45 秒内未收到加载回执，先核对当前页面。
 - Fullsee 在内存中保留最近 64 条任务回执，方便查询操作结果。回执不含项目文件。收到 `404 task_missing` 时先查项目列表，核对当前的 `revision` 后再决定是否重传。
 
 ## 04 · 调试与 Bug 定位

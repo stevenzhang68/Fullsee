@@ -30,7 +30,7 @@ Fullsee 是一款适用于 iPhone 和 iPad 的 Web Demo 全屏预览与调试工
 
 装好 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 并完成首次配对后，打开 Fullsee，直接告诉 AI「把这个 Demo 装到 Fullsee」或「刚才页面卡住了，帮我查查哪里有 Bug」。
 
-AI 会自动连接设备，帮你安装和运行 Demo，也能查看运行日志、定位并修复 Bug，再更新原项目进行验证。整个过程无需手动传文件或重装 Demo。
+AI 会自动连接设备。只要求安装或更新时，AI 会保存 Demo，留给你自己打开。你也可以让 AI 直接运行 Demo、查看日志、排查 Bug，或在修复后帮你验证。
 
 **首次连接**　在首页右上角点「AI 连接」，开启「允许电脑连接」。点「复制说明和链接」，发给电脑上的 AI，让它安装 Skill 并连接设备。核对电脑名称和匹配码后，点「允许连接」。使用期间保持 Fullsee 在前台。
 

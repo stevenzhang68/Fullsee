@@ -30,7 +30,7 @@ Versions of Fullsee with **Capacitor 9.2.1** give local demos access to 25 featu
 
 Once you’ve installed the [Fullsee Skill](./skills/fullsee/SKILL.md) and paired your computer with your device, open Fullsee and ask for what you need. Try “Install this demo in Fullsee” or “The page just froze. Can you find out why?”
 
-Your assistant connects automatically. It can install and run the demo, check the logs, track down a bug, and fix the code. It can then update the same project and test the fix. You don’t have to transfer files or reinstall the demo yourself.
+Your assistant connects automatically. If you ask it to install or update a demo, it saves the demo for you to open when you’re ready. You can also ask it to run the demo, check the logs, track down a bug, or test a fix.
 
 **First-time setup.** Tap **AI Connection** in the upper-right corner of the home screen and turn on **Allow computer connections**. Tap **Copy message and links**, paste the message into your desktop AI client, and ask it to install the skill and connect. Check that the computer name and pairing code match on both screens, then tap **Allow**. Keep Fullsee in the foreground while you work.
 
