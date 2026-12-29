@@ -1,38 +1,55 @@
-# Fullsee · 用 AI 在 iPhone 和 iPad 上运行网页 Demo
+# Fullsee - WebDemo全屏调试工具
 
-简体中文 · [English](./README.en.md) · [日本語](./README.ja.md)
+**全屏预览与离线演示**
 
-Fullsee 让电脑上的 AI 通过本地连接，把 HTML 或静态 ZIP 安装到 iPhone 或 iPad 上，打开预览、调试并更新同一个 Demo。无需安装插件、输入 IP 或把整份文档发给 AI。
+Fullsee 是一款 WebDemo 全屏预览与调试工具。你可以在 iPhone 上打开本地 HTML 文件、导入前端 zip 包，也可以扫码预览公网网址和局域网开发链接。免费使用，无需注册 Fullsee 账号。
+
+[在 App Store 下载 Fullsee](https://apps.apple.com/cn/app/id6828574393) · iOS 15.0 及以上 · 简体中文 · [English](./README.en.md) · [日本語](./README.ja.md)
+
+**你的 Web Demo，在手机上用起来怎么样？** 无论是 AI 编程助手生成的小游戏、自己写的背单词工具，还是准备给客户演示的 H5 原型，都可以在真机上试试触摸交互，检查响应式布局和横竖屏效果。
+
+## 怎么在 iPhone 上打开本地 HTML 文件和 zip 网页包？
+
+- **单个 HTML 文件**　点 Fullsee 首页的「＋」，从手机文件中选择 `.html` 文件。即使导入按钮只写了 zip，也能直接选 HTML，无需压缩。
+- **多文件网页**　把 `index.html`、CSS、JavaScript 和图片按原来的目录结构打成 zip，再导入 Fullsee。需要构建的前端项目，先导出静态网页。
+- **文件在其他 App 里**　打开文件，点「分享」或「用其他应用打开」，选择 Fullsee。手里有 zip 下载链接，也可以直接粘贴到 Fullsee。
+
+导入后，Demo 保存在手机本地，下次直接在 Fullsee 里打开即可。你也可以按需开启 iCloud 同步，在同一 Apple 账户的设备间同步 Demo 和近期预览。Fullsee 不会把你的代码上传到 Fullsee 服务器。
+
+## 电脑关机后，还能离线运行吗？
+
+可以。比如 AI 写了一个小游戏，只要游戏用到的脚本、图片和音效都在导入的文件里，游戏本身也不依赖在线服务，就能在手机上离线玩。演示前可以先开飞行模式，重新打开 Demo 试一遍。
+
+外部资源和在线接口仍需联网。Fullsee 不运行后端服务。
+
+## 怎么全屏预览还没上线的网页？
+
+让手机和电脑连上同一 Wi-Fi，在电脑上启动局域网可访问的开发服务。用 Fullsee 扫码或粘贴内网地址，就能在 iPhone 上全屏测试网页，无需部署到公网。预览期间，电脑上的服务要保持运行。
+
+已经发布的网站，直接扫码或粘贴公网网址就能全屏打开。无需反复在浏览器里把网站添加到主屏幕。
+
+## 网页白屏、按钮没反应，怎么在手机上调试？
+
+打开预览菜单里的「页面调试台」（vConsole），边操作边检查网页。
+
+- **Console 日志**　重新点一次按钮，查看有没有 JavaScript 报错。
+- **网络请求**　检查脚本、图片和接口请求有没有失败。
+- **HTML 页面结构**　检查按钮是否出现在页面中，查看它的样式和位置。
+
+## Vibe Coding，怎么让 AI 把 Demo 装到手机上？
+
+AI 写好了 Demo，拿到手机上试试。支持「AI 连接」的版本可以让电脑上的 AI 自动安装、预览和调试 Demo。代码改好后，告诉它「更新手机上刚才那个 Demo，再看看报错还在不在」就行。
+
+如果首页右上角还没有「AI 连接」，或 AI 只能聊天，可以让它生成一个 HTML 文件或可直接运行的静态 zip 包，按上面的步骤导入。
+
+1. 在 Fullsee 首页点右上角的 AI 连接状态，打开「允许电脑连接」。首次配对时留在这个窗口，按系统提示允许本地网络访问。
+2. 电脑和手机连同一 Wi-Fi 即可。附近的 Mac 也支持与 iPhone 或 iPad 点对点连接，双方打开 Wi-Fi，无需加入同一网络。
+3. 把下面这句话发给电脑上的 AI，告诉它要安装或调试哪个项目。
 
 > 用 Bonjour 找 `_fullsee-api._tcp`（内网或 Mac 点对点），按 HTTPS 首页提示连接。
 
-## 第一次使用
+核对电脑名称和两边的 8 位匹配码。一致后在 Fullsee 点「允许连接」，保持 App 在前台。无需输入 IP、安装专用插件或把匹配码发回给 AI。
 
-1. 打开 Fullsee，点首页右上角的 AI 连接状态，打开「允许电脑连接」。首次配对时留在这个窗口，按系统提示允许本地网络访问。
-2. 把上面那句话发给电脑上的 AI，告诉它要安装或调试哪个项目。通常两台设备连上同一 Wi-Fi 即可。iPhone 或 iPad 也能与附近的 Mac 点对点连接，双方打开 Wi-Fi，无需加入同一网络。
-3. 核对电脑名称和两边显示的 8 位匹配码。一致后在 Fullsee 点「允许连接」。无需把码发回给 AI。之后让 Fullsee 保持在前台即可。
+Codex、Claude、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等 AI 客户端都可以参考这份说明。直连需要当前模式能在电脑上执行命令并访问设备。
 
-Codex、Claude、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等都可以参考这份说明。直连取决于当前模式能否在电脑上执行命令并访问设备。若只能聊天，请 AI 生成 HTML 或静态 ZIP，点 Fullsee 的「＋」手动导入。
-
-## 给 AI 的连接步骤
-
-**在用户电脑上操作。** 用 Bonjour 搜索 `_fullsee-api._tcp.local.`。在 macOS 上，使用 Network.framework 时，在搜索和连接两端都启用 `includePeerToPeer`，让系统选择局域网或点对点路径。按 Bonjour TXT 的 `id` 合并同一设备的结果。若有多台设备且目标不明，请用户选择。每次重新发现，避免依赖上次的地址。
-
-1. **读取首页。** 向发现的服务发送 HTTPS `GET /`。使用 HTTP/1.1，每次请求单独连接。确认 `service` 为 `Fullsee`、`protocol` 为 `1`、`deviceId` 与 TXT 的 `id` 一致，再遵循 `connect`。设备使用自签名证书。对本次 TLS 连接实际收到的叶证书 DER 字节计算 SHA-256，转为小写十六进制指纹。后续每次请求发送数据前都要核对指纹。
-2. **尝试复用。** 仅用有效的设备 UUID 查找 `~/.fullsee/pairings/<deviceId>.json`。设备 ID 和已存指纹均匹配时，用 Bearer 令牌请求 `GET /v1/session`，成功后直接读取 `guide`。指纹变化时停用旧凭据。首次连接或收到 `401` 时重新配对。
-3. **申请配对。** 若 `pairing` 为假，请用户打开 Fullsee 的「AI 连接」窗口。向 `POST /v1/pair` 提交 JSON，`name` 填用户认得的电脑名称。收到 `202` 后取出 `challenge`。
-4. **显示匹配码。** 依次拼接小写指纹、一个半角冒号和原始 `challenge`，中间不加空格。对拼接结果的 UTF-8 字节计算 SHA-256，取十六进制结果的前 8 位并转大写。只向用户显示电脑名称和这 8 位匹配码，请用户在设备上核对并点「允许连接」。不要展示 `challenge`，也不要让用户回传匹配码。
-5. **等候确认。** 约每秒向同一路径提交一次 JSON，`challenge` 字段沿用原值。`202` 继续等待，`410` 停止。仅在用户允许、收到 `200` 且 `deviceId` 一致后，将 `deviceId`、`fingerprint` 和 `token` 保存到上述本机记录，目录权限为 `0700`，文件权限为 `0600`。新窗口按同样步骤复用。
-
-首次配对和恢复会话成功后，优先读取设备在 `guide` 中返回的完整 Fullsee.md。**不要打印令牌或原始响应，也不要把指南全文贴进聊天。**
-
-## 安装、更新和调试
-
-仅在用户要求时执行部署。受保护的请求使用 Bearer 令牌。每次部署、打开或网址预览都带上以新 UUID 为值的 `Idempotency-Key` 请求头。只有重试完全相同的请求时才复用该值。
-
-- **安装**　先查 `GET /v1/capabilities` 和 `GET /v1/projects`。向 `POST /v1/deploy` 提供查询参数 `name`，上传 HTML 或含 `index.html` 的静态 ZIP 原始字节，内容类型分别为 `text/html` 和 `application/zip`。
-- **更新**　核对 `canUpdate`，再向同一路径提供查询参数 `projectId` 和当前 `revision`。不要凭同名覆盖。
-- **预览**　用 `POST /v1/open` 打开已保存的项目，JSON 中提供 `projectId` 和 `revision`。用 `GET /v1/tasks/{taskId}` 跟踪任务直至完成。`installed` 表示已保存，`loaded` 表示主页面已加载。
-- **调试**　用 `GET /v1/runtime` 确认活动项目和版本。把当前 `sessionId` 放在 `POST /v1/debug/screenshot` 的 JSON 请求体中查看画面，或作为 `GET /v1/debug/errors` 的查询参数查看异常。页面切换后重新核对会话。修复后再次验证。
-
-[Fullsee 中文协议指南](./Fullsee.md)
+**给 AI 编程助手**　在用户电脑上用 Bonjour 发现 `_fullsee-api._tcp.local.`。Mac 在发现和连接时都启用 `includePeerToPeer`。按 HTTPS `GET /` 返回的 `connect` 连接，成功后优先读取设备返回的 `guide`。[Fullsee 使用指南](./Fullsee.md)包含从首次配对到安装、更新、截图和实时调试的完整步骤。

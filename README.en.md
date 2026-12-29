@@ -1,38 +1,55 @@
-# Fullsee · Run web demos on iPhone and iPad with AI
+# Fullsee: Web Demo Debugger
 
-[简体中文](./README.md) · English · [日本語](./README.ja.md)
+**Full-screen & offline previews**
 
-Fullsee lets an AI assistant on your computer install an HTML file or a static ZIP on your iPhone or iPad over a local connection. Your assistant can preview, debug and update the same demo. No plugin, IP address or long document to paste.
+Fullsee is a free iPhone App for previewing and debugging Web Demos in full screen. Open a local HTML file, import a website as a zip, or scan a QR code to preview a public URL or a development server on your local network. No Fullsee account required.
+
+[Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS 15.0 or later · [简体中文](./README.md) · English · [日本語](./README.ja.md)
+
+**How does your Web Demo feel on a real phone?** Try a game you built with AI, a flashcard tool you wrote yourself, or a prototype for a client. Test touch controls, rotate the phone and see how your responsive layout handles a smaller screen.
+
+## How do I open a local HTML file or a zip on my iPhone?
+
+- **One HTML file** — Tap **+** in Fullsee and select the `.html` file from Files. Even if the import button only mentions zip, you can pick a single HTML file without compressing it.
+- **A website with several files** — Put `index.html`, CSS, JavaScript and images in a zip, keeping their relative paths intact. If your frontend requires a build step, export the static site first.
+- **A file in another App** — Choose **Share** or **Open in**, then select Fullsee. You can also paste a direct download link to a zip in Fullsee.
+
+Fullsee saves imported Demos on your iPhone so you can open them again later. Optional iCloud sync keeps Demos and recent previews available on devices using the same Apple Account. Fullsee does not upload your code to its servers.
+
+## Can I run the page offline with my computer turned off?
+
+Yes, if the page has everything it needs. For example, you can play a local HTML game offline if the imported files include all its scripts, images and sounds and the game works without an online service. Before a presentation, try reopening the Demo in Airplane Mode.
+
+Remote assets and online APIs still need a connection. Fullsee does not run backend services.
+
+## How do I preview a website in full screen before publishing it?
+
+Connect your computer and iPhone to the same Wi-Fi network. Start your development server with LAN access enabled. Scan its QR code or paste the local network URL into Fullsee. Keep the server running while you preview the site.
+
+For a public website, scan its QR code or paste its URL to open it in full screen. You can skip adding each site to your Home Screen.
+
+## How do I debug a blank page or a button that won’t respond?
+
+Open **Debug console** (vConsole) from the preview menu and try the action again.
+
+- **Console logs** — Check for a JavaScript error when you tap the button.
+- **Network requests** — Look for failed scripts, images and API calls.
+- **HTML inspector** — Find the button in the page structure and check its styles and position.
+
+## Vibe coding with AI on your computer
+
+In versions with **AI Connection**, your coding assistant can install a Demo in Fullsee, preview it and debug it on your device. After editing the code, try asking “Update the Demo on my phone and check whether the error is gone.”
+
+If you don’t see the AI connection status at the top right, or your AI can only chat, ask it for a single HTML file or a ready-to-run static site in a zip. Import the file as described above.
+
+1. Tap the AI connection status at the top right of the Fullsee home screen. Turn on **Allow computer connections**. Keep this screen open during pairing and allow local network access if prompted.
+2. Use the same Wi-Fi network on both devices. A nearby Mac can also connect directly to an iPhone or iPad over peer-to-peer Wi-Fi. Keep Wi-Fi on for both devices, even if they’re on different networks.
+3. Send the following sentence to your AI and tell it which project to install or debug.
 
 > Find `_fullsee-api._tcp` via Bonjour (LAN or Mac peer-to-peer). Follow its HTTPS home page to connect.
 
-## Connect for the first time
+Check the computer name and compare the eight-character codes. If they match, tap **Allow** in Fullsee and keep it in the foreground. There’s no need to install a plugin, enter an IP address or send the code back to your AI.
 
-1. In Fullsee, tap the AI connection status at the top right of the home screen. Turn on **Allow computer connections**. Keep this screen open for pairing and allow local network access if prompted.
-2. Send the sentence above to your AI and tell it which project to install or debug. Usually, both devices can use the same Wi-Fi network. A nearby Mac can also connect directly to an iPhone or iPad over peer-to-peer Wi-Fi. Keep Wi-Fi on for both devices, even if they’re on different networks.
-3. Check the computer name and compare the eight-character codes. If they match, tap **Allow** in Fullsee. You don’t need to send the code back to the AI. After pairing, keep Fullsee in the foreground.
+Codex, Claude, Gemini, DeepSeek, Qwen, Doubao, Kimi, WorkBuddy and other AI clients can use these instructions. Direct connections require a mode that can run commands on your computer and reach your device.
 
-You can use these instructions with Codex, Claude, Gemini, DeepSeek, Qwen, Doubao, Kimi, WorkBuddy and other assistants. The selected mode must be able to run commands on your computer and reach your device. In chat-only mode, ask for an HTML file or a static ZIP, then import it with **+** in Fullsee.
-
-## Instructions for AI assistants
-
-**Run on the user’s computer.** Browse for `_fullsee-api._tcp.local.` using Bonjour. On macOS, enable `includePeerToPeer` in Network.framework for both browsing and connecting so the system can use the LAN or a peer-to-peer route. Group results by the Bonjour TXT `id`. If the target is ambiguous, ask the user to choose a device. Rediscover on each connection instead of relying on an old address.
-
-1. **Read the home page.** Send an HTTPS `GET /` to the discovered service using HTTP/1.1, one request per connection. Check that `service` is `Fullsee`, `protocol` is `1` and `deviceId` matches the TXT `id`. Follow `connect`. The device uses a self-signed certificate. Compute the SHA-256 fingerprint of the DER bytes of the leaf certificate received on this TLS connection. Use lowercase hexadecimal. Verify the fingerprint before sending data on every subsequent connection.
-2. **Look for a pairing.** Use only a valid device UUID to look up `~/.fullsee/pairings/<deviceId>.json`. If both the ID and saved fingerprint match, send `GET /v1/session` with the bearer token. On success, skip pairing and read `guide`. Stop using old credentials if the fingerprint changes. Pair on first use or after a `401`.
-3. **Request pairing.** If `pairing` is false, ask the user to open **AI Connection** in Fullsee. Send `POST /v1/pair` with a JSON `name` field containing a recognizable computer name. Read `challenge` from the `202` response.
-4. **Show the pairing code.** Join the lowercase fingerprint, one ASCII colon and the original `challenge` with no spaces. Compute SHA-256 over the UTF-8 bytes of that string. Take the first eight hexadecimal characters and uppercase them. Show only the computer name and this code. Ask the user to compare them on the device and tap **Allow** if they match. Keep the challenge private and never ask the user to type the code.
-5. **Wait for approval.** About once per second, send the original value in the JSON `challenge` field to the same endpoint. Keep waiting on `202` and stop on `410`. Only after approval, a `200` response and a matching `deviceId`, save `deviceId`, `fingerprint` and `token` in the local record above. Set directory permissions to `0700` and file permissions to `0600`. Reuse this record in new windows.
-
-Both successful pairing and session recovery return the device’s complete Fullsee.md in `guide`. Give that version priority. **Never print the token or raw response, or paste the full guide into chat.**
-
-## Install, update and debug
-
-Deploy only when requested. Authenticate protected requests with the bearer token. Include an `Idempotency-Key` header with a new UUID for each deployment, open or URL preview. Reuse a key only when retrying the identical request.
-
-- **Install** — Check `GET /v1/capabilities` and `GET /v1/projects`. Send `POST /v1/deploy` with the `name` query parameter. Send raw HTML as `text/html` or a static ZIP containing `index.html` as `application/zip`.
-- **Update** — Check `canUpdate`, then use the same endpoint with `projectId` and the current `revision` as query parameters. A matching name alone is insufficient.
-- **Preview** — Send `POST /v1/open` with `projectId` and `revision` in the JSON body. Follow `GET /v1/tasks/{taskId}` until the task finishes. The device reports `installed` after saving and `loaded` after the main page loads.
-- **Debug** — Check the active project and revision with `GET /v1/runtime`. Pass the current `sessionId` in the JSON body of `POST /v1/debug/screenshot` to see the screen or in the query string of `GET /v1/debug/errors` to inspect exceptions. Check the session again if the page changes. Verify the fix on the device.
-
-[Fullsee local API guide](./Fullsee.en.md)
+**For AI assistants** — Discover `_fullsee-api._tcp.local.` via Bonjour on the user’s computer. On macOS, enable `includePeerToPeer` for both browsing and connecting. Follow `connect` from HTTPS `GET /`, then use the device’s own `guide`. The [Fullsee guide](./Fullsee.en.md) covers pairing, installation, updates, screenshots and live debugging.
