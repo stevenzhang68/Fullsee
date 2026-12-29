@@ -8,9 +8,11 @@ Fullsee 是一款适用于 iPhone 和 iPad 的 Web Demo 全屏预览与调试工
 
 你可以在设备上手动使用 Fullsee，也可以开启「允许 AI 连接」，让电脑上的 **AI Coding Agent** 自动安装、预览、调试和更新 Web Demo。首次配对后，保持开关开启，使用时让 Fullsee 留在前台，AI 就能按需发现并连接设备。
 
+[Fullsee Skill](./skills/fullsee/SKILL.zh.md) 提供三份**英文伪代码**，供 AI 按需参考，分别涵盖[设备连接与重连](./skills/fullsee/references/connect.md)、[项目部署与更新](./skills/fullsee/references/deploy.md)和[真机调试与验证](./skills/fullsee/references/debug.md)。其中也写明了遇到连接被拒、预览失败或截图不完整时该怎么处理。
+
 把网页和所需资源一起导入 Fullsee 后，即使电脑关机，也能在手机上离线演示。登录、在线查询等依赖服务器的功能仍需联网。
 
-在内置 **Capacitor 9.2.1** 的 Fullsee 版本中，本地 Demo 可以通过 JavaScript 使用官方和社区插件提供的 25 项能力，包括保存图片到相册、扫描文档和朗读文字。这些功能需要 iOS / iPadOS 16 及以上。
+在内置 **Capacitor 9.2.1** 的 Fullsee 版本中，本地 Demo 可以通过 JavaScript 使用官方和社区插件提供的 25 项能力，包括保存图片到相册、扫描文档和朗读文字。这些功能需要 iOS / iPadOS 16 及以上。查看[插件清单与 JavaScript 示例](./fullsee-capacitor.zh.md)。
 
 [在 App Store 下载 Fullsee](https://apps.apple.com/cn/app/id6828574393) · iOS / iPadOS 15.0 及以上
 

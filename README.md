@@ -8,9 +8,11 @@ Fullsee is a free app for previewing and debugging web demos in full screen on i
 
 You can use Fullsee on its own or turn on **Allow AI connections** to let an **AI coding agent** on your computer install, preview, debug, and update web demos. After pairing, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find your device and reconnect whenever it needs to.
 
+The [Fullsee Skill](./skills/fullsee/SKILL.md) includes **pseudocode** for [connecting and reconnecting](./skills/fullsee/references/connect.md), [deploying and updating demos](./skills/fullsee/references/deploy.md), and [debugging on a device](./skills/fullsee/references/debug.md). It shows your agent how to handle a refused connection, a failed preview, or an incomplete screenshot.
+
 Import the page and its assets together to give an offline demo, even with your computer turned off. Features that rely on a server, such as signing in or looking up live data, still need a network connection.
 
-Versions of Fullsee with **Capacitor 9.2.1** give local demos access to 25 features through official and community plugins. On iOS or iPadOS 16 and later, you can use JavaScript to save images to Photos, scan documents, read text aloud, and more.
+Versions of Fullsee with **Capacitor 9.2.1** give local demos access to 25 features through official and community plugins. On iOS or iPadOS 16 and later, you can use JavaScript to save images to Photos, scan documents, read text aloud, and more. See the [plugin list and JavaScript examples](./fullsee-capacitor.md).
 
 [Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS or iPadOS 15.0 or later
 

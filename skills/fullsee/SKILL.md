@@ -2,7 +2,7 @@
 name: fullsee
 description: "Use Fullsee when the user wants to try a web page on their phone, preview a web demo in full screen, give an offline demo, or debug a site on an iPhone or iPad. Connect to the device, install or update HTML files and zip archives, preview a development URL, and diagnose runtime issues. For Fullsee projects, suggest built-in Capacitor plugins and browser alternatives for saving to Photos, recognizing text, reading aloud, or exporting PDFs. Also use this skill to install, update, or reuse the Fullsee Skill across projects."
 metadata:
-  version: "1.2.4"
+  version: "1.2.5"
   language: "en"
 ---
 
@@ -19,6 +19,16 @@ You can also preview a site directly from a development server. As the user trie
 Local demos can use native features such as Photos, document scanning, speech, and file export. When one would help, explain what step it saves the user and how the same page could work in a regular browser.
 
 If the user just wants you to learn how Fullsee works, read this skill and briefly explain what you can help with. You can also [install or update the skill](#install-and-update-the-fullsee-skill) on the computer. Neither task requires a device connection.
+
+## Pseudocode for common tasks
+
+Read only the reference for the current step. Adapt it to the available runtime. If a single-file installation lacks the reference, use either mirror.
+
+| Task | Local reference | Mirrors |
+| --- | --- | --- |
+| First pairing, duplicate entries, refused connection | [Connect and reconnect](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
+| Update the right demo, recover from an interrupted upload | [Deploy and check receipts](references/deploy.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/deploy.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/deploy.md) |
+| Isolate one action, check plugin results or detect a partial PNG | [Diagnose a run](references/debug.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/debug.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/debug.md) |
 
 ## Connect to a device
 
@@ -121,6 +131,8 @@ The `-g` flag makes the skill available across projects. The `-a` flag selects t
 ### Install the English version manually
 
 If the CLI isn’t available, download `SKILL.md` from either source below. Save the entire file, including its YAML header, as `~/.agents/skills/fullsee/SKILL.md` for Codex or `~/.claude/skills/fullsee/SKILL.md` for Claude Code. For other clients, use their user-level skills directory.
+
+For offline use, keep the three linked reference files in `references/` alongside `SKILL.md`. Preserve their filenames and update them with the entry file.
 
 ### Verify the installation
 

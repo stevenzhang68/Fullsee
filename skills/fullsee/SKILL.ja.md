@@ -2,7 +2,7 @@
 name: fullsee
 description: "作った Web ページをスマホで試したい、iPhone や iPad で Web Demo を全画面表示したい、オフラインで実演したい、実機でデバッグしたいという依頼に使います。Fullsee に接続し、HTML ファイルやフロントエンドの zip のインストールと更新、開発中のページのプレビュー、不具合の調査を行います。Fullsee で画像を「写真」に保存する、画像から文字を読み取る、文章を読み上げる、PDF を書き出すといった要望には、内蔵の Capacitor プラグインとブラウザでも使える方法を検討します。Fullsee Skill のインストール、更新、複数のプロジェクトでの利用にも対応します。"
 metadata:
-  version: "1.2.4"
+  version: "1.2.5"
   language: "ja"
 ---
 
@@ -19,6 +19,16 @@ Fullsee は、Web ページの全画面プレビューとデバッグができ�
 ローカル Demo では「写真」への保存、書類のスキャン、音声読み上げ、ファイルの書き出しなど、端末の機能も利用できます。ユーザーの目的に合う機能があれば、どんな手間を省けるか、通常のブラウザではどう使えるかも併せて提案してください。
 
 ユーザーから Fullsee の使い方を覚えてほしいとだけ頼まれたら、この Skill を読んで、何を手伝えるかを簡潔に伝えます。[Skill のインストールや更新](#fullsee-skill-のインストールと更新)もパソコン上で完了します。いずれも端末への接続は不要です。
+
+## 操作別の疑似コード
+
+今の操作に必要な英語の疑似コードだけを読み、手元の実行環境に合わせて実装します。単一ファイルでインストールして資料がない場合は、いずれかのミラーを参照します。
+
+| 状況 | ローカル資料 | ミラー |
+| --- | --- | --- |
+| 初回ペアリング、同名の PC、再起動後の接続拒否 | [接続と再接続](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
+| 既存の Demo の更新、送信の中断、保存後の表示失敗 | [配置と結果の確認](references/deploy.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/deploy.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/deploy.md) |
+| 今回の操作の追跡、プラグインの効果確認、画像の欠落 | [デバッグと検証](references/debug.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/debug.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/debug.md) |
 
 ## 端末に接続する
 
@@ -121,6 +131,8 @@ npx skills@latest list -g -a codex
 ### 日本語版を直接保存する
 
 CLI が使えない場合は、末尾のリンクから `SKILL.ja.md` をダウンロードし、冒頭の YAML を含むファイル全体を `SKILL.md` という名前で保存します。保存先は Codex なら `~/.agents/skills/fullsee/SKILL.md`、Claude Code なら `~/.claude/skills/fullsee/SKILL.md` です。ほかのクライアントでは、それぞれのユーザー用 Skill ディレクトリに保存します。
+
+オフラインで使うには、表の英語資料 3 件を元のファイル名のまま `SKILL.md` と同じ階層の `references/` に保存し、更新時にまとめて差し替えます。
 
 ### インストール結果を確認する
 

@@ -8,9 +8,11 @@ Fullsee は、Web Demo の全画面プレビューとデバッグができる iP
 
 Fullsee は端末だけでも使えます。「AI の接続を許可」をオンにすると、Web Demo のインストール、プレビュー、デバッグ、更新をパソコンの **AI コーディングエージェント**に任せられます。初回のペアリング後は、設定をオンにしたまま、使うときに Fullsee を開いておけば、AI が必要に応じて端末を見つけて接続します。
 
+[Fullsee Skill](./skills/fullsee/SKILL.ja.md) には、AI が必要に応じて参照できる**英語の疑似コード**があります。[端末への接続と再接続](./skills/fullsee/references/connect.md)、[Demo のインストールと更新](./skills/fullsee/references/deploy.md)、[実機でのデバッグと検証](./skills/fullsee/references/debug.md)の手順に加え、接続を拒否されたときや、プレビューに失敗したとき、スクリーンショットの一部が欠けたときの対処法も説明しています。
+
 Web ページと必要なファイルをまとめて取り込めば、パソコンの電源を切ってもオフラインで実演できます。ログインやオンライン検索など、サーバーと通信する機能にはインターネット接続が必要です。
 
-**Capacitor 9.2.1** を内蔵した Fullsee では、ローカル Demo の JavaScript から、公式プラグインやコミュニティ製プラグインが提供する 25 の機能を利用できます。画像を「写真」に保存する、書類をスキャンする、文章を読み上げるといった機能に対応しています（iOS / iPadOS 16 以降）。
+**Capacitor 9.2.1** を内蔵した Fullsee では、ローカル Demo の JavaScript から、公式プラグインやコミュニティ製プラグインが提供する 25 の機能を利用できます。画像を「写真」に保存する、書類をスキャンする、文章を読み上げるといった機能に対応しています（iOS / iPadOS 16 以降）。[プラグイン一覧と JavaScript の使用例](./fullsee-capacitor.ja.md)をご覧ください。
 
 [App Store で Fullsee をダウンロード](https://apps.apple.com/jp/app/id6828574393) · iOS / iPadOS 15.0 以降
 

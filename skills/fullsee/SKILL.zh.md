@@ -2,7 +2,7 @@
 name: fullsee
 description: "当用户想把刚写好的网页放到手机上试用，或在 iPhone、iPad 上全屏预览、离线演示和调试 Web Demo 时，用 Fullsee 连接设备、安装或更新 HTML 和前端 zip、预览开发网址、排查运行问题。在 Fullsee 项目中，用户需要保存图片到相册、识别图片文字、朗读或导出 PDF 时，主动评估内置 Capacitor 插件和浏览器兼容方案。也用于安装、更新和跨项目复用 Fullsee Skill。"
 metadata:
-  version: "1.2.4"
+  version: "1.2.5"
   language: "zh"
 ---
 
@@ -19,6 +19,16 @@ Fullsee 是一款适用于 iPhone 和 iPad 的网页全屏预览与调试工具�
 Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生能力。用户需要这些功能时，主动说明能帮他省去哪一步，以及网页在普通浏览器里可以怎样使用。
 
 用户只想让你学会使用 Fullsee 时，读完这份说明，简要介绍你能帮他做什么。[安装或更新 Skill](#安装和更新-fullsee-skill) 也可以直接在电脑上完成。这些操作都无需连接手机。
+
+## 按任务查伪代码
+
+只读当前步骤需要的英文伪代码，用电脑上可用的语言实现。只安装了单个文件、缺少本地参考时，再从任一镜像读取。
+
+| 遇到的情况 | 本地参考 | 镜像 |
+| --- | --- | --- |
+| 首次配对、同名电脑、重启后拒连 | [连接与重连](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
+| 更新原项目、上传中断、已安装但预览失败 | [部署与回执](references/deploy.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/deploy.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/deploy.md) |
+| 只看这次操作、核对插件效果、截图不完整 | [调试与验收](references/debug.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/debug.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/debug.md) |
 
 ## 连接设备
 
@@ -121,6 +131,8 @@ npx skills@latest list -g -a codex
 ### 直接保存中文版
 
 如果电脑没有合适的 CLI，下载下方任一来源的 `SKILL.zh.md`，保留开头的 YAML 信息，将完整文件保存为 `SKILL.md`。Codex 使用 `~/.agents/skills/fullsee/SKILL.md`，Claude Code 使用 `~/.claude/skills/fullsee/SKILL.md`。其他客户端使用各自的用户级 Skill 目录。
+
+要离线使用伪代码，把上表三份英文参考按原文件名放到与 `SKILL.md` 同级的 `references/` 目录，更新时一并替换。
 
 ### 确认安装结果
 
