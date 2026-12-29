@@ -9,7 +9,7 @@ Fullsee is a free iPhone tool for full-screen Web Demo previews and debugging. T
 ## Start with the user’s goal
 
 - **“Install this Demo on my phone.”** A single HTML file is ready to deploy. For a multi-file project, build or assemble a static site with `index.html` and package it as a zip. Prepare the files before connecting. After deployment, verify that the Demo was saved and loaded, then check the screen and any errors.
-- **“Show me the page I just edited.”** Preview a URL the phone can reach for live changes from a development server. Deploy a local Demo if the user wants to turn off the computer or use Fullsee’s native APIs.
+- **“Show me the page I just edited.”** Preview a URL the phone can reach for live changes from a development server. Deploy the frontend as a local Demo to run it independently of the frontend development server or to use Fullsee’s native APIs.
 - **“Why doesn’t this button work?”** Connect and identify the active project and revision. Check the screenshot, page elements, logs and exceptions. After the fix, update the same project and test the original action again.
 
 The desktop AI client needs to run commands locally and reach the device. For first pairing, ask the user to tap the AI connection status at the top right of Fullsee, enable **Allow computer connections** and leave the panel open. Use the same Wi-Fi network, or enable Wi-Fi on a nearby Mac and iPhone or iPad for a peer-to-peer connection across different networks.
@@ -59,7 +59,9 @@ Use a new UUID in the `Idempotency-Key` header for each operation below. Reuse i
 | Open a saved Demo | `POST /v1/open` | Supply `projectId` and preferably `revision`. |
 | Preview a URL | `POST /v1/preview` | Supply an HTTP or HTTPS `url` reachable from the device and an optional `name`. |
 
-Send a single HTML file as `text/html`, or the static build as `application/zip` with `index.html` and its relative asset paths intact. The upload limit is 64 MiB. Leave out credentials, dependencies, backend services and native projects.
+Send a single HTML file as `text/html`, or the static build as `application/zip` with `index.html` and its relative asset paths intact. The upload limit is 64 MiB. Leave out credentials, development dependencies, backend services and native projects.
+
+**You can deploy a frontend that uses a backend.** Keep its existing API calls and verify that the phone can reach the API address. If the backend runs on the development computer, keep that computer and the backend service running while those features are in use. For offline use, bundle the assets needed at startup and explain which features work locally and which require a connection.
 
 **Verify on the device.** Follow `GET /v1/tasks/{taskId}` until `finished` is true. An installation normally goes through `received`, `validated`, `installed`, `opening` and `loaded`. A save-only operation ends at `installed`. A loaded main page can still have a blank screen or runtime errors. Check both before reporting success.
 

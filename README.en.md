@@ -2,7 +2,7 @@
 
 **Full-screen & offline previews**
 
-Fullsee is a free iPhone App for previewing and debugging Web Demos in full screen. Open a local HTML file, import a website as a zip, or scan a QR code to preview a public URL or a development server on your local network. Test touch controls and responsive layouts on a real phone, inspect JavaScript logs and network requests, and run self-contained static sites offline. No Fullsee account required.
+Fullsee is a free iPhone App for previewing and debugging Web Demos in full screen. Open a local HTML file, import a website as a zip, or scan a QR code to preview a public URL or a development server on your local network. Test touch controls and responsive layouts on a real phone and inspect JavaScript logs and network requests. Your saved frontend can run offline and call your own backend APIs when connected. No Fullsee account required.
 
 [Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS 15.0 or later · [简体中文](./README.md) · English · [日本語](./README.ja.md)
 
@@ -46,11 +46,11 @@ If you don’t see the AI connection status at the top right, or your AI can onl
 
 Fullsee saves imported Demos on your iPhone so you can open them again later. Optional iCloud sync keeps Demos and recent previews available on devices using the same Apple Account. Fullsee does not upload your code to its servers.
 
-### Can I run the page offline with my computer turned off?
+### Can I run a Web Demo offline if it has a backend?
 
-Yes, if the page has everything it needs. For example, you can play a local HTML game offline if the imported files include all its scripts, images and sounds and the game works without an online service. Before a presentation, try reopening the Demo in Airplane Mode.
+Yes. Fullsee supports Web Demos that use your own backend. Once the frontend and all required assets are saved on your phone, a Demo that needs no server calls can run entirely offline.
 
-Remote assets and online APIs still need a connection. Fullsee does not run backend services.
+If your Demo calls server APIs, the client can still run offline. Local features such as viewing saved data or editing drafts can keep working. Features that contact the server, such as signing in, syncing or fetching the latest data, still need a network connection.
 
 ### How do I preview a website in full screen before publishing it?
 
