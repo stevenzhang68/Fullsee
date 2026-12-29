@@ -42,7 +42,7 @@ Fullsee は自己署名証明書を使います。`deviceId` でペアリング�
 | --- | --- | --- | --- |
 | `POST /v1/pair` | このパソコンを初めて接続するときや、トークンが無効になって再ペアリングするときに使います。ユーザーが端末でパソコン名とペアリングコードを照合し、接続を許可するとトークンを取得できます。 | 初回は `{"name": "My Mac"}`。名前は UTF-8 で 96 バイト以内です。<br>以降は約 1 秒ごとに `{"challenge": "<受け取った値>"}` を送信します。 | 初回の `202` で `challenge` と `expiresIn=90`（秒）を受け取ります。以降は `202` なら待機を続け、`410` なら中止します。`200` で `deviceId`、`clientId`、`cursor` と、一度だけ発行される `token` が返ります。 |
 | `GET /v1/session` | プロジェクトの切り替え、新しいチャットの開始、端末のネットワーク変更後に再接続します。デバッグ前に最新のイベントカーソルを取得することもできます。 | 保存済みのトークンを使います。 | `200` で `deviceId`、`clientId`、`cursor` が返ります。端末 ID を照合してから操作を続けます。`401` なら再ペアリングします。 |
-| `GET /v1/capabilities` | アップロード前に、端末が受け取れるファイル形式を確認します。ローカルの Web ページに画像の保存機能を追加する場合は、対応するプラグインの有無も調べます。 | なし。 | `appVersion`、`osVersion`、`protocol`、`deploy` を確認します。<br>実行環境は `localRuntime` と `urlRuntime`、プラグインは `capacitor` と `plugins` で調べます。ほかに `debug`、`events`、`cloudEnabled` があります。 |
+| `GET /v1/capabilities` | アップロード前に、端末が受け取れるファイル形式を確認します。ローカルの Web ページに画像の保存機能を追加する場合は、対応するプラグインの有無も調べます。 | なし。 | `appVersion`、`osVersion`、`protocol`、`deploy` を確認します。<br>実行環境は `localRuntime` と `urlRuntime`、プラグインは `capacitor` と `plugins` で調べます。ほかに `events`、`cloudEnabled` があります。`deployOpenDefault=false` なら、既定では保存だけ行います。`debug` に `close` があれば、プレビューを閉じられます。旧版ではこの 2 項目がない場合があります。 |
 
 画像を写真ライブラリに保存できるか調べるには、まず `localRuntime="capacitor"` を確認し、`plugins` で `MediaSaver` の `methods` に `savePhoto` が含まれているかを調べます。最後に第 04 節の手順で、プレビュー中のプロジェクトがローカルにあることを確認します。URL のプレビューには Web 環境が使われます。
 
@@ -66,7 +66,7 @@ HTML ファイルや静的サイトの zip ファイルのインストールと�
 | --- | --- | --- | --- |
 | `GET /v1/projects` | 以前の Demo を更新する前に、端末に保存されているローカルプロジェクトを探します。 | なし。 | `projects[]` にはサンプルと手動で読み込んだプロジェクトも含まれます。URL は含まれません。名前だけで判断せず、保存済みの `projectId` で対象を特定します。 |
 | `GET /v1/projects/{projectId}` | 端末側の新しい内容を上書きしないように、更新前にバージョンを照合します。 | `/v1/projects/P` のようにパスに `projectId` を指定します。 | `projectId`、`name`、`kind`、返されていれば `entry` を確認します。`canUpdate=true` で、かつ `revision` が前回の記録と一致するときだけ更新します。 |
-| `POST /v1/deploy` | Demo をインストールまたは更新します。通常は保存だけ行い、ユーザーが自分で開けるようにします。 | 新規なら `?name=Counter&open=false`、更新なら `?projectId=P&revision=R&open=false`。`open` を省略すると API は `true` として扱います。<br>本文には HTML または zip のバイト列をそのまま送ります。 | `202` なら `taskId` で進捗を調べ、`200` ならその場で結果を読みます。`installed=true` を確認したら `projectId` と新しい `revision` を記録します。 |
+| `POST /v1/deploy` | Demo をインストールまたは更新します。通常は保存だけ行い、ユーザーが自分で開けるようにします。 | 新規なら `?name=Counter&open=false`、更新なら `?projectId=P&revision=R&open=false`。`open` の既定値は `false` です。旧版では自動的に開く場合があるので、値を明示します。<br>本文には HTML または zip のバイト列をそのまま送ります。 | `202` なら `taskId` で進捗を調べ、`200` ならその場で結果を読みます。`installed=true` を確認したら `projectId` と新しい `revision` を記録します。 |
 | `POST /v1/open` | ファイルを再送せずに、インストール済みのプロジェクトを開きます。 | JSON `{"projectId": "P"}`。任意で `revision` を指定すると、端末側のバージョンと一致しない場合に `409 revision_conflict` が返ります。 | `202` または `200` が返ります。`status="loaded"` ならメインページの読み込みが完了しています。ファイルの書き込みは発生しないため、`installed=false` が正常です。 |
 | `POST /v1/preview` | 開発サーバーの最新の変更を実機で確認したり、公開中の Web ページを直接開いたりします。 | JSON `{"url": "https://example.org/", "name": "Preview"}`。`name` は任意です。`url` には端末からアクセスできるアドレスを指定します。`localhost` は避けてください。 | `202` または `200` が返ります。読み込み後に `/v1/runtime` で最終 URL を確認します。URL のプレビューには Web 環境を使うため、ローカルの `revision` はありません。 |
 | `GET /v1/tasks/{taskId}` | タスクの最終結果を確認します。接続が切れた場合も、二重にアップロードしないよう、先に元のタスク ID で照会します。 | `/v1/tasks/T` のようにパスに `taskId` を指定します。 | `finished=true` になったら `status`、`installed`、`projectId`、`revision` を読みます。HTTP `200` でもタスクが失敗している場合があるため、`error` と `message` も確認します。 |
@@ -98,7 +98,7 @@ Content-Length: 182
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Counter</title><button onclick="this.textContent=Number(this.textContent)+1">0</button>
 ```
 
-`finished=true`、`installed=true`、`status="installed"` を確認したら、プロジェクト ID とバージョンを記録します。次回もファイルの更新だけなら、`?projectId=P&revision=R&open=false` と新しい `Idempotency-Key` を使います。更新対象のプレビューが開いている場合は、先に閉じます。
+`finished=true`、`installed=true`、`status="installed"` を確認したら、プロジェクト ID とバージョンを記録します。次回もファイルの更新だけなら、`?projectId=P&revision=R&open=false` と新しい `Idempotency-Key` を使います。プレビュー中のプロジェクトは、プレビューが終わってから更新します。切り替え方は第 04 節をご覧ください。
 
 **例 · タスクの結果からインストールとプレビューの成否を読み取る**
 
@@ -114,7 +114,7 @@ Content-Length: 182
 }
 ```
 
-- この例では、インストールには成功しましたが、別の画面が開いていたためプレビューできませんでした。プレビューを依頼されている場合は、その画面を閉じてから `POST /v1/open` でプロジェクト `P` を開きます。`load_timeout` は、45 秒以内に読み込み完了の通知が届かなかったことを示します。まず現在のページを確認します。
+- この例では、インストールには成功しましたが、別の画面が開いていたためプレビューできませんでした。プレビューを依頼されている場合は、その画面が閉じるのを待ってから `POST /v1/open` でプロジェクト `P` を開きます。`load_timeout` は、45 秒以内に読み込み完了の通知が届かなかったことを示します。まず現在のページを確認します。
 - Fullsee は直近 64 件のタスクの結果をメモリに保持します。結果にプロジェクトのファイルは含まれません。`404 task_missing` が返ったら、プロジェクト一覧を取得して現在の `revision` を確認してから、再送するかどうかを判断します。
 
 ## 04 · ページのデバッグと不具合の原因調査
@@ -129,10 +129,13 @@ Content-Length: 182
 | `POST /v1/debug/screenshot` | 実機に表示されている Web ページを撮影し、レイアウトや表示範囲をデザインと見比べて、見切れている箇所がないかを確認します。 | JSON `{"sessionId": "S"}` | バイナリのレスポンスを `image/png` として保存します。写るのは Web ページだけで、システムのダイアログは含まれません。対応するノードは `elements` で探します。 |
 | `POST /v1/debug/elements` | DOM を調べて、目的の要素が生成されているかを確認します。セレクターでダイアログやフォームの内部に絞ることもできます。 | `sessionId` を指定します。CSS セレクター `selector`、`depth`（既定 5、上限 12）、`limit`（既定 150、上限 500）は任意です。 | `root` の子ノードと `count` を確認します。`truncated=true` の場合は、対象をより小さな部分木に絞ってから要素の有無を判断します。 |
 | `POST /v1/debug/inspect` | 要素の位置、スタイル、タップできる範囲を調べます。要素が無効になっていないか、表示領域の外に出ていないか、別の要素に隠れていないかを確認できます。 | `sessionId` を指定し、`selector` またはビューポートの CSS ピクセル座標 `x`、`y` で要素を選びます。任意で `styles` 配列に最大 40 項目を指定できます。 | `disabled`、`inViewport`、`rect`、`styles` を確認します。`hitTarget` は表示されている部分の中心で、その要素自身か子孫要素にヒットするかを示します。実際にヒットした要素は `hit` で分かります。 |
-| `POST /v1/debug/evaluate` | 現在のページで JavaScript を実行し、表示内容と実際のデータが一致するかを調べます。実行時の状態を読み取ったり、非同期処理の結果を待ったりできます。 | JSON `{"sessionId": "S", "expression": "document.title"}`。複数の処理を行う場合は `script` に `return` を含む非同期関数の本体を渡します。 | `value` を読みます。`truncated=true` なら返す範囲を絞ります。タイムアウトしたら先にページの状態を確認し、データを書き換えるスクリプトの二重実行を避けます。 |
+| `POST /v1/debug/evaluate` | 現在のページで JavaScript を実行し、表示内容と実際のデータが一致するかを調べます。実行時の状態を読み取ったり、非同期処理の結果を待ったりできます。 | JSON `{"sessionId": "S", "expression": "document.title"}`。複数の処理を行う場合は `script` に `return` を含む非同期関数の本体を渡します。 | `value` を読みます。`truncated=true` なら返す範囲を絞ります。応答を待つのは最長 12 秒です。タイムアウトしても操作は取り消されません。時間のかかる処理はページ側で開始し、進捗を記録しておき、後から結果を読み取ります。 |
 | `POST /v1/debug/storage` | 操作の前後と再読み込み後に同じキーの値を比較し、ページがデータを保存できたか、その値が残っているかを確認します。 | `sessionId` を指定します。`area`（`localStorage`、`sessionStorage`、`cookies`）と `key` は任意です。 | `result.localStorage.level` のように、保存領域とキーの順に値を参照します。現在のページから参照できる値だけが対象です。 |
 | `POST /v1/debug/performance` | 端末ごとにビューポート、ピクセル比、ページの読み込み時間を比較して、レイアウトの違いや表示の遅れの原因を調べます。 | JSON `{"sessionId": "S"}` | `viewport` は CSS ピクセル単位の幅と高さ、`scale` はピクセル比です。`language` と `userAgent` で環境を比較し、`navigation` で読み込みの各段階を調べます。 |
 | `POST /v1/reload` | 開発サーバーの変更を反映するためにページを再読み込みします。再読み込み後も進捗が残るかを確認するときにも使えます。 | JSON `{"sessionId": "S"}` | `reloading=true` は再読み込みの開始を示します。レスポンス直下の `sessionId` は再読み込み前の ID です。実行状態を再取得し、対象ページの読み込みが終わったら新しい ID を使います。 |
+| `POST /v1/close` | 表示中のプレビューを閉じます。事前に `debug` に `close` が含まれることを確かめ、対象ページとセッション ID を照合します。 | JSON `{"sessionId":"S"}`。`Idempotency-Key` は付けません。 | `200` と `{"sessionId":"S","result":{"closed":true}}` が返れば、終了要求は受け付けられています。`409 page_changed` はセッションが無効になった場合、`409 preview_busy` はまだ閉じられない場合に返ります。 |
+
+**プレビューの切り替え**　ページを閉じるのは、ユーザーから依頼されたときか、作業のために自分で開いたプレビューを切り替える必要があるときだけです。先に必要なログを読み取り、終了要求を送ります。`GET /v1/runtime` で `active=false` かつ `closing` が `true` でないことを確認してから次のページを開きます。ユーザーが別のページに移った場合は、そのままにします。
 
 **例 · 要素の重なりとタップできる範囲を確認する**
 
@@ -171,15 +174,17 @@ POST /v1/debug/inspect
 
 ## 05 · ログ、例外、ネットワーク
 
-問題を再現する前に `GET /v1/session` で `cursor` を取得し、その後でユーザーに一度操作してもらいます。以下の GET では、いずれもクエリに `after`、`limit`、`wait`、`sessionId` を任意で指定できます。既定値は第 06 節をご覧ください。例では再現前のカーソルを `42` とします。
+問題を再現する前に `GET /v1/session` で `cursor` を取得します。リアルタイムで確認する場合は、第 06 節に従ってイベントを購読し、接続を確認してから操作します。以下の GET では、いずれもクエリに `after`、`limit`、`wait`、`sessionId` を任意で指定できます。既定値は第 06 節をご覧ください。例では再現前のカーソルを `42` とします。
 
 | リクエスト | 用途 | パラメーター | レスポンスの見方 |
 | --- | --- | --- | --- |
 | `GET /v1/debug/logs` | コンソール出力、例外、ネイティブ機能の呼び出しなどを時系列で追い、処理がどこまで進んだかを確認します。 | `?after=42&sessionId=S`。`limit`、`wait` も指定できます。 | `events[].type` と `data` を順に確認します。コンソールの記録には `level`、`message`、`args` があります。通信は `network` で別途確認します。 |
 | `GET /v1/debug/errors` | ページが報告した例外だけを抽出し、発生時刻とエラーメッセージを手がかりに該当するコードを探します。 | `?after=42&limit=20&sessionId=S`。`wait` も指定できます。 | `events[].data.message` を読みます。エラーが記録されていなくても、HTTP ステータスとプラグインの呼び出し結果は別途確認します。 |
-| `GET /v1/debug/nativeLogs` | Capacitor プラグインの呼び出しを追跡し、どのネイティブメソッドを呼び出したか、処理が成功したか拒否されたかを確認します。 | `?after=42&wait=5&sessionId=S`。`limit` も指定できます。 | `data.callId` で同じ `plugin`、`method` の呼び出しを特定し、`phase` を `started` から `resolved` または `rejected` まで追います。失敗時は `code` と `message` を確認します。 |
+| `GET /v1/debug/nativeLogs` | vConsole を開かずに、ページが呼び出した Capacitor のネイティブメソッドとその応答を確認します。 | `?after=42&wait=5&sessionId=S`。`limit` も指定できます。 | `data.callId` で同じ `plugin`、`method` の呼び出しを特定し、`phase` を `started` から `resolved` または `rejected` まで追います。失敗時は `code` と `message` を確認します。 |
 | `GET /v1/debug/network` | Web ページからのリクエストを一覧で確認し、送信先、レスポンスのステータス、所要時間から通信の失敗や遅延の原因を調べます。 | `?after=42&sessionId=S`。`limit`、`wait` も指定できます。 | `events[].data.id` が同じ更新をまとめ、`method`、`url`、`readyState`、`status`、`durationMs` を確認します。途中で `status=0` が出ても、まだ失敗とは判断できません。 |
 | `POST /v1/debug/networkDetail` | リクエスト ID から通信の詳細を取得し、実際に送信したパラメーターとサーバーの応答を照合します。 | JSON `{"sessionId": "S", "id": "N"}`。`id` には上の行の `data.id` をそのまま使います。 | `id`、`url`、`method`、`status`、`durationMs` を確認します。`requestHeaders`、`body` を `responseHeaders`、`response` と照合します。`truncated` は応答のスナップショットが途中で切り詰められたかを示します。 |
+
+**プラグインの動作確認**　`resolved` はプラグインが正常に応答したことを示します。ユーザーが操作をキャンセルした場合にも返ることがあります。`data.permissions` があれば権限の状態（例 `{"photos":"denied"}`）を確認します。`data.outcome` には、 `cancelled`（キャンセル）、`notCompleted`（未完了）、`permissionDenied`（権限の拒否）、`timeout`（タイムアウト）のいずれかが記録されることがあります。メソッドごとにページが受け取った値と実際の動作を照合します。音や振動などはユーザーが確認するまで、呼び出し結果だけを報告します。
 
 **例 · 送信パラメーターとサーバーの応答から API エラーの原因を特定する**
 

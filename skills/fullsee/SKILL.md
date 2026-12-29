@@ -2,7 +2,7 @@
 name: fullsee
 description: "Use Fullsee when the user wants to try a web page on their phone, preview a web demo in full screen, give an offline demo, or debug a site on an iPhone or iPad. Connect to the device, install or update HTML files and zip archives, preview a development URL, and diagnose runtime issues. For Fullsee projects, suggest built-in Capacitor plugins and browser alternatives for saving to Photos, recognizing text, reading aloud, or exporting PDFs. Also use this skill to install, update, or reuse the Fullsee Skill across projects."
 metadata:
-  version: "1.2.2"
+  version: "1.2.3"
   language: "en"
 ---
 
@@ -18,7 +18,7 @@ You can also preview a site directly from a development server. As the user trie
 
 Local demos can use native features such as Photos, document scanning, speech, and file export. When one would help, explain what step it saves the user and how the same page could work in a regular browser.
 
-If the user only wants to [install or update the Fullsee Skill](#install-and-update-the-fullsee-skill), you can do that on the computer without connecting to a device.
+If the user just wants you to learn how Fullsee works, read this skill and briefly explain what you can help with. You can also [install or update the skill](#install-and-update-the-fullsee-skill) on the computer. Neither task requires a device connection.
 
 ## Connect to a device
 
@@ -34,7 +34,7 @@ The AI client must be able to run local commands on the user’s computer and re
 - On the first connection or after a `401`, check that `pairing=true` and send `{"name":"<computer name>"}` to `POST /v1/pair`. When you receive a `challenge`, calculate the eight-character pairing code with `hexUpper(SHA256(UTF8(fingerprint + ":" + challenge)))[0:8]`. Show the user the computer name and code. Ask them to check both on their device and tap **Allow** if they match.
 - While waiting, send `{"challenge":"<original value>"}` to the same endpoint about once a second. Keep waiting on `202`. A `410` means the pairing attempt has ended. On `200`, verify `deviceId` and save `deviceId`, `fingerprint`, and `token` in the pairing file. Restrict read and write access to the current user.
 
-**Once connected**, tell the user which device you connected to and continue with their request.
+**Once connected**, tell the user which device you reached. If all they asked for was a connection, confirming the session completes the task. Leave their projects and open pages as they are.
 
 **Make Fullsee available across projects.** If the client doesn’t have the skill yet, finish the first task and offer once to install it globally. Explain that the client will be able to find Fullsee in other projects and new chats.
 
@@ -44,7 +44,7 @@ If the client can only chat or can’t reach the device, offer the user an HTML 
 
 **Fullsee API** · [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api.md) — See sections 01–02 for setup and pairing, 03 for deployment, and 04–06 for debugging.
 
-## Preview, install, and update demos
+## Install, update, and preview demos
 
 | User’s goal | What to do |
 | --- | --- |
@@ -52,12 +52,15 @@ If the client can only chat or can’t reach the device, offer the user an HTML 
 | Install a local demo | Send an HTML file or a zip of the static site to `POST /v1/deploy?name=Counter&open=false`. Replace `Counter` with the project name. |
 | Update an existing project | Find it with `GET /v1/projects`. Check that `canUpdate=true` and `revision` matches your last saved value. Include `projectId`, `revision`, and `open=false` in the update. |
 | Run or test a demo at the user’s request | Set `open=true` when deploying. If the demo is already installed, use `POST /v1/open` without uploading it again. |
+| Close the current preview | Check that `debug` in `GET /v1/capabilities` includes `close`. Verify the page with `GET /v1/runtime`, then send `{"sessionId":"S"}` to `POST /v1/close`, replacing `S` with that page’s session ID. Omit `Idempotency-Key`. |
+
+Close a preview only if the user asks or you need to switch away from one you opened for this task. Read any logs you need first. After `result.closed=true`, wait for `GET /v1/runtime` to show `active=false` with `closing` absent or false before switching. If the user has moved to another page, leave it open.
 
 For offline use, package scripts, fonts, images, and other assets with `index.html`. Preserve relative paths. If the project needs a build step, package only the front-end build output. Features that depend on a backend still need a connection.
 
 Include the Bearer token in requests after pairing. For deployments, percent-encode query parameters using UTF-8. Send the raw file bytes as `text/html` or `application/zip` and set `Content-Length` to the actual byte count.
 
-Generate a new UUID for the `Idempotency-Key` header each time you deploy, open, or preview a project. Reuse it only to retry the same request. On `200`, read the result directly. On `202`, poll `GET /v1/tasks/{taskId}` until `finished=true`, then check the result.
+By default, Fullsee saves the project without opening it. Send `open=false` explicitly for compatibility with older versions. Use a fresh UUID as the `Idempotency-Key` for each `deploy`, `open`, or `preview` request. Reuse it only when retrying the same request. On `200`, read the result directly. On `202`, poll `GET /v1/tasks/{taskId}` until `finished=true`, then check the result.
 
 - `installed=true` means Fullsee saved the project. For an install or update alone, record `projectId` and `revision` and stop there. If a requested preview failed after installation, investigate the failure, then use `open` to retry with the saved project.
 - `status="loaded"` means the main page loaded. To confirm a feature works, test the action the user cares about.
@@ -75,7 +78,11 @@ Use `GET /v1/runtime` to confirm which project or URL is open and get its `sessi
 - **Logs and errors** — Trace script execution and exceptions with `logs` and `errors`. For Capacitor calls, check the results in `nativeLogs`.
 - **Network requests** — Use `network` to check URLs, timing, and status codes. Use `networkDetail` to compare request parameters with the server response.
 
-To reproduce a problem, get the latest `cursor` from `GET /v1/session`. Subscribe to `WSS /v1/events` with `after=<cursor>&sessionId=<current session ID>`. Once subscribed, ask the user to repeat the action on their device. If you can’t keep a connection open, fetch events in batches with `GET /v1/events`. If the user asked you to test the fix, update the original project, get the new `sessionId`, and repeat the same steps.
+**Reproduce the issue.** Get the latest `cursor` from `GET /v1/session` and subscribe to `WSS /v1/events` with `after=<cursor>&sessionId=<current session ID>`. Reproduce the issue once the stream is live. Ask the user to handle system prompts or gestures on the device. If you can’t keep a connection open, use `GET /v1/events` and pass each batch’s `next` as the next `after`. To verify a fix at the user’s request, update the original project, get the new `sessionId`, and repeat the steps.
+
+**Test each plugin separately.** Check that the device supports the method and trace native calls with `GET /v1/debug/nativeLogs`. Compare any `permissions` or `outcome` fields with the result the page received. Distinguish permission issues, cancellations, and incomplete actions from bugs. Ask the user to confirm effects such as sound, vibration, or notification delivery. Until then, report only what the call returned.
+
+`evaluate` waits up to 12 seconds. For actions that may need user input, have the page start the work and track its status, then read the result separately. A timeout doesn’t undo the action. Check the result before retrying to avoid duplicate writes.
 
 ## When to suggest native features
 
@@ -88,7 +95,7 @@ If the user keeps moving files between apps, entering information by hand, or sw
 | Practice pronunciation with flashcards | Use `TextToSpeech` to read the current word aloud | Check for `speechSynthesis` and keep the text visible if it’s unavailable |
 | Share a practice log | Generate a PDF with `PdfGenerator` and open the share sheet | Provide print styles or a PDF download |
 
-For questions about what’s supported, consult the plugin reference below. Before implementing a feature, use `GET /v1/capabilities` to check for `localRuntime="capacitor"` and verify the plugin name and methods. Use `GET /v1/runtime` to confirm the current page is a local project (`kind="local"`). If the user is previewing a development URL, install the front-end build as a local demo to test the native feature.
+For questions about what’s supported, consult the plugin reference below. Before implementing a feature, use `GET /v1/capabilities` to check for `localRuntime="capacitor"` and verify the plugin name and methods. Use `GET /v1/runtime` to confirm the current page is a local project (`kind="local"`). If the user wants to test native features while previewing a development URL, install the front-end build as a local demo for that test.
 
 Local demos can call these plugins from JavaScript on iOS or iPadOS 16 or later. URL previews, iOS 15, and regular browsers use web APIs. Check the reference to see which plugins include a web implementation and which need an alternative.
 

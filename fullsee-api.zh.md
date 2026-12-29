@@ -42,7 +42,7 @@ Fullsee 使用自签名证书。用 `deviceId` 查找配对记录，在每条 HT
 | --- | --- | --- | --- |
 | `POST /v1/pair` | 首次授权这台电脑，或旧令牌失效时重新配对。先让用户在设备上核对电脑名称和匹配码，再领取令牌。 | 首次发 `{"name": "My Mac"}`，名称最多 96 个 UTF-8 字节。<br>之后约每秒发 `{"challenge": "<原值>"}`。 | 首次 `202` 返回 `challenge` 和 `expiresIn=90` 秒。后续 `202` 继续等，`410` 停止。`200` 返回 `deviceId`、`clientId`、`cursor` 和只发放一次的 `token`。 |
 | `GET /v1/session` | 换项目、重开聊天或设备换网后恢复连接。调试前也可以用它获取最新的事件游标。 | 使用已保存的令牌。 | `200` 返回 `deviceId`、`clientId` 和 `cursor`。核对设备身份后即可继续操作。`401` 时重新配对。 |
-| `GET /v1/capabilities` | 上传前确认设备能接收什么文件。要给本地网页加「保存到相册」时，先查这台设备有没有相应插件。 | 无。 | 查看 `appVersion`、`osVersion`、`protocol`、`deploy`。<br>运行环境见 `localRuntime`、`urlRuntime`，插件见 `capacitor`、`plugins`。另有 `debug`、`events`、`cloudEnabled`。 |
+| `GET /v1/capabilities` | 上传前确认设备能接收什么文件。要给本地网页加「保存到相册」时，先查这台设备有没有相应插件。 | 无。 | 查看 `appVersion`、`osVersion`、`protocol`、`deploy`。<br>运行环境见 `localRuntime`、`urlRuntime`，插件见 `capacitor`、`plugins`。另有 `events`、`cloudEnabled`。`deployOpenDefault=false` 表示默认只安装。`debug` 包含 `close` 时可关闭预览。旧版可能缺少这两项。 |
 
 要确认能否保存图片，先看 `localRuntime="capacitor"`，再检查 `plugins` 中 `MediaSaver` 的 `methods` 是否包含 `savePhoto`。最后用第 04 组确认正在预览本地项目。网址预览走 Web 环境。
 
@@ -66,7 +66,7 @@ code = hexUpper(SHA256(UTF8(fingerprint + ":" + challenge)))[0:8]
 | --- | --- | --- | --- |
 | `GET /v1/projects` | 用户说「更新上次那个 Demo」时，先找出设备上已有的本地项目。 | 无。 | `projects[]` 包括示例和手动导入的项目，不含网址。用已保存的 `projectId` 定位，不能只靠名称判断。 |
 | `GET /v1/projects/{projectId}` | 覆盖之前核对设备上的版本，避免把手机上较新的内容替换掉。 | 路径传 `projectId`，如 `/v1/projects/P`。 | 核对 `projectId`、`name`、`kind` 和可用的 `entry`。仅当 `canUpdate=true` 且 `revision` 与上次记录一致时更新。 |
-| `POST /v1/deploy` | 安装或更新 Demo。通常只保存，留给用户自己打开。 | 新建 `?name=Counter&open=false`，更新 `?projectId=P&revision=R&open=false`。省略 `open` 时接口默认使用 `true`。<br>正文发送 HTML 或 zip 原始字节。 | `202` 凭 `taskId` 查进度，`200` 直接读回执。`installed=true` 后记下 `projectId` 和新的 `revision`。 |
+| `POST /v1/deploy` | 安装或更新 Demo。通常只保存，留给用户自己打开。 | 新建 `?name=Counter&open=false`，更新 `?projectId=P&revision=R&open=false`。`open` 默认为 `false`。旧版可能自动打开，请显式传值。<br>正文发送 HTML 或 zip 原始字节。 | `202` 凭 `taskId` 查进度，`200` 直接读回执。`installed=true` 后记下 `projectId` 和新的 `revision`。 |
 | `POST /v1/open` | 打开设备上已安装的项目，无需重新上传。 | JSON `{"projectId": "P"}`。可附带 `revision` 核对当前内容，不一致时返回 `409 revision_conflict`。 | `202` 或 `200`。以 `status="loaded"` 判断主页面已加载。这次没有写入文件，`installed=false` 是正常结果。 |
 | `POST /v1/preview` | 电脑上的开发服务还在运行，想在真机看最新改动，或直接打开线上网页。 | JSON `{"url": "https://example.org/", "name": "Preview"}`。`name` 可选。`url` 必须能从设备访问，避免 `localhost`。 | `202` 或 `200`。加载后到 `/v1/runtime` 核对最终网址。网址预览使用 Web 环境，没有本地 `revision`。 |
 | `GET /v1/tasks/{taskId}` | 提交后确认任务最终结果。连接中断时，也先用原任务号查询，避免重复上传。 | 路径传 `taskId`，如 `/v1/tasks/T`。 | 查到 `finished=true` 再读 `status`、`installed`、`projectId` 和 `revision`。HTTP `200` 也可能是失败回执，查看 `error`、`message`。 |
@@ -98,7 +98,7 @@ Content-Length: 182
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Counter</title><button onclick="this.textContent=Number(this.textContent)+1">0</button>
 ```
 
-查到 `finished=true`、`installed=true` 且 `status="installed"` 后，记下项目 ID 和版本即可。下次只更新文件时用 `?projectId=P&revision=R&open=false`，换一个新的 `Idempotency-Key`。如果该项目还在预览，先关闭预览。
+查到 `finished=true`、`installed=true` 且 `status="installed"` 后，记下项目 ID 和版本即可。下次只更新文件时用 `?projectId=P&revision=R&open=false`，换一个新的 `Idempotency-Key`。项目仍在预览时，等预览结束再更新。需要切换预览时见第 04 组。
 
 **示例 · 从任务回执区分安装结果和预览结果**
 
@@ -114,7 +114,7 @@ Content-Length: 182
 }
 ```
 
-- 这份回执表示安装成功，但打开预览时被其他界面占用。如果用户要求预览，关闭占用的界面后可调用 `POST /v1/open` 打开项目 `P`。若出现 `load_timeout`，说明 45 秒内未收到加载回执，先核对当前页面。
+- 这份回执表示安装成功，但打开预览时被其他界面占用。如果用户要求预览，等当前界面退出后，可调用 `POST /v1/open` 打开项目 `P`。若出现 `load_timeout`，说明 45 秒内未收到加载回执，先核对当前页面。
 - Fullsee 在内存中保留最近 64 条任务回执，方便查询操作结果。回执不含项目文件。收到 `404 task_missing` 时先查项目列表，核对当前的 `revision` 后再决定是否重传。
 
 ## 04 · 调试与 Bug 定位
@@ -129,10 +129,13 @@ Content-Length: 182
 | `POST /v1/debug/screenshot` | 截取设备当前显示的网页画面，对照设计检查排版、裁切和可见内容。 | JSON `{"sessionId": "S"}` | 按 `image/png` 保存二进制响应。画面限于网页，不含系统弹窗。要定位对应节点，继续查 `elements`。 |
 | `POST /v1/debug/elements` | 查看页面的 DOM 结构，确认目标元素是否生成。可指定选择器，缩小到弹窗或表单内部。 | 传 `sessionId`，可选 CSS `selector`、`depth`（默认 5，上限 12）、`limit`（默认 150，上限 500）。 | 查看 `root` 的子节点和 `count`。若 `truncated=true`，改查更小的子树后再判断元素是否缺失。 |
 | `POST /v1/debug/inspect` | 检查元素的位置、样式和点击区域，判断元素是否被禁用、移出视口或被遮挡。 | 传 `sessionId`，用 `selector` 或视口 CSS 像素坐标 `x`、`y` 选元素。可选 `styles` 数组，最多 40 项。 | 读 `disabled`、`inViewport`、`rect`、`styles`。`hitTarget` 表示可见部分中心是否命中自身或子元素。`hit` 给出实际命中的元素。 |
-| `POST /v1/debug/evaluate` | 在当前网页执行 JavaScript，读取运行状态或等待异步结果，核对页面显示与实际数据是否一致。 | JSON `{"sessionId": "S", "expression": "document.title"}`。多步操作改用含 `return` 的异步函数体 `script`。 | 读 `value`。`truncated=true` 时缩小返回范围。超时后先检查页面，避免重复执行会修改数据的脚本。 |
+| `POST /v1/debug/evaluate` | 在当前网页执行 JavaScript，读取运行状态或等待异步结果，核对页面显示与实际数据是否一致。 | JSON `{"sessionId": "S", "expression": "document.title"}`。多步操作改用含 `return` 的异步函数体 `script`。 | 读 `value`。`truncated=true` 时缩小返回范围。最多等待 12 秒，超时不会撤销操作。耗时任务可让页面先启动并记录状态，稍后再读结果，避免重复执行。 |
 | `POST /v1/debug/storage` | 读取网页存储，比较同一个键在操作前后及刷新后的值，确认数据是否写入和保留。 | 传 `sessionId`，可选 `area`（`localStorage`、`sessionStorage`、`cookies`）和 `key`。 | 结果按区域和键分层，如 `result.localStorage.level`。只能读到当前网页可见的值。 |
 | `POST /v1/debug/performance` | 比较不同设备的视口、像素比例和导航耗时，排查布局差异和加载性能问题。 | JSON `{"sessionId": "S"}` | `viewport` 是 CSS 宽高，`scale` 是像素比。用 `language`、`userAgent` 对比环境，用 `navigation` 查加载阶段。 |
 | `POST /v1/reload` | 修改开发服务的页面后重新加载，或检查刷新后进度是否还在。 | JSON `{"sessionId": "S"}` | `reloading=true` 表示已发起刷新，外层仍是旧 `sessionId`。重查运行状态，等目标页加载结束并换用新 ID。 |
+| `POST /v1/close` | 关闭当前预览。先确认 `debug` 包含 `close`，并核对页面和会话 ID。 | JSON `{"sessionId":"S"}`。不传 `Idempotency-Key`。 | `200` 和 `{"sessionId":"S","result":{"closed":true}}` 表示已接受关闭请求。`409 page_changed` 表示会话已失效，`409 preview_busy` 表示暂时无法关闭。 |
+
+**切换预览**　只在用户要求关闭，或本次任务需要切换你打开的预览时，才关闭页面。先读完需要的日志。关闭后，等 `GET /v1/runtime` 显示 `active=false` 且 `closing` 不为 `true`，再打开下一页。用户若已换页，保留新页面。
 
 **示例 · 检查元素遮挡和点击区域**
 
@@ -171,15 +174,17 @@ POST /v1/debug/inspect
 
 ## 05 · 日志、异常与网络
 
-准备复现问题时，先从 `GET /v1/session` 取 `cursor`，再让用户操作一次。下列 GET 都支持可选查询参数 `after`、`limit`、`wait`、`sessionId`，默认值见第 06 组。示例假设复现前的游标为 `42`。
+复现问题前，先从 `GET /v1/session` 取 `cursor`。需要实时观察时，按第 06 组订阅事件，连上后再操作。下列 GET 都支持可选查询参数 `after`、`limit`、`wait`、`sessionId`，默认值见第 06 组。示例假设复现前的游标为 `42`。
 
 | 请求 | 用途 | 输入参数 | 返回值与判断 |
 | --- | --- | --- | --- |
 | `GET /v1/debug/logs` | 按时间顺序查看控制台输出、异常和原生调用等事件，确定程序执行到了哪一步。 | `?after=42&sessionId=S`。可加 `limit`、`wait`。 | 依次看 `events[].type` 和 `data`。控制台记录有 `level`、`message`、`args`。要看请求另查 `network`。 |
 | `GET /v1/debug/errors` | 单独查看网页上报的异常，结合出错时间和错误信息定位对应代码。 | `?after=42&limit=20&sessionId=S`。可加 `wait`。 | 读 `events[].data.message`。没有错误记录时，仍需单独检查 HTTP 状态和插件调用结果。 |
-| `GET /v1/debug/nativeLogs` | 追踪 Capacitor 插件调用，确认网页调用了哪个原生方法，以及调用是否完成或被拒绝。 | `?after=42&wait=5&sessionId=S`。可加 `limit`。 | 按 `data.callId` 串起同一 `plugin`、`method` 的 `phase`。从 `started` 追到 `resolved` 或 `rejected`，失败时查看 `code`、`message`。 |
+| `GET /v1/debug/nativeLogs` | 追踪网页调用的 Capacitor 原生方法和回调，无需打开 vConsole。 | `?after=42&wait=5&sessionId=S`。可加 `limit`。 | 按 `data.callId` 串起同一 `plugin`、`method` 的 `phase`。从 `started` 追到 `resolved` 或 `rejected`，失败时查看 `code`、`message`。 |
 | `GET /v1/debug/network` | 查看网页发出的网络请求，对照目标地址、响应状态和耗时定位失败或延迟。 | `?after=42&sessionId=S`。可加 `limit`、`wait`。 | 按 `events[].data.id` 合并同一请求的更新。检查 `method`、`url`、`readyState`、`status` 和 `durationMs`。中途的 `status=0` 还不能判定失败。 |
 | `POST /v1/debug/networkDetail` | 按请求 ID 查看请求和响应的详细内容，核对实际发送的参数和服务端返回的结果。 | JSON `{"sessionId": "S", "id": "N"}`。`id` 使用上一行 `data.id` 的原值。 | 核对 `id`、`url`、`method`、`status`、`durationMs`。对照 `requestHeaders`、`body` 与 `responseHeaders`、`response`。`truncated` 标记响应快照是否截断。 |
+
+**核实插件效果**　有些插件即使在用户取消操作时也会返回 `resolved`。部分调用会在 `data.permissions` 里列出权限状态（如 `{"photos":"denied"}`），或用 `data.outcome` 标明 `cancelled`（已取消）、`notCompleted`（未完成）、`permissionDenied`（权限被拒绝）或 `timeout`（超时）。逐项对照网页返回值和实际效果。声音、振动等需要用户确认的效果，确认前只报告调用结果。
 
 **示例 · 结合请求参数和服务端响应定位接口错误**
 

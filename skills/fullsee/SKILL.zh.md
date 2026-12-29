@@ -2,7 +2,7 @@
 name: fullsee
 description: "当用户想把刚写好的网页放到手机上试用，或在 iPhone、iPad 上全屏预览、离线演示和调试 Web Demo 时，用 Fullsee 连接设备、安装或更新 HTML 和前端 zip、预览开发网址、排查运行问题。在 Fullsee 项目中，用户需要保存图片到相册、识别图片文字、朗读或导出 PDF 时，主动评估内置 Capacitor 插件和浏览器兼容方案。也用于安装、更新和跨项目复用 Fullsee Skill。"
 metadata:
-  version: "1.2.2"
+  version: "1.2.3"
   language: "zh"
 ---
 
@@ -18,7 +18,7 @@ Fullsee 是一款适用于 iPhone 和 iPad 的网页全屏预览与调试工具�
 
 Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生能力。用户需要这些功能时，主动说明能帮他省去哪一步，以及网页在普通浏览器里可以怎样使用。
 
-如果用户只想[安装或更新 Fullsee Skill](#安装和更新-fullsee-skill)，在电脑上就能完成，无需连接手机。
+用户只想让你学会使用 Fullsee 时，读完这份说明，简要介绍你能帮他做什么。[安装或更新 Skill](#安装和更新-fullsee-skill) 也可以直接在电脑上完成。这些操作都无需连接手机。
 
 ## 连接设备
 
@@ -34,7 +34,7 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 - 首次连接或收到 `401` 时，确认 `pairing=true`，向 `POST /v1/pair` 发送 `{"name":"电脑名称"}`。收到 `challenge` 后，按 `hexUpper(SHA256(UTF8(fingerprint + ":" + challenge)))[0:8]` 生成 8 位匹配码。向用户显示电脑名称和匹配码，请他在设备上核对后点「允许连接」。
 - 等待确认时，约每秒向配对接口提交一次 `{"challenge":"原值"}`。`202` 表示继续等待，`410` 表示本次配对已结束。收到 `200` 后核对 `deviceId`，将 `deviceId`、`fingerprint` 和 `token` 保存到上述配对文件，仅允许当前用户读写。
 
-**连接成功后**　告诉用户连上了哪台设备，继续完成他交代的任务。
+**连接成功后**　告诉用户连上了哪台设备。只要求连接时，确认会话就完成了，无需部署项目或打开页面。
 
 **长期使用 Fullsee**　如果当前客户端还没安装 Fullsee Skill，首次完成任务后，主动询问一次是否需要全局安装。向用户说明，安装后 AI 可以在不同项目和会话中按需使用 Fullsee。
 
@@ -44,7 +44,7 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 
 **Fullsee API**　[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api.zh.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api.zh.md)　首次接入查第 01、02 组，部署查第 03 组，调试查第 04 至 06 组。
 
-## 预览、安装和更新
+## 安装、更新和预览 Demo
 
 | 用户想做什么 | 你可以怎么做 |
 | --- | --- |
@@ -52,12 +52,15 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 | 安装本地 Demo | 用 `POST /v1/deploy?name=Counter&open=false` 发送 HTML 或静态 zip，将 `Counter` 换成项目名。 |
 | 更新已有项目 | 用 `GET /v1/projects` 找到原项目。确认 `canUpdate=true` 且 `revision` 与上次记录一致，再带上 `projectId`、`revision` 和 `open=false` 更新。 |
 | 按用户要求运行或验证 | 部署时指定 `open=true`。项目已安装时用 `POST /v1/open`，无需重传。 |
+| 关闭当前预览 | 确认 `GET /v1/capabilities` 的 `debug` 包含 `close`。用 `GET /v1/runtime` 核对目标页，再向 `POST /v1/close` 发送 `{"sessionId":"S"}`，把 `S` 换成该页的会话 ID。无需 `Idempotency-Key`。 |
+
+只在用户要求关闭，或本次任务需要切换你打开的预览时，才关闭当前页面。先读完需要的日志。收到 `result.closed=true` 后，等 `GET /v1/runtime` 显示 `active=false` 且 `closing` 不为 `true` 再切换。用户若已换页，保留新页面。
 
 要离线演示时，把脚本、字体、图片等资源一并打包，保留 `index.html` 和资源的相对路径。需要构建的项目只打包前端产物。依赖后端的功能仍需联网。
 
 配对后的操作都带上 Bearer 令牌。部署时按 UTF-8 对查询参数做百分号编码，以 `text/html` 或 `application/zip` 发送文件原始字节，并填写实际的 `Content-Length`。
 
-每次部署、打开或预览都用新的 `Idempotency-Key`，只有重试同一请求时才复用。收到 `200` 直接读回执。收到 `202` 后用 `GET /v1/tasks/{taskId}` 查到 `finished=true`，再看结果。
+安装和更新默认只保存。为兼容旧版，请显式传入 `open=false`。每次调用 `deploy`、`open` 或 `preview`，用新的 UUID 作为 `Idempotency-Key`，只有重试同一请求时才复用。收到 `200` 直接读回执。收到 `202` 后用 `GET /v1/tasks/{taskId}` 查到 `finished=true`，再看结果。
 
 - `installed=true` 表示项目已保存。只安装或更新时，记下 `projectId` 和 `revision` 即可。用户要求的预览若未成功，先查明原因，再用 `open` 打开已保存的项目。
 - `status="loaded"` 表示主页面已加载。要确认功能是否正常，还需要验证用户关心的操作。
@@ -75,7 +78,11 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 - **日志和异常**　用 `logs` 和 `errors` 追踪脚本执行和报错。涉及 Capacitor 插件时，用 `nativeLogs` 核对调用结果。
 - **网络请求**　用 `network` 查看请求地址、耗时和状态码，用 `networkDetail` 对照发出的参数和服务器响应。
 
-需要复现时，从 `GET /v1/session` 取最新的 `cursor`，通过 `WSS /v1/events` 订阅实时事件，查询参数用 `after=<cursor>&sessionId=<当前页面 ID>`。订阅成功后请用户在设备上重复操作。无法保持长连接时，用 `GET /v1/events` 分批读取。用户要求验证修复结果时，更新原项目，重新获取 `sessionId`，按相同步骤验证。
+**复现问题**　从 `GET /v1/session` 取最新的 `cursor`，再用 `WSS /v1/events` 订阅实时事件，查询参数为 `after=<cursor>&sessionId=<当前页面 ID>`。连上后再复现，涉及系统弹窗或真实手势时请用户操作。无法保持长连接时，用 `GET /v1/events` 分批读取，每次用返回的 `next` 续读。用户要求验证修复时，更新原项目，重新取得 `sessionId`，按相同步骤验证。
+
+**逐项验证插件**　先确认设备支持要测试的方法，再用 `GET /v1/debug/nativeLogs` 追踪原生调用。若有 `permissions` 或 `outcome`，结合网页返回值区分权限不足、用户取消、操作未完成和程序出错。逐项核对实际效果。声音、振动等效果以及通知是否送达，需要用户确认，确认前只报告调用结果。
+
+`evaluate` 最多等待 12 秒。需要等待用户时，让页面先启动任务并记录状态，稍后再读取结果。超时不会撤销操作，重试前先核实结果，避免重复写入。
 
 ## 什么时候建议使用原生功能？
 
@@ -88,7 +95,7 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 | 用单词卡练习发音 | 用 `TextToSpeech` 朗读当前单词 | 检测 `speechSynthesis`，不可用时保留文字 |
 | 把练习记录发给别人 | 用 `PdfGenerator` 生成 PDF 并打开分享菜单 | 提供打印样式或 PDF 下载 |
 
-用户只想了解支持范围时，直接查下方清单。准备实现时，用 `GET /v1/capabilities` 确认 `localRuntime="capacitor"` 并核对插件名和方法。用 `GET /v1/runtime` 确认正在预览的是本地项目（`kind="local"`）。如果当前打开的是开发网址，可以先将前端产物安装为本地 Demo，再验证原生功能。
+用户只想了解支持范围时，直接查下方清单。准备实现时，用 `GET /v1/capabilities` 确认 `localRuntime="capacitor"` 并核对插件名和方法。用 `GET /v1/runtime` 确认正在预览的是本地项目（`kind="local"`）。如果当前打开的是开发网址，用户又希望测试原生功能，就把前端产物安装为本地 Demo 后再测试。
 
 这些插件由网页里的 JavaScript 调用，适用于 iOS / iPadOS 16 及以上的本地 Demo。普通网址、iOS 15 和其他浏览器使用网页能力。按插件清单检查哪些功能已有 Web 实现，哪些需要补写替代操作。
 
