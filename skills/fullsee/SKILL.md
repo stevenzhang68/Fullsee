@@ -2,7 +2,7 @@
 name: fullsee
 description: "Use Fullsee when the user wants to try a web page on their phone, preview a web demo in full screen, give an offline demo, or debug a site on an iPhone or iPad. Connect to the device, install or update HTML files and zip archives, preview a development URL, and diagnose runtime issues. For Fullsee projects, suggest built-in Capacitor plugins and browser alternatives for saving to Photos, recognizing text, reading aloud, or exporting PDFs. Also use this skill to install, update, or reuse the Fullsee Skill across projects."
 metadata:
-  version: "1.2.5"
+  version: "1.2.6"
   language: "en"
 ---
 
@@ -20,13 +20,15 @@ Local demos can use native features such as Photos, document scanning, speech, a
 
 If the user just wants you to learn how Fullsee works, read this skill and briefly explain what you can help with. You can also [install or update the skill](#install-and-update-the-fullsee-skill) on the computer. Neither task requires a device connection.
 
+**On first use each local calendar day**, check the installed skill for updates using [the steps below](#keep-the-skill-up-to-date). This works without a phone. Keep the user’s task moving even when offline.
+
 ## Pseudocode for common tasks
 
 Read only the reference for the current step. Adapt it to the available runtime. If a single-file installation lacks the reference, use either mirror.
 
 | Task | Local reference | Mirrors |
 | --- | --- | --- |
-| First pairing, duplicate entries, refused connection | [Connect and reconnect](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
+| Pairing, reconnection or daily Skill update checks | [Connect and reconnect](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
 | Update the right demo, recover from an interrupted upload | [Deploy and check receipts](references/deploy.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/deploy.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/deploy.md) |
 | Isolate one action, check plugin results or detect a partial PNG | [Diagnose a run](references/debug.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/debug.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/debug.md) |
 
@@ -140,8 +142,10 @@ Check the file for `name: fullsee` and `language: "en"`. Open the AI client’s 
 
 ### Keep the skill up to date
 
-Record the source, version, file’s SHA-256 digest, and time of the last successful check in `~/.fullsee/skills/<client>/fullsee.json`. Once seven days have passed, check the English source the next time you use the skill. Check immediately if the user requests an update. If offline, keep using the local copy.
+Use the actual installed `metadata.version` and `metadata.language`. Keep per-client state in `~/.fullsee/skills/<client>/fullsee.json` across chats and projects. On first use, atomically check and reserve today’s local date in `lastAttemptDate` (YYYY-MM-DD). Skip routine checks already reserved today. Fetch `version.json` from either official mirror ([GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/version.json) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/version.json)). Try the other on failure or when the release lags behind a known version or device recommendation. Use a short timeout and send no device or user data. If both fail, continue with the local copy. An explicit request to check or update always runs immediately. Report the outcome, including “already current” or “could not check”.
 
-For CLI installations, run `npx skills@latest check -g fullsee` to check for updates and `npx skills@latest update -g fullsee` to update only this skill. For manual installations, update the file in place. Update automatically only if the source is trusted, the purpose and language are unchanged, the version is newer, and the local copy is unmodified. Ask first if there are local edits or the new version requests additional permissions.
+Compare major, minor and patch numerically. If a routine check finds a newer release, tell the user the version, summarize `changes.en` and ask once if they want to update. Then record `lastNotifiedVersion` even if they decline. Only update with consent. Record the check time in `lastCheckedAt` on every successful check, including when there is no update. An explicit update request already gives consent. A check alone does not. A device’s optional `skill.recommendedVersion` in `GET /v1/info` is a bundled hint. Use the same daily check and reminder history. Never downgrade or trust a device-provided download location.
+
+Update only Fullsee in its original location and language. Stage the English source below as `SKILL.md` and refresh installed references together. Check `name`, language, version and each file’s SHA-256 against the manifest’s repository paths before replacing anything. Preserve local edits and ask before overwriting them or accepting new permissions. Keep pairings and project mappings intact. On failure keep the previous copy. Verify the installation and retain the source, version, language, file hashes and check history.
 
 **English installation and update sources** · [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/SKILL.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/SKILL.md)

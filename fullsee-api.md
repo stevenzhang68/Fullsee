@@ -16,7 +16,7 @@ Start with sections 01 and 02 to discover and pair with a device. Section 03 cov
 
 | Request | When to use it | Inputs | How to read the response |
 | --- | --- | --- | --- |
-| `GET /v1/info` | After discovering one or more devices, confirm which one the user wants to connect to and whether it accepts new pairing requests. | None. Compare the response with `id` and `v` in the Bonjour TXT record. | Verify `service="Fullsee"`, `protocol=1`, and `deviceId`. If `pairing=true`, the device is accepting new pairing requests. |
+| `GET /v1/info` | After discovering one or more devices, confirm which one the user wants to connect to and whether it accepts new pairing requests. | None. Compare the response with `id` and `v` in the Bonjour TXT record. | Verify `service="Fullsee"`, `protocol=1`, and `deviceId`. If `pairing=true`, the device is accepting new pairing requests. See the optional `skill` object below. |
 | `GET /` | Check the device identity and pairing status at the service root. | None. Use either this endpoint or `/v1/info`. | Both return the same JSON. A successful response confirms that the service is reachable. Follow section 02 to confirm an authenticated session. |
 
 **Example · Find a device with Bonjour and verify its identity**
@@ -33,6 +33,20 @@ require(info.service == "Fullsee" and info.protocol == 1 and info.deviceId == de
 ```
 
 Fullsee uses a self-signed certificate. Look up the pairing record by `deviceId`. On each HTTPS or WSS connection, verify the fingerprint of the certificate presented on that connection before sending credentials. If the fingerprint changes, stop using the old token. See the [Fullsee Skill](./skills/fullsee/SKILL.md) for details on pairing and reconnecting.
+
+**Optional Skill recommendation.** Both public endpoints may include this field. Older apps can omit it without affecting discovery or pairing.
+
+```json
+{
+  "skill": {
+    "recommendedVersion": "1.2.6",
+    "url": "https://github.com/stevenzhang68/Fullsee",
+    "mirrorUrl": "https://gitee.com/stevenzhang6868/fullsee"
+  }
+}
+```
+
+`recommendedVersion` ships with the app and may lag behind the [published Skill](./version.json). The URLs identify the two repositories. Use the official sources in the installed Skill for downloads. The computer checks once on the first use of each local day, even without a phone. Device hints share that check and the same per-version reminder. A user request can trigger an immediate check. No connection or deployment depends on this check.
 
 ## 02 · Pairing, sessions, and capabilities
 
@@ -81,6 +95,8 @@ The `projectId` identifies the project. Use `revision` to check whether the proj
 
 **Project names and revisions**  Project names are limited to 255 characters and 4096 UTF-8 bytes. On `name_conflict`, `unlinked_project`, or `revision_conflict`, confirm the project and revision before overwriting anything.
 
+Where supported, an older unlinked Demo can be selected in AI Connection on the device. Only the user can authorize this change. Match its ID and revision, then read the project again. All paired computers can update the linked Demo, and manual imports can no longer replace it. Never link by name or source hash.
+
 **Example · Install an HTML file and confirm it was saved**
 
 If the user asks only for an install or update, explicitly set `open=false`. On `200`, read the result directly. On `202`, use the returned `taskId` to poll `GET /v1/tasks/{taskId}` until `finished=true`. Confirm `installed=true` without opening the page.
@@ -117,7 +133,8 @@ Once `finished=true`, `installed=true`, and `status="installed"`, record the pro
 ```
 
 - The files were installed, but another screen prevented the preview from opening. If the user requested a preview, wait for that screen to close, then call `POST /v1/open` for project `P`. If you see `load_timeout`, Fullsee received no confirmation that the page loaded within 45 seconds. Check the current page first.
-- Fullsee keeps the latest 64 task results in memory. They contain no project files. On `404 task_missing`, check the project list and the current `revision` before deciding whether to upload again.
+- Fullsee keeps the last 64 task results in memory. Builds with deployment recovery also retain the latest 64 accepted deployments in the local library. Use the original pairing for task lookups and retries. A different pairing, an older build, or an expired record may return `404 task_missing`. Reconcile the project and revision before sending anything again.
+- After a restart, `deployment_interrupted` with `installed=false` means there is no committed installation. Check the target and retry only an identical upload with the original key. `preview_unconfirmed` with `installed=true` confirms a save only. Check `runtime` before using `open`. For `project_missing` or `revision_conflict`, keep any newer binding and stop. A historical receipt never restores a removed project.
 
 ## 04 · Inspect and debug a page
 

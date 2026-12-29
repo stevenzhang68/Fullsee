@@ -16,7 +16,7 @@ Fullsee API 让电脑上的 Coding Agent 或开发者通过 HTTPS 把 HTML 文�
 
 | 请求 | 用途 | 输入参数 | 返回值与判断 |
 | --- | --- | --- | --- |
-| `GET /v1/info` | 发现一台或多台设备后，确认当前服务就是用户要连接的那台 Fullsee，并判断能否发起新配对。 | 无。用 Bonjour TXT 的 `id` 和 `v` 做对照。 | 核对 `service="Fullsee"`、`protocol=1` 和 `deviceId`。`pairing=true` 表示设备正在接受新配对。 |
+| `GET /v1/info` | 发现一台或多台设备后，确认当前服务就是用户要连接的那台 Fullsee，并判断能否发起新配对。 | 无。用 Bonjour TXT 的 `id` 和 `v` 做对照。 | 核对 `service="Fullsee"`、`protocol=1` 和 `deviceId`。`pairing=true` 表示设备正在接受新配对。 可选的 `skill` 字段见下方。 |
 | `GET /` | 从服务根路径核对设备身份和配对状态。 | 无。与 `/v1/info` 任选其一。 | 两者返回相同的 JSON。成功只说明服务可达，连接成功还需第 02 组的会话回执。 |
 
 **示例 · 通过 Bonjour 发现设备并核对身份**
@@ -33,6 +33,20 @@ require(info.service == "Fullsee" and info.protocol == 1 and info.deviceId == de
 ```
 
 Fullsee 使用自签名证书。用 `deviceId` 查找配对记录，在每条 HTTPS 或 WSS 连接上，先核对该连接的证书指纹，再发送凭据。指纹有变就停用旧令牌。首次配对和重连步骤见 [Fullsee Skill](./skills/fullsee/SKILL.zh.md)。
+
+**可选的 Skill 推荐信息**　上面两个公开接口都可以返回以下字段。旧版没有该字段时，照常发现设备和配对。
+
+```json
+{
+  "skill": {
+    "recommendedVersion": "1.2.6",
+    "url": "https://github.com/stevenzhang68/Fullsee",
+    "mirrorUrl": "https://gitee.com/stevenzhang6868/fullsee"
+  }
+}
+```
+
+`recommendedVersion` 随 App 打包，可能落后于[公开版本](./version.json)。两个网址标明仓库位置。下载时沿用 Skill 内的官方来源。电脑端按本地自然日首次使用时检查，无需连接手机。手机提示共用当天的检查记录和同一版本的提醒记录。用户主动要求时可立即检查。检查失败不影响连接或部署。
 
 ## 02 · 配对、会话与能力
 
@@ -81,6 +95,8 @@ code = hexUpper(SHA256(UTF8(fingerprint + ":" + challenge)))[0:8]
 
 **项目名称和版本**　新名称最多 255 个字符、4096 个 UTF-8 字节。遇到 `name_conflict`、`unlinked_project` 或 `revision_conflict` 时，先重新核对项目归属和版本，避免直接覆盖。
 
+支持旧版续更的设备可在「AI 连接 → 用电脑更新旧版 Demo」中选择未关联的旧项目。只有用户可在设备上授权。核对项目 ID 与版本，授权后重新读取项目。所有已配对的电脑都能更新已关联的项目，手动导入将不能再替换它。不能按名称或文件摘要自行关联。
+
 **示例 · 安装 HTML 并确认保存结果**
 
 用户只要求安装或更新时，显式传入 `open=false`。收到 `200` 时直接读取回执，收到 `202` 时用 `taskId` 查询 `GET /v1/tasks/{taskId}`，直到 `finished=true`。确认 `installed=true` 即可，无需打开页面。
@@ -117,7 +133,8 @@ Content-Length: 182
 ```
 
 - 这份回执表示安装成功，但打开预览时被其他界面占用。如果用户要求预览，等当前界面退出后，可调用 `POST /v1/open` 打开项目 `P`。若出现 `load_timeout`，说明 45 秒内未收到加载回执，先核对当前页面。
-- Fullsee 在内存中保留最近 64 条任务回执，方便查询操作结果。回执不含项目文件。收到 `404 task_missing` 时先查项目列表，核对当前的 `revision` 后再决定是否重传。
+- Fullsee 在内存保留最近 64 条任务回执。支持部署恢复的版本还在本机资料库保留最近 64 条受理的部署记录。查询任务或重试时沿用原配对。换用另一份配对、旧版设备或记录过期时，可能收到 `404 task_missing`，先核对项目和版本再决定是否重传。
+- 重启后，`deployment_interrupted` 和 `installed=false` 表示没有已提交的安装。核对目标后，才可用原键重传完全相同的请求。`preview_unconfirmed` 和 `installed=true` 仅确认已保存，先检查 `runtime` 再决定是否使用 `open`。收到 `project_missing` 或 `revision_conflict` 时停止操作，保留更新的绑定记录。历史回执不会恢复已删除的项目。
 
 ## 04 · 调试与 Bug 定位
 

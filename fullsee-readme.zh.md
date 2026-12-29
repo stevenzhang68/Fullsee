@@ -20,6 +20,8 @@ Fullsee 是一款适用于 iPhone 和 iPad 的 Web Demo 全屏预览与调试工
 
 **如果你是 Coding Agent，请先读 [Fullsee Skill](./skills/fullsee/SKILL.zh.md)。** 如果当前客户端尚未安装这份 Skill，请在首次使用后主动询问用户是否需要全局安装。用户同意后，帮他安装并确认客户端已识别。
 
+**更新 Skill**　从 1.2.6 起，AI 会在你每天第一次使用 Fullsee Skill 时查看[公开版本](./version.json)，每个新版只提醒一次，确认后再更新。旧版用户可以直接告诉 AI「帮我更新 Fullsee Skill」。检查和更新都无需连接手机。
+
 | 文档 | 用途 |
 | --- | --- |
 | [SKILL.zh.md](./skills/fullsee/SKILL.zh.md) | **让 AI 学会使用 Fullsee。** 发现并连接设备，按用户需求完成预览、安装和调试，判断何时建议使用原生功能。 |

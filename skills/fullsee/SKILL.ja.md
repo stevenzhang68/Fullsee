@@ -2,7 +2,7 @@
 name: fullsee
 description: "作った Web ページをスマホで試したい、iPhone や iPad で Web Demo を全画面表示したい、オフラインで実演したい、実機でデバッグしたいという依頼に使います。Fullsee に接続し、HTML ファイルやフロントエンドの zip のインストールと更新、開発中のページのプレビュー、不具合の調査を行います。Fullsee で画像を「写真」に保存する、画像から文字を読み取る、文章を読み上げる、PDF を書き出すといった要望には、内蔵の Capacitor プラグインとブラウザでも使える方法を検討します。Fullsee Skill のインストール、更新、複数のプロジェクトでの利用にも対応します。"
 metadata:
-  version: "1.2.5"
+  version: "1.2.6"
   language: "ja"
 ---
 
@@ -20,13 +20,15 @@ Fullsee は、Web ページの全画面プレビューとデバッグができ�
 
 ユーザーから Fullsee の使い方を覚えてほしいとだけ頼まれたら、この Skill を読んで、何を手伝えるかを簡潔に伝えます。[Skill のインストールや更新](#fullsee-skill-のインストールと更新)もパソコン上で完了します。いずれも端末への接続は不要です。
 
+**その日初めて使うとき**に、[更新の確認手順](#最新の状態に保つ)に従って、インストール済みの Fullsee Skill を確認します。端末に接続する必要はありません。オフラインでも作業を続けてください。
+
 ## 操作別の疑似コード
 
 今の操作に必要な英語の疑似コードだけを読み、手元の実行環境に合わせて実装します。単一ファイルでインストールして資料がない場合は、いずれかのミラーを参照します。
 
 | 状況 | ローカル資料 | ミラー |
 | --- | --- | --- |
-| 初回ペアリング、同名の PC、再起動後の接続拒否 | [接続と再接続](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
+| 初回ペアリング、重複、接続拒否、毎日の Skill 更新確認 | [接続と再接続](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
 | 既存の Demo の更新、送信の中断、保存後の表示失敗 | [配置と結果の確認](references/deploy.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/deploy.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/deploy.md) |
 | 今回の操作の追跡、プラグインの効果確認、画像の欠落 | [デバッグと検証](references/debug.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/debug.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/debug.md) |
 
@@ -140,8 +142,10 @@ CLI が使えない場合は、末尾のリンクから `SKILL.ja.md` をダウ�
 
 ### 最新の状態に保つ
 
-入手元、バージョン、ファイルの SHA-256、前回の確認に成功した日時を `~/.fullsee/skills/<client>/fullsee.json` に記録します。前回の確認から 7 日以上たっていれば、次に使うときに配布元で日本語版の更新の有無を確認します。ユーザーから更新を依頼されたらすぐに確認し、オフラインのときは手元の版を使います。
+インストール済みファイルの `metadata.version` と `metadata.language` を読みます。同じクライアントの全プロジェクトとチャットで `~/.fullsee/skills/<client>/fullsee.json` を共有します。現地の日付で `lastAttemptDate`（YYYY-MM-DD）を確認し、同時に記録します。当日の記録があれば定期確認を省略します。初回は公式の配布元（[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/version.json) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/version.json)）から `version.json` を取得します。短いタイムアウトを設定し、取得に失敗した場合や、既知の公開版や端末の推奨版より古い場合はもう一方を試します。端末やユーザーの情報は送信しません。両方とも取得できなければ手元の版で続けます。ユーザーが確認や更新を依頼したら、当日でもすぐに確認します。最新版の場合や確認できない場合も結果を伝えます。
 
-CLI でインストールした場合は、`npx skills@latest check -g fullsee` で更新の有無を確認し、`npx skills@latest update -g fullsee` でこの Skill だけを更新します。直接保存したファイルは同じパスで更新します。自動更新は、入手元が信頼でき、用途と言語が変わらず、バージョンが上がっていて、手元のファイルに変更がない場合に限ります。ローカルで編集されていたり、新たな権限が必要になったりする場合は、先にユーザーに確認してください。
+バージョンはメジャー、マイナー、パッチの順に数値で比較します。定期確認で新版が見つかったら、バージョンと `changes.ja` の要点を伝え、更新するか尋ねます。`lastNotifiedVersion` を記録し、見送られた場合も同じ版のお知らせは一度だけにします。更新の依頼があればそのまま進め、確認のみの場合はインストール済みのファイルを変更しません。確認に成功するたびに `lastCheckedAt` を記録します。`GET /v1/info` の任意項目 `skill.recommendedVersion` はアプリ同梱の推奨値です。確認と通知の履歴は共通です。古い版への変更や、端末が返す URL からのダウンロードは避けてください。
+
+元の場所と言語を維持して Fullsee Skill だけを更新します。下記の日本語版を `SKILL.md` として一時保存し、インストール済みの英語の参考ファイルもそろえます。名前、言語、バージョン、各ファイルの SHA-256 を公開リストのリポジトリ内パスで照合してからまとめて置き換えます。手元の編集や追加権限があれば先に確認します。ペアリングとプロジェクトの対応関係を保ち、失敗時は旧版を残します。更新後にインストールを確認し、配布元、バージョン、言語、ファイルのハッシュを記録し、確認と通知の履歴を維持します。
 
 **日本語版のインストールと更新**　[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/SKILL.ja.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/SKILL.ja.md)

@@ -16,6 +16,9 @@ deploy(source, intent):
         if uncertain: stop for confirmation; never guess by name or create a copy
     if binding exists and intent is not explicitly a new copy:
         p = GET /v1/projects/{projectId} using binding.projectId
+        if p.canUpdate == false:
+            stop unless the user links this exact older Demo in AI Connection on the device
+            p = GET /v1/projects/{projectId} again
         require p.projectId == binding.projectId and p.canUpdate == true
         if missing or p.revision != binding.revision: stop; reconcile before overwriting
         query = {projectId: p.projectId, revision: p.revision, open: open}
@@ -52,6 +55,13 @@ follow(job, map?, key?):
     receipt = reply.body
     remember receipt.taskId for recovery
     loop with a deadline:
+        if receipt.error in [project_missing, revision_conflict]:
+            preserve the current binding and stop for reconciliation
+        if receipt.error == deployment_interrupted:
+            recheck project and revision with the same pairing
+            if safe and no retry attempted: resend the identical job once and follow its new taskId
+            else: stop
+            return
         if job is deploy and receipt.installed == true:
             require receipt.projectId and receipt.revision
             atomically merge {projectId: receipt.projectId, revision: receipt.revision}
@@ -63,6 +73,7 @@ follow(job, map?, key?):
     on deadline: report pending with taskId; resume polling instead of uploading again
     if receipt.status == "failed":
         report installed and error separately; preserve any saved binding
+        if receipt.error == preview_unconfirmed: check runtime before opening
         if receipt.installed and preview requested and safe to reopen after resolving cause:
             use POST /v1/open with {projectId, revision} from receipt and new Idempotency-Key
             follow that task without another upload

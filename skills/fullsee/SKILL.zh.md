@@ -2,7 +2,7 @@
 name: fullsee
 description: "当用户想把刚写好的网页放到手机上试用，或在 iPhone、iPad 上全屏预览、离线演示和调试 Web Demo 时，用 Fullsee 连接设备、安装或更新 HTML 和前端 zip、预览开发网址、排查运行问题。在 Fullsee 项目中，用户需要保存图片到相册、识别图片文字、朗读或导出 PDF 时，主动评估内置 Capacitor 插件和浏览器兼容方案。也用于安装、更新和跨项目复用 Fullsee Skill。"
 metadata:
-  version: "1.2.5"
+  version: "1.2.6"
   language: "zh"
 ---
 
@@ -20,13 +20,15 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 
 用户只想让你学会使用 Fullsee 时，读完这份说明，简要介绍你能帮他做什么。[安装或更新 Skill](#安装和更新-fullsee-skill) 也可以直接在电脑上完成。这些操作都无需连接手机。
 
+**每天第一次使用时**，按[保持更新](#保持更新)检查本机的 Fullsee Skill。无需连接手机。检查失败或用户暂不更新时，继续当前任务。
+
 ## 按任务查伪代码
 
 只读当前步骤需要的英文伪代码，用电脑上可用的语言实现。只安装了单个文件、缺少本地参考时，再从任一镜像读取。
 
 | 遇到的情况 | 本地参考 | 镜像 |
 | --- | --- | --- |
-| 首次配对、同名电脑、重启后拒连 | [连接与重连](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
+| 首次配对、重复记录、连接被拒、每日检查 Skill 更新 | [连接与重连](references/connect.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/connect.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/connect.md) |
 | 更新原项目、上传中断、已安装但预览失败 | [部署与回执](references/deploy.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/deploy.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/deploy.md) |
 | 只看这次操作、核对插件效果、截图不完整 | [调试与验收](references/debug.md) | [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/references/debug.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/references/debug.md) |
 
@@ -140,8 +142,10 @@ npx skills@latest list -g -a codex
 
 ### 保持更新
 
-在 `~/.fullsee/skills/<client>/fullsee.json` 记录来源、版本、文件的 SHA-256 和上次成功检查时间。距上次检查满 7 天后，在下次使用时检查中文版原文。用户要求更新时立即检查，离线时沿用本地版。
+读取本机已安装文件的 `metadata.version` 和 `metadata.language`。同一客户端跨项目、跨聊天共用 `~/.fullsee/skills/<client>/fullsee.json`。每天首次使用时，原子地检查并写入本地日期 `lastAttemptDate`（YYYY-MM-DD）。今天已检查过就跳过例行检查。从官方镜像（[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/version.json) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/version.json)）读取 `version.json`。设短超时，不发送设备或用户数据。请求失败或版本低于已知发布版本或设备推荐值时，换另一站核对。两站均不可用就沿用本地版。用户主动要求检查或更新时立即检查，即使已是最新版或无法查询，也要告知结果。
 
-通过 CLI 安装时，用 `npx skills@latest check -g fullsee` 检查更新，用 `npx skills@latest update -g fullsee` 只更新这一项。直接保存的文件按原路径更新。只自动更新来源可靠、用途一致、版本更高且本地未修改的同语言 Skill。遇到本地修改或新增权限，先和用户确认。
+按主、次、修订三个数字比较版本。例行检查发现新版时，告诉用户版本号和 `changes.zh` 中的主要变化，询问是否更新。提醒后写入 `lastNotifiedVersion`，即使用户暂不更新，同一版本也只提醒一次。用户明确要求更新时直接办理，仅要求检查时不改安装文件。每次成功检查都写入 `lastCheckedAt`。`GET /v1/info` 可选的 `skill.recommendedVersion` 是手机随包推荐值，沿用同一份检查和提醒记录。不要降级，也不要根据设备返回的地址下载文件。
+
+只更新原位置的同语言 Fullsee Skill。先暂存下方中文版原文作为 `SKILL.md`，本地已有的英文参考一并更新。按仓库路径核对清单中的 SHA-256、名称、语言和版本，再整体替换。有本地修改或新增权限时先说明并确认。保留配对和项目关联，失败保留旧版。更新后验证安装，记录来源、版本、语言和文件摘要，保留检查和提醒记录。
 
 **中文版安装与更新**　[GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/skills/fullsee/SKILL.zh.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/skills/fullsee/SKILL.zh.md)

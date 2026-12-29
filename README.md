@@ -20,6 +20,8 @@ Versions of Fullsee with **Capacitor 9.2.1** give local demos access to 25 featu
 
 **If you’re a coding agent, start with the [Fullsee Skill](./skills/fullsee/SKILL.md).** If the skill isn’t installed in your client, finish the first task, then ask the user if they’d like to install it globally. If they agree, install it and verify that the client recognizes it.
 
+**Skill updates.** Starting with 1.2.6, your AI checks the [published version](./version.json) the first time you use Fullsee each day. It asks once per new release before updating. For an older installation, ask your AI to update the Fullsee Skill. No device connection is required.
+
 | Document | What it covers |
 | --- | --- |
 | [SKILL.md](./skills/fullsee/SKILL.md) | **Using Fullsee as a coding agent.** Find and connect to a device, preview, install, and debug demos, and decide when to recommend native features. |
