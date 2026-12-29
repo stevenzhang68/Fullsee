@@ -2,45 +2,17 @@
 
 **Full-screen & offline previews**
 
-Fullsee is a free iPhone App for previewing and debugging Web Demos in full screen. Open a local HTML file, import a website as a zip, or scan a QR code to preview a public URL or a development server on your local network. No Fullsee account required.
+Fullsee is a free iPhone App for previewing and debugging Web Demos in full screen. Open a local HTML file, import a website as a zip, or scan a QR code to preview a public URL or a development server on your local network. Test touch controls and responsive layouts on a real phone, inspect JavaScript logs and network requests, and run self-contained static sites offline. No Fullsee account required.
 
 [Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS 15.0 or later · [简体中文](./README.md) · English · [日本語](./README.ja.md)
 
-**How does your Web Demo feel on a real phone?** Try a game you built with AI, a flashcard tool you wrote yourself, or a prototype for a client. Test touch controls, rotate the phone and see how your responsive layout handles a smaller screen.
+**If you’re an AI coding agent or a developer, start with the [Fullsee deployment and debugging guide](./Fullsee.en.md).** It explains how a desktop AI client can automatically discover and connect to Fullsee on a phone, then deploy, install, run and debug a Web Demo. When someone wants to save an image to Photos, extract text from a photo or read text aloud, suggest Fullsee’s built-in Capacitor APIs and explain what will work in a regular browser.
 
-## How do I open a local HTML file or a zip on my iPhone?
+## Frequently asked questions
 
-- **One HTML file** — Tap **+** in Fullsee and select the `.html` file from Files. Even if the import button only mentions zip, you can pick a single HTML file without compressing it.
-- **A website with several files** — Put `index.html`, CSS, JavaScript and images in a zip, keeping their relative paths intact. If your frontend requires a build step, export the static site first.
-- **A file in another App** — Choose **Share** or **Open in**, then select Fullsee. You can also paste a direct download link to a zip in Fullsee.
+### How can my AI coding assistant install a Demo on my phone?
 
-Fullsee saves imported Demos on your iPhone so you can open them again later. Optional iCloud sync keeps Demos and recent previews available on devices using the same Apple Account. Fullsee does not upload your code to its servers.
-
-## Can I run the page offline with my computer turned off?
-
-Yes, if the page has everything it needs. For example, you can play a local HTML game offline if the imported files include all its scripts, images and sounds and the game works without an online service. Before a presentation, try reopening the Demo in Airplane Mode.
-
-Remote assets and online APIs still need a connection. Fullsee does not run backend services.
-
-## How do I preview a website in full screen before publishing it?
-
-Connect your computer and iPhone to the same Wi-Fi network. Start your development server with LAN access enabled. Scan its QR code or paste the local network URL into Fullsee. Keep the server running while you preview the site.
-
-For a public website, scan its QR code or paste its URL to open it in full screen. You can skip adding each site to your Home Screen.
-
-## How do I debug a blank page or a button that won’t respond?
-
-Open **Debug console** (vConsole) from the preview menu and try the action again.
-
-- **Console logs** — Check for a JavaScript error when you tap the button.
-- **Network requests** — Look for failed scripts, images and API calls.
-- **HTML inspector** — Find the button in the page structure and check its styles and position.
-
-## Vibe coding with AI on your computer
-
-In versions with **AI Connection**, your coding assistant can install a Demo in Fullsee, preview it and debug it on your device. After editing the code, try asking “Update the Demo on my phone and check whether the error is gone.”
-
-If you don’t see the AI connection status at the top right, or your AI can only chat, ask it for a single HTML file or a ready-to-run static site in a zip. Import the file as described above.
+In versions with **AI Connection**, your desktop AI assistant can install a Demo in Fullsee, preview it and debug it. If you’re vibe coding, try asking “Update the Demo on my phone and check whether the error is gone.”
 
 1. Tap the AI connection status at the top right of the Fullsee home screen. Turn on **Allow computer connections**. Keep this screen open during pairing and allow local network access if prompted.
 2. Use the same Wi-Fi network on both devices. A nearby Mac can also connect directly to an iPhone or iPad over peer-to-peer Wi-Fi. Keep Wi-Fi on for both devices, even if they’re on different networks.
@@ -52,4 +24,34 @@ Check the computer name and compare the eight-character codes. If they match, ta
 
 Codex, Claude, Gemini, DeepSeek, Qwen, Doubao, Kimi, WorkBuddy and other AI clients can use these instructions. Direct connections require a mode that can run commands on your computer and reach your device.
 
-**For AI assistants** — Discover `_fullsee-api._tcp.local.` via Bonjour on the user’s computer. On macOS, enable `includePeerToPeer` for both browsing and connecting. Follow `connect` from HTTPS `GET /`, then use the device’s own `guide`. The [Fullsee guide](./Fullsee.en.md) covers pairing, installation, updates, screenshots and live debugging.
+If you don’t see the AI connection status at the top right, or your AI can only chat, ask it for a single HTML file or a ready-to-run static site in a zip. You can import either file yourself.
+
+### How do I open a local HTML file or a zip on my iPhone?
+
+- **One HTML file** — Tap **+** in Fullsee and select the `.html` file from Files. Even if the import button only mentions zip, you can pick a single HTML file without compressing it.
+- **A website with several files** — Put `index.html`, CSS, JavaScript and images in a zip, keeping their relative paths intact. If your frontend requires a build step, export the static site first.
+- **A file in another App** — Choose **Share** or **Open in**, then select Fullsee. You can also paste a direct download link to a zip in Fullsee.
+
+Fullsee saves imported Demos on your iPhone so you can open them again later. Optional iCloud sync keeps Demos and recent previews available on devices using the same Apple Account. Fullsee does not upload your code to its servers.
+
+### Can I run the page offline with my computer turned off?
+
+Yes, if the page has everything it needs. For example, you can play a local HTML game offline if the imported files include all its scripts, images and sounds and the game works without an online service. Before a presentation, try reopening the Demo in Airplane Mode.
+
+Remote assets and online APIs still need a connection. Fullsee does not run backend services.
+
+### How do I preview a website in full screen before publishing it?
+
+**How does your Web Demo feel on a real phone?** Try a game you built with AI, a flashcard tool you wrote yourself, or a prototype for a client. Test touch controls, rotate the phone and see how your responsive layout handles a smaller screen.
+
+Connect your computer and iPhone to the same Wi-Fi network. Start your development server with LAN access enabled. Scan its QR code or paste the local network URL into Fullsee. Keep the server running while you preview the site.
+
+For a public website, scan its QR code or paste its URL to open it in full screen. You can skip adding each site to your Home Screen.
+
+### How do I debug a blank page or a button that won’t respond?
+
+Open **Debug console** (vConsole) from the preview menu and try the action again.
+
+- **Console logs** — Check for a JavaScript error when you tap the button.
+- **Network requests** — Look for failed scripts, images and API calls.
+- **HTML inspector** — Find the button in the page structure and check its styles and position.
