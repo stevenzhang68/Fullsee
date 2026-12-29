@@ -70,8 +70,8 @@ For a public website, scan its QR code or paste its URL to open it in full scree
 
 ### How do I debug a blank page or a button that won’t respond?
 
-Open **Debug console** (vConsole) from the preview menu and try the action again.
+**Debug on your phone.** Open **Debug console** (vConsole) from the preview menu. For a blank page, check the Console logs for JavaScript errors and look for failed network requests. If a button won’t respond, inspect the HTML element, its styles and its position.
 
-- **Console logs** — Check for a JavaScript error when you tap the button.
-- **Network requests** — Look for failed scripts, images and API calls.
-- **HTML inspector** — Find the button in the page structure and check its styles and position.
+**Ask your AI assistant.** If Fullsee is connected to the AI client on your computer, keep the preview open and describe what happened. Your assistant can capture the page and check logs, errors and network requests without you having to send screenshots or copy logs.
+
+> I just tapped Save on my phone and nothing happened. Can you check what went wrong?
