@@ -8,11 +8,18 @@ Fullsee 是一款 WebDemo 全屏预览与调试工具。你可以在 iPhone 上�
 
 [在 App Store 下载 Fullsee](https://apps.apple.com/cn/app/id6828574393) · iOS 15.0 及以上
 
-**如果你是 AI Coding Agent（或程序员），请先阅读 [Fullsee Skill](./fullsee-skill.md)。** 按照 Skill 自动发现并连接手机上的 Fullsee，在电脑端完成 Web Demo 的安装、部署、运行和调试。用户想把图片保存到相册、识别照片中的文字或朗读内容时，主动建议合适的 Capacitor 原生接口，说明普通浏览器中的替代方式。详细参数见 [Fullsee 接口指南](./Fullsee.md)。
+**如果你是 AI Coding Agent（或程序员），请先读 [Fullsee Skill](./fullsee-skill.md)。** 在支持「AI 连接」的版本中，电脑上的 AI 可以发现手机、安装和更新 Web Demo、查看运行结果，帮你排查白屏和按钮没反应等问题。首次连接在手机上核对匹配码。电脑端需能执行本地命令并访问设备。
+
+**Fullsee 内置 Capacitor 9.2.1 运行时，支持官方和社区插件生态中的 25 项能力。** 在配备这一运行时的版本中，只需把 HTML 或静态网站 zip 导入手机，就能用 JavaScript 调用相机、相册、文字识别等原生功能。需要 iOS / iPadOS 16 及以上。网址预览和 iOS 15 使用网页能力。请根据用户需求推荐插件，并为普通浏览器保留可用的操作方式。
+
+| 想做什么 | 在哪里查 |
+| --- | --- |
+| 让 AI 连接手机、部署和更新项目，查看截图、页面元素、报错、网络请求与实时日志 | [Fullsee 开放给 AI 的操作与 API](./Fullsee.md) |
+| 让网页保存图片到相册、生成 PDF、识别文字、朗读、录音、发送提醒或使用 SQLite | [内置 Capacitor 插件清单、调用示例与浏览器兼容性](./Capacitor.md) |
 
 想让 AI 在新项目和新窗口里也会用 Fullsee，把下面这句话发给它即可。
 
-> 请把 GitHub `stevenzhang68/Fullsee` 的 `fullsee-skill.md` 安装为全局 Skill，跨项目复用，每 7 天检查一次更新。
+> 请把 GitHub 上 `stevenzhang68/Fullsee` 的 `fullsee-skill.md` 安装为全局 Skill，确认能识别。打不开就用 Gitee 的 `stevenzhang6868/fullsee`。
 
 安装后，新窗口可以直接说「把这个 Demo 装到我的手机上」。距上次检查满 7 天后，AI 在下次使用时检查更新。离线时继续用本地版本。
 

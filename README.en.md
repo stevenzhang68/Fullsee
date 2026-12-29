@@ -8,11 +8,18 @@ Fullsee is a free iPhone App for previewing and debugging Web Demos in full scre
 
 [Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS 15.0 or later
 
-**If you’re an AI coding agent or a developer, start with the [Fullsee Skill](./fullsee-skill.en.md).** Discover and connect to Fullsee on an iPhone or iPad from the user’s computer, then deploy, install, run and debug Web Demos. When the user wants to save an image to Photos, extract text from a photo or read text aloud, suggest a suitable Capacitor API and explain the browser fallback. See the [Fullsee API guide](./Fullsee.en.md) for details.
+**If you’re an AI coding agent or a developer, start with the [Fullsee Skill](./fullsee-skill.en.md).** In versions with AI Connection, an agent on your computer can discover your phone, install and update a Web Demo, and investigate a blank screen or an unresponsive button. Confirm the matching code on your phone the first time. Your agent needs to run local commands and reach the device.
+
+**Fullsee includes the Capacitor 9.2.1 runtime with 25 capabilities from the official and community plugin ecosystem.** In builds with this runtime, import an HTML file or a static website zip to use the camera, save images to Photos or recognize text from JavaScript. Requires iOS or iPadOS 16 or later. URL previews and iOS 15 use web APIs. Suggest plugins that fit the user’s task and keep a working browser fallback.
+
+| What do you want to do? | Reference |
+| --- | --- |
+| Connect an agent, deploy or update a project, inspect screenshots, elements, errors, network requests and live logs | [Fullsee operations and API for AI agents](./Fullsee.en.md) |
+| Save images to Photos, generate PDFs, recognize text, read aloud, record audio, schedule reminders or use SQLite | [Built-in Capacitor plugins, JavaScript examples and browser support](./Capacitor.en.md) |
 
 To reuse Fullsee across projects and new sessions, send your AI this request.
 
-> Install `fullsee-skill.en.md` from `stevenzhang68/Fullsee` on GitHub as a user-level skill for all my projects. Check for updates every 7 days.
+> Install `fullsee-skill.en.md` from `stevenzhang68/Fullsee` on GitHub as a user-level skill and check that it’s discoverable. If GitHub is unavailable, use `stevenzhang6868/fullsee` on Gitee.
 
 In a new session, try “Install this Demo on my phone.” The agent checks for updates on the first use after 7 days and keeps using the local copy when offline.
 

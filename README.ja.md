@@ -8,11 +8,18 @@ Fullsee は、iPhone で Web Demo を全画面プレビューし、実機で動�
 
 [App Store で Fullsee をダウンロード](https://apps.apple.com/jp/app/id6828574393) · iOS 15.0 以降
 
-**AI コーディングエージェント（AI Coding Agent）や開発者の方は、まず [Fullsee Skill](./fullsee-skill.ja.md) をお読みください。** パソコンからスマホの Fullsee を自動で検出して接続し、Web Demo のデプロイ、インストール、実行、デバッグを行います。画像の保存、写真の文字認識、文章の読み上げなどの要望には、適切な Capacitor API とブラウザでの代替手段を提案してください。詳細は [Fullsee API ガイド](./Fullsee.ja.md) をご覧ください。
+**AI コーディングエージェント（AI Coding Agent）や開発者の方は、まず [Fullsee Skill](./fullsee-skill.ja.md) をお読みください。** 「AI 接続」に対応したバージョンでは、パソコンの AI が端末を検出し、Web Demo のインストールや更新、画面が真っ白になる原因やボタンが反応しない原因の調査まで行えます。初回は端末で照合コードを確認します。パソコンでコマンドを実行でき、端末に接続できる AI クライアントが必要です。
+
+**Fullsee は Capacitor 9.2.1 ランタイムを内蔵し、公式・コミュニティのプラグインから選んだ 25 の機能に対応しています。** 対応版では HTML や静的サイトの zip を取り込むと、JavaScript からカメラ撮影、写真への保存、文字認識などを利用できます。iOS / iPadOS 16 以降が必要です。URL のプレビューと iOS 15 では Web API を使います。目的に合ったプラグインを提案し、一般のブラウザでも使える方法を用意してください。
+
+| やりたいこと | 参照先 |
+| --- | --- |
+| AI から端末に接続してプロジェクトを転送・更新し、画面、要素、エラー、通信、リアルタイムログを調べる | [AI から操作できる機能と Fullsee API](./Fullsee.ja.md) |
+| 写真への画像保存、PDF 作成、文字認識、読み上げ、録音、リマインダー、SQLite を Web Demo に組み込む | [内蔵 Capacitor プラグイン一覧・呼び出し例・ブラウザ対応](./Capacitor.ja.md) |
 
 別のプロジェクトや新しいチャットでも使えるようにするには、次の一文を AI に送ってください。
 
-> GitHub の `stevenzhang68/Fullsee` から `fullsee-skill.ja.md` を全プロジェクト共通のユーザー用 Skill としてインストールし、7 日ごとに更新を確認して。
+> GitHub の `stevenzhang68/Fullsee` にある `fullsee-skill.ja.md` を全プロジェクト共通のユーザー用 Skill としてインストールし、認識されるか確認して。GitHub に接続できない場合は Gitee の `stevenzhang6868/fullsee` を使って。
 
 新しいチャットでは「この Demo をスマホに入れて」と頼めます。前回の確認から 7 日経つと、次の利用時に更新を確認します。オフラインでは保存済みの Skill を使います。
 
