@@ -28,19 +28,21 @@ Fullsee 是一款适用于 iPhone 和 iPad 的 Web Demo 全屏预览与调试工
 
 ### **01 · 如何让 AI 连接 Fullsee 并部署 Web Demo？**
 
-装好 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 并完成首次配对后，打开 Fullsee，直接告诉 AI「把这个 Demo 装到 Fullsee」或「刚才页面卡住了，帮我查查哪里有 Bug」。
-
-AI 会自动连接设备。只要求安装或更新时，AI 会保存 Demo，留给你自己打开。你也可以让 AI 直接运行 Demo、查看日志、排查 Bug，或在修复后帮你验证。
-
-**首次连接**　点首页右上角的 AI 连接入口，开启「允许 AI 连接」。点「复制提示词」，发给电脑上的 AI，让它安装 Skill 并连接设备。保持窗口打开，核对电脑名称和匹配码后点「允许连接」。配对成功后就可以关掉这个窗口。
-
----
-
-### **02 · 哪些 AI 客户端可以连接 Fullsee？**
-
 Codex、Claude Code、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等电脑端 AI 客户端，只要能执行本地命令并访问你的设备，就可以连接 Fullsee。
 
 通常两台设备连同一 Wi-Fi 即可。Mac 与附近的 iPhone 或 iPad 也可以通过点对点 Wi-Fi 连接，无需加入同一网络。
+
+**首次连接**　点 Fullsee 首页右上角的 AI 连接入口，开启「允许 AI 连接」。点「复制提示词」，发给电脑上的 AI，让它安装 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 并连接设备。核对电脑名称和匹配码后，点「允许连接」。配对成功后就可以关掉这个窗口。
+
+**配对后**　保持 Fullsee 在前台，直接告诉 AI「把这个 Demo 装到 Fullsee」或「刚才页面卡住了，帮我查查哪里有 Bug」。AI 会自动发现并连接设备。如果只要求安装或更新，AI 会保存 Demo，留给你自己打开。
+
+---
+
+### **02 · AI 和 Fullsee 能自主协作到什么程度？**
+
+**从安装部署到真机调试，整个过程都可以交给 AI。** 当你让 AI 排查问题时，它可以自动连接 Fullsee，直接查看 Demo 在 iPhone 或 iPad 上的实际画面、页面元素和运行状态，实时获取日志、网络请求和报错信息。
+
+结合这些调试信息和项目源码，AI 能更快地定位 Bug，修复问题并优化代码。它还可以把新版 Demo 重新部署到你的设备上，重复出错时的操作，验证修复效果。对于 AI 能自动复现的网页问题，全程无需你手动参与。
 
 ---
 

@@ -28,19 +28,21 @@ Versions of Fullsee with **Capacitor 9.2.1** give local demos access to 25 featu
 
 ### **01 · How do I get my AI assistant to connect to Fullsee and deploy a web demo?**
 
-Once you’ve installed the [Fullsee Skill](./skills/fullsee/SKILL.md) and paired your computer with your device, open Fullsee and ask for what you need. Try “Install this demo in Fullsee” or “The page just froze. Can you find out why?”
-
-Your assistant connects automatically. If you ask it to install or update a demo, it saves the demo for you to open when you’re ready. You can also ask it to run the demo, check the logs, track down a bug, or test a fix.
-
-**First-time setup.** Tap the AI button in the upper-right corner of the home screen and turn on **Allow AI connections**. Tap **Copy prompt**, paste it into your desktop AI client, and ask it to install the skill and connect. Leave the panel open. Check that the computer name and pairing code match on both screens, then tap **Allow**. Once paired, you can close the panel.
-
----
-
-### **02 · Which AI clients can connect to Fullsee?**
-
 You can use Codex, Claude Code, Gemini, DeepSeek, Qwen, Doubao, Kimi, WorkBuddy, or another desktop AI client, provided it can run local commands and reach your device.
 
 Connecting both devices to the same Wi-Fi network is usually enough. A nearby Mac can also connect directly to an iPhone or iPad over peer-to-peer Wi-Fi, even if they’re on different networks.
+
+**First-time setup.** Tap the AI button in the upper-right corner of the Fullsee home screen and turn on **Allow AI connections**. Tap **Copy prompt**, paste it into your desktop AI client, and ask it to install the [Fullsee Skill](./skills/fullsee/SKILL.md) and connect. Check that the computer name and pairing code match on both screens, then tap **Allow**. Once paired, you can close the panel.
+
+**After pairing.** Leave the switch on and open Fullsee when you’re ready. Try asking your assistant, “Install this demo in Fullsee” or “The page just froze. Can you find out why?” It finds your device and connects automatically. If you only ask it to install or update a demo, it saves the demo for you to open when you’re ready.
+
+---
+
+### **02 · How much can my AI assistant do on its own with Fullsee?**
+
+**Your assistant can handle everything from deployment to debugging on your device.** When you ask it to investigate a problem, it can connect to Fullsee, see how the demo looks on your iPhone or iPad, inspect page elements and runtime state, and follow logs, network requests, and errors in real time.
+
+Your assistant can compare those details with your source code to find bugs faster, improve the code, and redeploy the demo to the same device. It can then repeat the steps that triggered the bug to check the fix. If your assistant can reproduce the issue on its own, it can handle the whole process without your help.
 
 ---
 
