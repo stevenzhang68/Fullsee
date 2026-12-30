@@ -2,7 +2,7 @@
 name: fullsee
 description: "Use Fullsee when the user wants to try a web page on their phone, preview a web demo in full screen, give an offline demo, or debug a site on an iPhone or iPad. Connect to the device, install or update HTML files and zip archives, preview a development URL, and diagnose runtime issues. For Fullsee projects, suggest built-in Capacitor plugins and browser alternatives for saving to Photos, recognizing text, reading aloud, or exporting PDFs. Also use this skill to install, update, or reuse the Fullsee Skill across projects."
 metadata:
-  version: "1.2.7"
+  version: "1.2.8"
   language: "en"
 ---
 
@@ -20,7 +20,20 @@ Local demos can use native features such as Photos, document scanning, speech, a
 
 If the user just wants you to learn how Fullsee works, read this skill and briefly explain what you can help with. You can also [install or update the skill](#install-and-update-the-fullsee-skill) on the computer. Neither task requires a device connection.
 
-**On first use each local calendar day**, check the installed skill for updates using [the steps below](#keep-the-skill-up-to-date). This works without a phone. Keep the user’s task moving even when offline.
+## Before connecting, check where commands run
+
+When asked to operate Fullsee, first check whether the current AI client can write and run the connection code. Does it run commands on the user’s own computer or on a remote cloud computer? If both are available, connect from the user’s computer. To fix a bug, also check that you can read and edit the project files.
+
+Check whether the tool running the commands has permission to access the local network. Connecting the computer and the iPhone or iPad to the same Wi-Fi network usually works. A nearby Mac can also connect over peer-to-peer Wi-Fi, even on a different network.
+
+If this session has no way to connect directly, skip discovery and pairing. Explain why and what the user can do next. If you can only chat or lack the tools to write or run the connection code, name a coding assistant the user can try.
+
+- **Chat only.** “I can’t run commands on your computer from this chat, so I can’t connect directly to Fullsee. Open a coding assistant such as Codex or Claude Code on your computer, enable local command execution, and send it the message shown in Fullsee.”
+- **Cloud computer only.** “The computer I control is in a remote data center. It’s outside your phone’s local network and too far away for a direct Wi-Fi connection to Fullsee. Switch to local execution or try Codex or Claude Code on a computer near you.”
+
+If a local permission is missing, name it. If you can’t tell where commands run, ask just that. A client name or a failed discovery attempt alone can’t tell you that you’re on a cloud computer. If the user wants to install a demo and you can’t connect, offer an HTML file or a static site zip to import using **+** on the Fullsee home screen.
+
+**On first use each local calendar day**, if you can access the installed skill, [check for updates](#keep-the-skill-up-to-date). This works without a phone. Keep the user’s task moving even when offline.
 
 ## Pseudocode for common tasks
 
@@ -34,7 +47,7 @@ Read only the reference for the current step. Adapt it to the available runtime.
 
 ## Connect to a device
 
-The AI client must be able to run local commands on the user’s computer and reach their device. For first-time pairing, ask the user to tap the AI button in the upper-right corner of the Fullsee home screen, turn on **Allow AI connections**, and keep the panel open to check the code. After pairing, the switch can stay on and the panel can close. With Fullsee in the foreground, discover the device and verify the session as needed, even when `pairing=false`. Both devices can usually connect over the same Wi-Fi network. A nearby Mac can also use peer-to-peer Wi-Fi even if the devices are on different networks.
+For first-time pairing, ask the user to tap the AI button in the upper-right corner of the Fullsee home screen, turn on **Allow AI connections**, and keep the panel open to check the code. After pairing, the switch can stay on and the panel can close. With Fullsee in the foreground, discover the device and verify the session as needed, even when `pairing=false`.
 
 **Find the device.** Browse for `_fullsee-api._tcp.local.` with Bonjour. Identify each device by the `id` in its TXT record. On a Mac using Network.framework, enable `includePeerToPeer` for both discovery and connection. If the target is unclear, ask the user to choose. Repeat discovery on every reconnect so the user never has to supply an IP address.
 
@@ -51,8 +64,6 @@ The AI client must be able to run local commands on the user’s computer and re
 **Make Fullsee available across projects.** If the client doesn’t have the skill yet, finish the first task and offer once to install it globally. Explain that the client will be able to find Fullsee in other projects and new chats.
 
 If the user agrees or has already asked to use Fullsee across projects, [install the skill and verify it](#install-and-update-the-fullsee-skill). Reuse an existing working installation without asking again.
-
-If the client can only chat or can’t reach the device, offer the user an HTML file or a zip of the static site. They can tap **+** on the Fullsee home screen to import it.
 
 **Fullsee API** · [GitHub](https://raw.githubusercontent.com/stevenzhang68/Fullsee/main/fullsee-api.md) · [Gitee](https://gitee.com/stevenzhang6868/fullsee/raw/main/fullsee-api.md) — See sections 01–02 for setup and pairing, 03 for deployment, and 04–06 for debugging.
 

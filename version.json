@@ -1,22 +1,22 @@
 {
   "name": "fullsee",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "changes": {
     "en": [
-      "When the target is unclear, install a separate demo. Fullsee numbers duplicate names and keeps the original data."
+      "Before connecting, the AI checks where the client runs commands. If the client can only chat or use a cloud computer, the AI explains how to connect from your own computer."
     ],
     "zh": [
-      "无法确定更新哪一份时，另存为新 Demo。重名自动编号，原项目和存档保留。"
+      "连接前，AI 会先确认客户端在哪台电脑上执行命令。如果只能聊天或操作云电脑，AI 会说明为什么无法直连，以及怎样改用自己的电脑连接。"
     ],
     "ja": [
-      "更新先を特定できない場合は別の Demo として保存します。同じ名前には自動で番号が付き、元の保存データは残ります。"
+      "接続前に、AI クライアントがどのパソコンでコマンドを実行するか確認します。チャットやクラウド PC しか使えない場合は、直接接続できない理由と、お手元のパソコンから接続する方法を案内します。"
     ]
   },
   "sha256": {
-    "skills/fullsee/SKILL.ja.md": "cc773fa04ae37fbd06061f42ec5d93d40e6d9b1c3db655bd1eb9757584884ba7",
-    "skills/fullsee/SKILL.md": "80498f7c64697944e2cb6862553698e28da5b706146c44d2f09b9fc03c236895",
-    "skills/fullsee/SKILL.zh.md": "935a848384ea9e9545ef3015cd99f169c7c96db7613b71838f7f5ec2b0bb62a3",
-    "skills/fullsee/references/connect.md": "ee778ae70afced81f6beb6e43bc0218cf46c86e8b4c8130996a0662ec09e2d05",
+    "skills/fullsee/SKILL.ja.md": "d5a40c30dad89884367d1efe6344864a1be1f97e60013ba1ac963184ca2906ef",
+    "skills/fullsee/SKILL.md": "7590200c85db41c9b3a8012112d5545bf58f8d83b9772ba683922cadbaeec34c",
+    "skills/fullsee/SKILL.zh.md": "39f4d9052d2123427eae219a155a4e4d4189e6a03fa6115b98807a1daff12253",
+    "skills/fullsee/references/connect.md": "0d0ec2977bb02be8841b27b9554980f93eb155b6f2c129c6202f03751622f600",
     "skills/fullsee/references/debug.md": "096f2ddfe9999f2b60cb7035f1627a3e4d036d46409fc3bffc01e545c0796958",
     "skills/fullsee/references/deploy.md": "dd687050f9995770a4fcd6fb440bfc8bcf2d683769e5c6a93ef36c85ca3ff567"
   }

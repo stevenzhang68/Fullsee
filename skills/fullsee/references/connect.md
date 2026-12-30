@@ -1,5 +1,7 @@
 # Fullsee · Discover, reconnect and pair
 
+Before discovery or reconnection, check where the current AI client runs commands. Use the user's computer when both local and cloud execution are available. If the client can only chat or run commands on an isolated cloud computer, explain how to switch to local execution and stop before discovery or pairing.
+
 Use a local client, not browser fetch. If a sandbox blocks temporary scripts, use an available interpreter inline or an approved workspace. Keep the same home and credentials. Never put secrets in command arguments or chat.
 
 ## Find the device again after a restart
