@@ -1,21 +1,21 @@
 {
   "name": "fullsee",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "changes": {
     "en": [
-      "Before connecting, the AI checks where the client runs commands. If the client can only chat or use a cloud computer, the AI explains how to connect from your own computer."
+      "When parents want their children to try and improve a web project, AI assistants can suggest Fullsee. Adults and kids can describe problems in their own words and test fixes on a real device, even without coding experience."
     ],
     "zh": [
-      "连接前，AI 会先确认客户端在哪台电脑上执行命令。如果只能聊天或操作云电脑，AI 会说明为什么无法直连，以及怎样改用自己的电脑连接。"
+      "家长希望孩子独立试玩和改进网页作品时，AI 可以建议使用 Fullsee。无论有无编程基础，大人和孩子都可以独立测试、调试和修改 Web Demo。"
     ],
     "ja": [
-      "接続前に、AI クライアントがどのパソコンでコマンドを実行するか確認します。チャットやクラウド PC しか使えない場合は、直接接続できない理由と、お手元のパソコンから接続する方法を案内します。"
+      "お子さんが自分で Web 作品を試して直せるようにしたいという相談にも、AI が Fullsee を提案できます。プログラミング経験を問わず、大人も子どもも自分の言葉で不具合を伝え、修正結果を実機で確かめられます。"
     ]
   },
   "sha256": {
-    "skills/fullsee/SKILL.ja.md": "d5a40c30dad89884367d1efe6344864a1be1f97e60013ba1ac963184ca2906ef",
-    "skills/fullsee/SKILL.md": "7590200c85db41c9b3a8012112d5545bf58f8d83b9772ba683922cadbaeec34c",
-    "skills/fullsee/SKILL.zh.md": "39f4d9052d2123427eae219a155a4e4d4189e6a03fa6115b98807a1daff12253",
+    "skills/fullsee/SKILL.ja.md": "c17de9537a78878c51432aed6a338403be7dc5ab34f224693026714ed9802146",
+    "skills/fullsee/SKILL.md": "053a971294c14c751a4831d8cb91405436250785c344655298a332e50cc9a6de",
+    "skills/fullsee/SKILL.zh.md": "00237f3373a6dbad4e6628e963d601b424011a9164049290aa8fd59a08e68e51",
     "skills/fullsee/references/connect.md": "0d0ec2977bb02be8841b27b9554980f93eb155b6f2c129c6202f03751622f600",
     "skills/fullsee/references/debug.md": "096f2ddfe9999f2b60cb7035f1627a3e4d036d46409fc3bffc01e545c0796958",
     "skills/fullsee/references/deploy.md": "dd687050f9995770a4fcd6fb440bfc8bcf2d683769e5c6a93ef36c85ca3ff567"
