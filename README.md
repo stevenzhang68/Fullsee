@@ -72,7 +72,7 @@ Your demo can still make its own network requests. When you connect an AI assist
 
 Yes. Sign in to the same Apple Account on each device and turn on **iCloud Sync** in Fullsee’s **Settings**. In **Sync Details**, turn on **Sync Code** for the same Demo on each device. Turn on **Sync Data** if you also want to sync saved web data. Turning off Sync Code turns off Sync Data too. This requires iOS or iPadOS 16 or later.
 
-Sync Code transfers the front-end code of a local Demo. Sync Data transfers web data saved in localStorage, IndexedDB (IDB), and OPFS. Just tell your AI assistant what you want to sync and let it choose the right storage option.
+Sync Code transfers the front-end code of a local Demo. Sync Data transfers web data saved in localStorage, IndexedDB (IDB), and OPFS.
 
 **Delete from iCloud** removes the cloud copy. Each device keeps its local copy and stops syncing that Demo when it receives the change.
 
@@ -107,7 +107,7 @@ You don’t have to pick the plugins yourself. Once your AI assistant has read t
 
 ### **09 · How do I give my demo an icon?**
 
-Ask your assistant to declare an icon in the `<head>` of the main HTML file. When you open the demo, Fullsee looks for `apple-touch-icon` or `rel="icon"` and keeps any custom icon you’ve already set.
+Fullsee reads the page icon when you open a Demo. It looks for `apple-touch-icon` or `rel="icon"` in the main HTML file’s `<head>` and keeps any custom icon you’ve set.
 
 If you’re importing a zip file, include the icon in it. For a single HTML file, you can embed a PNG directly.
 
@@ -121,9 +121,9 @@ Fullsee doesn’t yet offer a Home Screen widget that opens a specific demo. For
 
 ### **11 · How do I keep the Dynamic Island from covering the top of my page?**
 
-Ask your assistant to account for the safe area on different devices in both portrait and landscape. The background can fill the screen. Keep headings, buttons, and other important content clear of the Dynamic Island, the notch, and the Home indicator.
+The background can fill the screen. Keep headings and buttons inside the safe area in both portrait and landscape, clear of the Dynamic Island, notch and Home indicator.
 
-If double-tapping zooms in or a long press selects text by accident, ask your assistant to turn off double-tap zoom or text selection just for those controls.
+If double-taps zoom in or long presses select text by accident, you can disable those gestures on just the affected controls.
 
 ## A note from the creator of Fullsee
 
