@@ -11,20 +11,17 @@ deploy(source, intent):
     key = absolute path of the stable source directory or standalone HTML
     binding = map[key]                                # never use a temporary zip path
     if intent is update and binding missing:
-        projects = (GET /v1/projects).projects
-        binding = recover projectId + last known revision from prior receipt and projects
-        if uncertain: stop for confirmation; never guess by name or create a copy
+        binding = recover projectId + last known revision from a verified prior receipt if available
+        # A matching name alone cannot identify a target. Leave binding empty if uncertain.
+    query = {name: projectName, open: open}          # separate install by default
     if binding exists and intent is not explicitly a new copy:
         p = GET /v1/projects/{projectId} using binding.projectId
-        if p.canUpdate == false:
-            stop unless the user links this exact older Demo in AI Connection on the device
-            p = GET /v1/projects/{projectId} again
-        require p.projectId == binding.projectId and p.canUpdate == true
-        if missing or p.revision != binding.revision: stop; reconcile before overwriting
-        query = {projectId: p.projectId, revision: p.revision, open: open}
-    else:
-        require a new install is intended
-        query = {name: projectName, open: open}        # send open=false explicitly by default
+        if HTTP 404: stop and check the deleted or missing target
+        require HTTP 200 and p.projectId == binding.projectId
+        if binding.revision exists and p.revision != binding.revision: stop and check the revision
+        if p.canUpdate == true and binding.revision exists:
+            query = {projectId: p.projectId, revision: p.revision, open: open}
+        # An unlinked local project stays intact. Use the separate install query above.
 
     bytes = standalone HTML or static zip containing index.html and its relative assets
     type = text/html or application/zip
@@ -33,6 +30,8 @@ deploy(source, intent):
                  Content-Length = byteCount(bytes), Idempotency-Key = newUUID())
     return follow(job, map, key)
 ```
+
+A separate install preserves existing projects and their data. Fullsee assigns the first available name, for example `Counter（2）` or `Counter（3）`. Once saved, use the receipt’s project ID for future updates. To report the assigned name, read `GET /v1/projects/{projectId}` with that ID.
 
 For `409 active_project`, wait until the target preview closes. Only close it at the user’s request or when switching a preview you opened for this task. Never work around a conflict by changing the name or omitting the revision.
 
@@ -50,7 +49,7 @@ follow(job, map?, key?):
             if retry needed: reply = resend identical job with its original Idempotency-Key
             else: return reconciled result and save any confirmed deployment binding
     if 404 task_missing: reconcile projects and revision; stop
-    if 409 revision_conflict or name_conflict or key_reused: stop; never retry as new
+    if 404 project_missing or 409 revision_conflict or 409 key_reused: stop; never retry as new
     require HTTP 200 or 202; otherwise inspect error and message
     receipt = reply.body
     remember receipt.taskId for recovery

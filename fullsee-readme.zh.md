@@ -8,7 +8,7 @@ Fullsee 是一款 WebDemo 全屏预览与调试工具。无论作品来自 AI �
 
 你可以自己在 iPhone 或 iPad 上预览和调试网页，也可以通过 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 让你的 **Coding AI** 自主操作 Fullsee App。AI 可以在真机上安装和调试 Demo，发现 Bug 后直接修改电脑上的项目源码，再把修复后的 Demo 送回真机复测。
 
-**连接电脑上的 AI**　开启「允许 AI 连接」，把 Fullsee 里的提示词发给你的 AI Coding Agent，首次连接时核对匹配码。配对后，保持开关开启，使用时让 Fullsee 留在前台，AI 就能自动找到设备并连接。更新同一个本地 Demo 时，Fullsee 会保留原有网页存档，方便用之前的数据复测。
+**连接电脑上的 AI**　开启「允许 AI 连接」，在电脑的 AI 对话框里输入 Fullsee 显示的那句话。首次连接时核对匹配码。配对后，保持开关开启，使用时让 Fullsee 留在前台，AI 就能自动找到设备并连接。更新同一个本地 Demo 时，Fullsee 会保留原有网页存档，方便用之前的数据复测。
 
 **在手机上直接预览**　打开本地 HTML 文件、导入前端 zip 网页包，或扫码预览公网网址和局域网开发页面。用 AI 做的网页游戏、背单词工具或 H5 原型，都能在真机上测试触摸交互和横竖屏布局，查看 JavaScript 报错和网络请求。
 
@@ -40,7 +40,11 @@ Fullsee 是一款 WebDemo 全屏预览与调试工具。无论作品来自 AI �
 
 通常两台设备连同一 Wi-Fi 即可。Mac 与附近的 iPhone 或 iPad 也可以通过点对点 Wi-Fi 连接，无需加入同一网络。
 
-**首次连接**　点 Fullsee 首页右上角的 AI 连接入口，开启「允许 AI 连接」。点「复制提示词」，发给电脑上的 AI，让它安装 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 并连接设备。核对电脑名称和匹配码后，点「允许连接」。配对成功后就可以关掉这个窗口。
+**首次连接**　点 Fullsee 首页右上角的 AI 连接入口，开启「允许 AI 连接」。在电脑的 AI 对话框里输入下面这句话。
+
+“请阅读 GitHub 或 Gitee 上的 Fullsee Skill，自动连接这台设备的 Fullsee。”
+
+核对电脑名称和匹配码后，点「允许连接」。配对成功后就可以关掉这个窗口。
 
 **配对后**　保持 Fullsee 在前台，直接告诉 AI「把这个 Demo 装到 Fullsee」或「刚才页面卡住了，帮我查查哪里有 Bug」。AI 会自动发现并连接设备。如果只要求安装或更新，AI 会保存 Demo，留给你自己打开。
 
@@ -58,7 +62,7 @@ Codex、Claude Code、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等
 
 ### **03 · 我的 Demo 会被上传吗？**
 
-Fullsee 默认在本机保存和运行 Demo，不会将代码或存档上传到 Fullsee 的服务器。只有开启同步后，Fullsee 才会将它们同步到你自己的 iCloud。
+Fullsee 默认在本机保存和运行 Demo，不会将代码或存档上传到 Fullsee 的服务器。打开 iCloud 自动同步后，只有单独开启「代码同步」的 Demo 才会同步到你自己的 iCloud，存档还需开启「数据同步」。
 
 Demo 自身的联网请求由网页代码决定。连接 AI 调试时，你授权的电脑可以读取当前页面和运行日志。
 
@@ -66,9 +70,11 @@ Demo 自身的联网请求由网页代码决定。连接 AI 调试时，你授�
 
 ### **04 · 前端代码和网页存档能同步吗？**
 
-可以。在各台设备上登录同一 Apple 账户，打开 Fullsee「设置」中的「iCloud 自动同步」即可。支持 iOS / iPadOS 16 及以上版本。
+可以。在每台设备上登录同一个 Apple 账户，打开 Fullsee「设置」中的「iCloud 自动同步」。在「同步详情」中为同一个 Demo 开启「代码同步」，需要同步网页存档时再开启「数据同步」。关闭代码同步也会关闭数据同步。支持 iOS / iPadOS 16 及以上版本。
 
-Fullsee 会同步本地 Demo 的前端代码，以及保存在 localStorage、IndexedDB（IDB）和 OPFS 中的数据。你只需告诉 AI 想同步哪些内容，让它选择合适的存储方式。
+代码同步会同步本地 Demo 的前端代码。数据同步支持 localStorage、IndexedDB（IDB）和 OPFS 中的网页存档。你只需告诉 AI 想同步哪些内容，让它选择合适的存储方式。
+
+「从 iCloud 删除」会移除云端副本。各台设备收到这个变更后，会停止同步这个 Demo，保留各自的本机内容。
 
 ---
 

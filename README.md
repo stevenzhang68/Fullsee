@@ -8,7 +8,7 @@ Fullsee is a tool for previewing and debugging web demos in full screen. Whether
 
 You can preview and debug a web page yourself on an iPhone or iPad, or let your **AI coding agent** operate the app through the [Fullsee Skill](./skills/fullsee/SKILL.md). Your agent can install and debug the demo on your device, fix bugs in the source code on your computer, then deploy the updated demo to the same device to verify the fix.
 
-**Connect your AI coding agent.** Turn on **Allow AI connections**, paste the Fullsee prompt into your desktop AI client, and check the pairing code the first time you connect. After that, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find the device and reconnect automatically. Updating the same local demo preserves its saved data so you can test the fix with your existing data.
+**Connect your AI coding agent.** Turn on **Allow AI connections**. On your computer, type the sentence shown in Fullsee into your AI chat. Check the pairing code the first time you connect. After that, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find the device and reconnect automatically. Updating the same local demo preserves its saved data so you can test the fix with your existing data.
 
 **Preview a demo yourself.** Open a local HTML file, import a website as a zip file, or scan a QR code to preview a public site or a local development server. Try out a game, a flashcard app, or a web prototype you built with AI. Test touch controls in portrait and landscape, check JavaScript errors, and inspect network requests.
 
@@ -40,7 +40,11 @@ The [Fullsee Skill](./skills/fullsee/SKILL.md) includes **pseudocode** for [conn
 
 Connecting both devices to the same Wi-Fi network is usually enough. A nearby Mac can also connect directly to an iPhone or iPad over peer-to-peer Wi-Fi, even if they’re on different networks.
 
-**First-time setup.** Tap the AI button in the upper-right corner of the Fullsee home screen and turn on **Allow AI connections**. Tap **Copy prompt**, paste it into your desktop AI client, and ask it to install the [Fullsee Skill](./skills/fullsee/SKILL.md) and connect. Check that the computer name and pairing code match on both screens, then tap **Allow**. Once paired, you can close the panel.
+**First-time setup.** Tap the AI button in the upper-right corner of the Fullsee home screen and turn on **Allow AI connections**. On your computer, type the following into your AI chat.
+
+“Read the Fullsee Skill on GitHub or Gitee and automatically connect to Fullsee on this device.”
+
+Check that the computer name and pairing code match on both screens, then tap **Allow**. Once paired, you can close the panel.
 
 **After pairing.** Leave the switch on and open Fullsee when you’re ready. Try asking your assistant, “Install this demo in Fullsee” or “The page just froze. Can you find out why?” It finds your device and connects automatically. If you only ask it to install or update a demo, it saves the demo for you to open when you’re ready.
 
@@ -58,7 +62,7 @@ Your assistant can compare those details with your source code to find bugs fast
 
 ### **03 · Does Fullsee upload my demo?**
 
-Fullsee saves and runs demos on your device by default. It never uploads your code or saved data to Fullsee’s servers. If you turn on iCloud Sync, Fullsee syncs them to your own iCloud account.
+Fullsee saves and runs demos on your device by default. It never uploads your code or saved data to Fullsee’s servers. With iCloud Sync on, Fullsee sends code to your own iCloud account only for demos with Sync Code enabled and includes saved data only if you also enable Sync Data.
 
 Your demo can still make its own network requests. When you connect an AI assistant for debugging, the computer you authorize can read the current page and its logs.
 
@@ -66,9 +70,11 @@ Your demo can still make its own network requests. When you connect an AI assist
 
 ### **04 · Can I sync my front-end code and saved data across devices?**
 
-Yes. Sign in to the same Apple Account on each device and turn on **iCloud Sync** in Fullsee’s **Settings**. This requires iOS or iPadOS 16 or later.
+Yes. Sign in to the same Apple Account on each device and turn on **iCloud Sync** in Fullsee’s **Settings**. In **Sync Details**, turn on **Sync Code** for the same Demo on each device. Turn on **Sync Data** if you also want to sync saved web data. Turning off Sync Code turns off Sync Data too. This requires iOS or iPadOS 16 or later.
 
-Fullsee syncs the code for local demos and the data they save in localStorage, IndexedDB (IDB), and OPFS. Just tell your AI assistant what you want to sync and let it choose the right storage option.
+Sync Code transfers the front-end code of a local Demo. Sync Data transfers web data saved in localStorage, IndexedDB (IDB), and OPFS. Just tell your AI assistant what you want to sync and let it choose the right storage option.
+
+**Delete from iCloud** removes the cloud copy. Each device keeps its local copy and stops syncing that Demo when it receives the change.
 
 ---
 

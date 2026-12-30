@@ -2,7 +2,7 @@
 name: fullsee
 description: "Use Fullsee when the user wants to try a web page on their phone, preview a web demo in full screen, give an offline demo, or debug a site on an iPhone or iPad. Connect to the device, install or update HTML files and zip archives, preview a development URL, and diagnose runtime issues. For Fullsee projects, suggest built-in Capacitor plugins and browser alternatives for saving to Photos, recognizing text, reading aloud, or exporting PDFs. Also use this skill to install, update, or reuse the Fullsee Skill across projects."
 metadata:
-  version: "1.2.6"
+  version: "1.2.7"
   language: "en"
 ---
 
@@ -66,6 +66,8 @@ If the client can only chat or can’t reach the device, offer the user an HTML 
 | Run or test a demo at the user’s request | Set `open=true` when deploying. If the demo is already installed, use `POST /v1/open` without uploading it again. |
 | Close the current preview | Check that `debug` in `GET /v1/capabilities` includes `close`. Verify the page with `GET /v1/runtime`, then send `{"sessionId":"S"}` to `POST /v1/close`, replacing `S` with that page’s session ID. Omit `Idempotency-Key`. |
 
+If you cannot identify the original project from a saved mapping or receipt, or `canUpdate=false`, install a separate project with just `name` and `open=false`. Fullsee preserves the original and its data and numbers duplicate names automatically, for example `Counter（2）`. Use the new receipt’s `projectId` and `revision` for later updates. If a known project was deleted or its revision changed, stop and check before continuing.
+
 Close a preview only if the user asks or you need to switch away from one you opened for this task. Read any logs you need first. After `result.closed=true`, wait for `GET /v1/runtime` to show `active=false` with `closing` absent or false before switching. If the user has moved to another page, leave it open.
 
 For offline use, package scripts, fonts, images, and other assets with `index.html`. Preserve relative paths. If the project needs a build step, package only the front-end build output. Features that depend on a backend still need a connection.
@@ -90,7 +92,7 @@ Use `GET /v1/runtime` to confirm which project or URL is open and get its `sessi
 - **Logs and errors** — Trace script execution and exceptions with `logs` and `errors`. For Capacitor calls, check the results in `nativeLogs`.
 - **Network requests** — Use `network` to check URLs, timing, and status codes. Use `networkDetail` to compare request parameters with the server response.
 
-**Reproduce the issue.** Get the latest `cursor` from `GET /v1/session` and subscribe to `WSS /v1/events` with `after=<cursor>&sessionId=<current session ID>`. Reproduce the issue once the stream is live. Ask the user to handle system prompts or gestures on the device. If you can’t keep a connection open, use `GET /v1/events` and pass each batch’s `next` as the next `after`. To verify a fix at the user’s request, update the original project, get the new `sessionId`, and repeat the steps.
+**Reproduce the issue.** Get the latest `cursor` from `GET /v1/session` and subscribe to `WSS /v1/events` with `after=<cursor>&sessionId=<current session ID>`. Reproduce the issue once the stream is live. Ask the user to handle system prompts or gestures on the device. If you can’t keep a connection open, use `GET /v1/events` and pass each batch’s `next` as the next `after`. To verify a fix at the user’s request, deploy the fix, check the project ID in the receipt, get the new `sessionId`, and repeat the steps.
 
 **Test each plugin separately.** Check that the device supports the method and trace native calls with `GET /v1/debug/nativeLogs`. Compare any `permissions` or `outcome` fields with the result the page received. Distinguish permission issues, cancellations, and incomplete actions from bugs. Ask the user to confirm effects such as sound, vibration, or notification delivery. Until then, report only what the call returned.
 

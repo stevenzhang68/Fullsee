@@ -39,7 +39,7 @@ Fullsee uses a self-signed certificate. Look up the pairing record by `deviceId`
 ```json
 {
   "skill": {
-    "recommendedVersion": "1.2.6",
+    "recommendedVersion": "1.2.7",
     "url": "https://github.com/stevenzhang68/Fullsee",
     "mirrorUrl": "https://gitee.com/stevenzhang6868/fullsee"
   }
@@ -93,9 +93,9 @@ The `projectId` identifies the project. Use `revision` to check whether the proj
 - For large files, you can send the headers with `Expect: 100-continue` and wait for `100 Continue` before sending the file. This lets the device report an invalid token or insufficient storage before the upload begins.
 - Fullsee writes incoming data to a temporary file, then installs it using the same rules as a manual import. There is no fixed upload size limit. The device needs enough space to receive the file and unpack the project. On `507`, check `message` to see whether the device is low on storage or memory.
 
-**Project names and revisions**  Project names are limited to 255 characters and 4096 UTF-8 bytes. On `name_conflict`, `unlinked_project`, or `revision_conflict`, confirm the project and revision before overwriting anything.
+**Project names and revisions**  A name can contain up to 255 characters and 4096 UTF-8 bytes. If you cannot identify a project from a previous receipt or saved mapping, send `name` without `projectId` or `revision`. Fullsee keeps the original project and its data. If the name is taken, it numbers the new project automatically, for example `Counter（2）`, then `Counter（3）`.
 
-Where supported, an older unlinked Demo can be selected in AI Connection on the device. Only the user can authorize this change. Match its ID and revision, then read the project again. All paired computers can update the linked Demo, and manual imports can no longer replace it. Never link by name or source hash.
+For an unlinked local file (`canUpdate=false`), sending its ID also creates a separate project. Fullsee uses that project’s name unless you supply one. It checks the revision if you include it. Save the `projectId` and `revision` from the successful receipt for future updates. To see the assigned name, read `GET /v1/projects/{projectId}` using that ID. On `404 project_missing` or `409 revision_conflict`, stop and check the project before proceeding.
 
 **Example · Install an HTML file and confirm it was saved**
 

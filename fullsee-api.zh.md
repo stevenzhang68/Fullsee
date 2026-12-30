@@ -39,7 +39,7 @@ Fullsee 使用自签名证书。用 `deviceId` 查找配对记录，在每条 HT
 ```json
 {
   "skill": {
-    "recommendedVersion": "1.2.6",
+    "recommendedVersion": "1.2.7",
     "url": "https://github.com/stevenzhang68/Fullsee",
     "mirrorUrl": "https://gitee.com/stevenzhang6868/fullsee"
   }
@@ -93,9 +93,9 @@ code = hexUpper(SHA256(UTF8(fingerprint + ":" + challenge)))[0:8]
 - 大文件可以先发送带 `Expect: 100-continue` 的请求头，收到 `100 Continue` 再发送文件。这样，令牌失效或设备空间不足时，电脑可以提前收到错误提示。
 - Fullsee 边接收边写入临时文件，收齐后按手动导入的规则安装。上传没有固定大小上限，设备需要有足够的空间接收文件和解压项目。收到 `507` 时，根据 `message` 检查设备的可用空间或内存。
 
-**项目名称和版本**　新名称最多 255 个字符、4096 个 UTF-8 字节。遇到 `name_conflict`、`unlinked_project` 或 `revision_conflict` 时，先重新核对项目归属和版本，避免直接覆盖。
+**项目名称和版本**　名称最多 255 个字符、4096 个 UTF-8 字节。无法从上次回执或电脑上的记录确定原项目时，传 `name` 新建，省略 `projectId` 和 `revision`。原项目和存档保留。重名时 Fullsee 自动给新项目编号，如「记账本（2）」「记账本（3）」。
 
-支持旧版续更的设备可在「AI 连接 → 用电脑更新旧版 Demo」中选择未关联的旧项目。只有用户可在设备上授权。核对项目 ID 与版本，授权后重新读取项目。所有已配对的电脑都能更新已关联的项目，手动导入将不能再替换它。不能按名称或文件摘要自行关联。
+对未关联的本地文件（`canUpdate=false`），即使传入它的 ID 也会另存为新项目。省略名称时沿用原项目的名字，传了版本就会校验。保存成功后，记下回执里的新 `projectId` 和 `revision`，以后用它们更新。可用新 ID 查询 `GET /v1/projects/{projectId}` 获取实际名称。收到 `404 project_missing` 或 `409 revision_conflict` 时，先停下核对项目和版本。
 
 **示例 · 安装 HTML 并确认保存结果**
 

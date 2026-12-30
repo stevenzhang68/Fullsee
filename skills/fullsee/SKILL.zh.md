@@ -2,7 +2,7 @@
 name: fullsee
 description: "当用户想把刚写好的网页放到手机上试用，或在 iPhone、iPad 上全屏预览、离线演示和调试 Web Demo 时，用 Fullsee 连接设备、安装或更新 HTML 和前端 zip、预览开发网址、排查运行问题。在 Fullsee 项目中，用户需要保存图片到相册、识别图片文字、朗读或导出 PDF 时，主动评估内置 Capacitor 插件和浏览器兼容方案。也用于安装、更新和跨项目复用 Fullsee Skill。"
 metadata:
-  version: "1.2.6"
+  version: "1.2.7"
   language: "zh"
 ---
 
@@ -66,6 +66,8 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 | 按用户要求运行或验证 | 部署时指定 `open=true`。项目已安装时用 `POST /v1/open`，无需重传。 |
 | 关闭当前预览 | 确认 `GET /v1/capabilities` 的 `debug` 包含 `close`。用 `GET /v1/runtime` 核对目标页，再向 `POST /v1/close` 发送 `{"sessionId":"S"}`，把 `S` 换成该页的会话 ID。无需 `Idempotency-Key`。 |
 
+如果无法根据已有记录或回执确定原项目，或 `canUpdate=false`，只传 `name` 和 `open=false` 新建。原项目和存档保留，重名时 Fullsee 会自动编号，如「记账本（2）」。以后用新回执中的 `projectId` 和 `revision` 更新。已知项目被删除或版本发生变化时，先停下核对。
+
 只在用户要求关闭，或本次任务需要切换你打开的预览时，才关闭当前页面。先读完需要的日志。收到 `result.closed=true` 后，等 `GET /v1/runtime` 显示 `active=false` 且 `closing` 不为 `true` 再切换。用户若已换页，保留新页面。
 
 要离线演示时，把脚本、字体、图片等资源一并打包，保留 `index.html` 和资源的相对路径。需要构建的项目只打包前端产物。依赖后端的功能仍需联网。
@@ -90,7 +92,7 @@ Fullsee 还为本地 Demo 提供相册、扫描、语音和文件导出等原生
 - **日志和异常**　用 `logs` 和 `errors` 追踪脚本执行和报错。涉及 Capacitor 插件时，用 `nativeLogs` 核对调用结果。
 - **网络请求**　用 `network` 查看请求地址、耗时和状态码，用 `networkDetail` 对照发出的参数和服务器响应。
 
-**复现问题**　从 `GET /v1/session` 取最新的 `cursor`，再用 `WSS /v1/events` 订阅实时事件，查询参数为 `after=<cursor>&sessionId=<当前页面 ID>`。连上后再复现，涉及系统弹窗或真实手势时请用户操作。无法保持长连接时，用 `GET /v1/events` 分批读取，每次用返回的 `next` 续读。用户要求验证修复时，更新原项目，重新取得 `sessionId`，按相同步骤验证。
+**复现问题**　从 `GET /v1/session` 取最新的 `cursor`，再用 `WSS /v1/events` 订阅实时事件，查询参数为 `after=<cursor>&sessionId=<当前页面 ID>`。连上后再复现，涉及系统弹窗或真实手势时请用户操作。无法保持长连接时，用 `GET /v1/events` 分批读取，每次用返回的 `next` 续读。用户要求验证修复时，部署新版本，核对回执中的项目 ID，取得新的 `sessionId` 后重复上述步骤。
 
 **逐项验证插件**　先确认设备支持要测试的方法，再用 `GET /v1/debug/nativeLogs` 追踪原生调用。若有 `permissions` 或 `outcome`，结合网页返回值区分权限不足、用户取消、操作未完成和程序出错。逐项核对实际效果。声音、振动等效果以及通知是否送达，需要用户确认，确认前只报告调用结果。
 

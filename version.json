@@ -1,26 +1,23 @@
 {
   "name": "fullsee",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "changes": {
     "en": [
-      "Check for updates on first use each day and ask once per release.",
-      "Recover an interrupted deployment and update a legacy demo after device approval."
+      "When the target is unclear, install a separate demo. Fullsee numbers duplicate names and keeps the original data."
     ],
     "zh": [
-      "每天首次使用时检查更新，每个新版只提醒一次。",
-      "支持部署中断后核对结果，以及在设备上授权后更新旧版 Demo。"
+      "无法确定更新哪一份时，另存为新 Demo。重名自动编号，原项目和存档保留。"
     ],
     "ja": [
-      "毎日の初回使用時に更新を確認し、新しい版ごとに一度だけお知らせします。",
-      "中断したデプロイの結果を確認できます。端末で許可すると旧版の Demo も更新できます。"
+      "更新先を特定できない場合は別の Demo として保存します。同じ名前には自動で番号が付き、元の保存データは残ります。"
     ]
   },
   "sha256": {
-    "skills/fullsee/SKILL.ja.md": "c4c140c2f22cb7e07800f4d2d9ae2396fe4f24ca52a7b5cc401b992e31b01479",
-    "skills/fullsee/SKILL.md": "df45ffd95fdd034110de477e0426bc3d6ec2995902f908cd5ccbe91db2c8660b",
-    "skills/fullsee/SKILL.zh.md": "74e6cd97dbdda4e293905da3253630f1dddc111268f19b568ae545a0f31e684f",
+    "skills/fullsee/SKILL.ja.md": "cc773fa04ae37fbd06061f42ec5d93d40e6d9b1c3db655bd1eb9757584884ba7",
+    "skills/fullsee/SKILL.md": "80498f7c64697944e2cb6862553698e28da5b706146c44d2f09b9fc03c236895",
+    "skills/fullsee/SKILL.zh.md": "935a848384ea9e9545ef3015cd99f169c7c96db7613b71838f7f5ec2b0bb62a3",
     "skills/fullsee/references/connect.md": "ee778ae70afced81f6beb6e43bc0218cf46c86e8b4c8130996a0662ec09e2d05",
     "skills/fullsee/references/debug.md": "096f2ddfe9999f2b60cb7035f1627a3e4d036d46409fc3bffc01e545c0796958",
-    "skills/fullsee/references/deploy.md": "64effc07f5ebb0d729c1be9e75ed24ee588df2b744a11a5e0e0ee33bc799de83"
+    "skills/fullsee/references/deploy.md": "dd687050f9995770a4fcd6fb440bfc8bcf2d683769e5c6a93ef36c85ca3ff567"
   }
 }
