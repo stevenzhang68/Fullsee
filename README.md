@@ -4,17 +4,19 @@ English · [简体中文](./fullsee-readme.zh.md) · [日本語](./fullsee-readm
 
 **Full-screen & offline previews**
 
-Fullsee is a tool for previewing and debugging web demos in full screen. Whether you built your demo with an AI coding assistant or wrote the code yourself, you can check the layout, try the touch controls, and see how it feels in portrait and landscape on your phone. Using the app yourself is free, and you don’t need a Fullsee account. **For previewing and testing web demos on mobile, Fullsee pairs perfectly with an AI agent harness. You and your AI agent can each use Fullsee independently.**
+Fullsee is a tool for previewing and debugging web demos in full screen. Whether you built your web app or web game demo with an AI coding assistant or wrote the code yourself, you can check the layout, try the touch controls, and see how it feels in portrait and landscape on your phone. Using the app yourself is free, and you don’t need a Fullsee account. **For previewing and testing web demos on mobile, Fullsee pairs perfectly with an AI agent harness. You and your AI agent can each use Fullsee independently.**
 
 You can preview and debug a web page yourself on an iPhone or iPad, or let your **AI coding agent** operate the app through the [Fullsee Skill](./skills/fullsee/SKILL.md). Your agent can install and debug the demo on your device, fix bugs in the source code on your computer, then deploy the updated demo to the same device to verify the fix.
 
 **Connect your AI coding agent.** Turn on **Allow AI connections**. On your computer, type the sentence shown in Fullsee into your AI chat. Check the pairing code the first time you connect. After that, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find the device and reconnect automatically. Updating the same local demo preserves its saved data so you can test the fix with your existing data.
 
-**Preview a demo yourself.** Open a local HTML file, import a website as a zip file, or scan a QR code to preview a public site or a local development server. Try out a game, a flashcard app, or a web prototype you built with AI. Test touch controls in portrait and landscape, check JavaScript errors, and inspect network requests.
+**Open a link. Start testing.** Scan a QR code or paste a public URL or a link to a development server on your local network. Preview your work in full screen on iPhone or iPad before it goes live. Try out a game, a flashcard app, or a web prototype you built with AI. Test touch controls in portrait and landscape, check JavaScript errors, and inspect network requests.
+
+**Run a single HTML file or a zip locally, even offline.** Open an HTML file directly or import a zip containing the page and its assets. You can give a demo even with your computer turned off. Features that rely on a server, such as signing in or looking up live data, still need a network connection.
 
 **Browse and share projects.** After importing a zip file, choose **Browse files** in the preview menu to explore the project, read the source code, or export individual files. On the same Wi-Fi network, you can share a demo or an entire folder with another iPhone or iPad by QR code.
 
-**Present offline.** Import the page and its assets together to give a demo even with your computer turned off. Features that rely on a server, such as signing in or looking up live data, still need a network connection.
+**Preview Three.js and Unity Web demos.** Preview Three.js scenes in full screen or try a Unity Web demo built for mobile browsers. See how smoothly it runs and how it responds to touch. Fullsee supports WebGL and can also use WebGPU when the device and page support it.
 
 **Use native features.** On iOS and iPadOS 16 or later, local demos can call 25 native features through official and community plugins for **Capacitor 9.2.1**. Use JavaScript to save images to Photos, scan documents, read text aloud, and more. See the [plugin list and JavaScript examples](./fullsee-capacitor.md).
 
