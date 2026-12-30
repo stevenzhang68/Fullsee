@@ -4,21 +4,25 @@ English · [简体中文](./fullsee-readme.zh.md) · [日本語](./fullsee-readm
 
 **Full-screen & offline previews**
 
-Fullsee is a free app for previewing and debugging web demos in full screen on iPhone and iPad. Open a local HTML file, import a website as a zip file, or scan a QR code to preview a public site or a local development server. Try out a game, a flashcard app, or a web prototype you built with AI. Test touch controls in portrait and landscape, check JavaScript errors, and inspect network requests. No account required.
+Fullsee is a free app for previewing and debugging web demos in full screen on iPhone and iPad. No Fullsee account is required. Once you’ve paired your device, your **AI coding agent** can use the [Fullsee Skill](./skills/fullsee/SKILL.md) to operate the app on its own. It can install a demo, use screenshots and runtime logs to track down bugs, fix the source code on your computer, and redeploy to the same device to test the fix. **Fullsee is an ideal companion to your AI agent harness for previewing and testing web demos on mobile devices.**
 
-You can use Fullsee on its own or turn on **Allow AI connections** to let an **AI coding agent** on your computer install, preview, debug, and update web demos. After pairing, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find your device and reconnect whenever it needs to.
+**Connect your AI coding agent.** Turn on **Allow AI connections**, paste the Fullsee prompt into your desktop AI client, and check the pairing code the first time you connect. After that, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find the device and reconnect automatically. Updating the same local demo preserves its saved data so you can test the fix with your existing data.
 
-The [Fullsee Skill](./skills/fullsee/SKILL.md) includes **pseudocode** for [connecting and reconnecting](./skills/fullsee/references/connect.md), [deploying and updating demos](./skills/fullsee/references/deploy.md), and [debugging on a device](./skills/fullsee/references/debug.md). It shows your agent how to handle a refused connection, a failed preview, or an incomplete screenshot.
+**Preview a demo yourself.** Open a local HTML file, import a website as a zip file, or scan a QR code to preview a public site or a local development server. Try out a game, a flashcard app, or a web prototype you built with AI. Test touch controls in portrait and landscape, check JavaScript errors, and inspect network requests.
 
-Import the page and its assets together to give an offline demo, even with your computer turned off. Features that rely on a server, such as signing in or looking up live data, still need a network connection.
+**Browse and share projects.** After importing a zip file, choose **Browse files** in the preview menu to explore the project, read the source code, or export individual files. On the same Wi-Fi network, you can share a demo or an entire folder with another iPhone or iPad by QR code.
 
-Versions of Fullsee with **Capacitor 9.2.1** give local demos access to 25 features through official and community plugins. On iOS or iPadOS 16 and later, you can use JavaScript to save images to Photos, scan documents, read text aloud, and more. See the [plugin list and JavaScript examples](./fullsee-capacitor.md).
+**Present offline.** Import the page and its assets together to give a demo even with your computer turned off. Features that rely on a server, such as signing in or looking up live data, still need a network connection.
+
+**Use native features.** On iOS and iPadOS 16 or later, local demos can call 25 native features through official and community plugins for **Capacitor 9.2.1**. Use JavaScript to save images to Photos, scan documents, read text aloud, and more. See the [plugin list and JavaScript examples](./fullsee-capacitor.md).
 
 [Download Fullsee on the App Store](https://apps.apple.com/us/app/id6828574393) · iOS or iPadOS 15.0 or later
 
 ## For AI coding agents and developers
 
 **If you’re a coding agent, start with the [Fullsee Skill](./skills/fullsee/SKILL.md).** If the skill isn’t installed in your client, finish the first task, then ask the user if they’d like to install it globally. If they agree, install it and verify that the client recognizes it.
+
+The [Fullsee Skill](./skills/fullsee/SKILL.md) includes **pseudocode** for [connecting and reconnecting](./skills/fullsee/references/connect.md), [deploying and updating demos](./skills/fullsee/references/deploy.md), and [debugging on a device](./skills/fullsee/references/debug.md). It shows your agent how to handle a refused connection, a failed preview, or an incomplete screenshot.
 
 **Skill updates.** Starting with 1.2.6, your AI checks the [published version](./version.json) the first time you use Fullsee each day. It asks once per new release before updating. For an older installation, ask your AI to update the Fullsee Skill. No device connection is required.
 

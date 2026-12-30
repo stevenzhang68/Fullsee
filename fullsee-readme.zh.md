@@ -4,21 +4,25 @@
 
 **全屏预览与离线演示**
 
-Fullsee 是一款适用于 iPhone 和 iPad 的 Web Demo 全屏预览与调试工具。你可以打开本地 HTML 文件、导入前端 zip 网页包，也可以扫码预览公网网址或局域网里的开发页面。用 AI 做的网页游戏、背单词工具或 H5 原型，都能放到真机上测试触摸交互和横竖屏布局，查看 JavaScript 报错和网络请求。Fullsee 免费使用，无需注册账号。
+Fullsee 是一款适用于 iPhone 和 iPad 的 WebDemo 全屏预览与调试工具，免费使用，无需注册 Fullsee 账号。首次配对后，你的 **Coding AI** 可以通过 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 自主操作 Fullsee App，在真机上安装和调试 Demo。AI 能结合页面截图和运行日志发现并定位 Bug，直接修改电脑上的项目源码，再把修复后的 Demo 部署到同一台设备上复测。**Fullsee 是 WebDemo 在手机端预览测试的 Harness 生态的完美搭配。**
 
-你可以在设备上手动使用 Fullsee，也可以开启「允许 AI 连接」，让电脑上的 **AI Coding Agent** 自动安装、预览、调试和更新 Web Demo。首次配对后，保持开关开启，使用时让 Fullsee 留在前台，AI 就能按需发现并连接设备。
+**连接电脑上的 AI**　开启「允许 AI 连接」，把 Fullsee 里的提示词发给你的 AI Coding Agent，首次连接时核对匹配码。配对后，保持开关开启，使用时让 Fullsee 留在前台，AI 就能自动找到设备并连接。更新同一个本地 Demo 时，Fullsee 会保留原有网页存档，方便用之前的数据复测。
 
-[Fullsee Skill](./skills/fullsee/SKILL.zh.md) 提供三份**英文伪代码**，供 AI 按需参考，分别涵盖[设备连接与重连](./skills/fullsee/references/connect.md)、[项目部署与更新](./skills/fullsee/references/deploy.md)和[真机调试与验证](./skills/fullsee/references/debug.md)。其中也写明了遇到连接被拒、预览失败或截图不完整时该怎么处理。
+**在手机上直接预览**　打开本地 HTML 文件、导入前端 zip 网页包，或扫码预览公网网址和局域网开发页面。用 AI 做的网页游戏、背单词工具或 H5 原型，都能在真机上测试触摸交互和横竖屏布局，查看 JavaScript 报错和网络请求。
 
-把网页和所需资源一起导入 Fullsee 后，即使电脑关机，也能在手机上离线演示。登录、在线查询等依赖服务器的功能仍需联网。
+**查看文件与分享项目**　导入 zip 后，在预览菜单里点「查看文件」，就能浏览项目目录、查看源码或单独导出文件。同一 Wi-Fi 下，iPhone 和 iPad 之间可以扫码分享单个 Demo 或整个文件夹。
 
-在内置 **Capacitor 9.2.1** 的 Fullsee 版本中，本地 Demo 可以通过 JavaScript 使用官方和社区插件提供的 25 项能力，包括保存图片到相册、扫描文档和朗读文字。这些功能需要 iOS / iPadOS 16 及以上。查看[插件清单与 JavaScript 示例](./fullsee-capacitor.zh.md)。
+**离线演示**　把网页和所需资源一起导入后，即使电脑关机，也能在手机上演示。登录、在线查询等依赖服务器的功能仍需联网。
+
+**调用原生功能**　从 iOS 和 iPadOS 16 起，本地 Demo 可以通过 JavaScript 调用 Fullsee 内置的 **Capacitor 9.2.1** 官方和社区插件，使用保存图片到相册、扫描文档、朗读文字等 25 项能力。查看[插件清单与 JavaScript 示例](./fullsee-capacitor.zh.md)。
 
 [在 App Store 下载 Fullsee](https://apps.apple.com/cn/app/id6828574393) · iOS / iPadOS 15.0 及以上
 
 ## 给 AI Coding Agent 和开发者
 
 **如果你是 Coding Agent，请先读 [Fullsee Skill](./skills/fullsee/SKILL.zh.md)。** 如果当前客户端尚未安装这份 Skill，请在首次使用后主动询问用户是否需要全局安装。用户同意后，帮他安装并确认客户端已识别。
+
+[Fullsee Skill](./skills/fullsee/SKILL.zh.md) 提供三份**英文伪代码**，供 AI 按需参考，分别涵盖[设备连接与重连](./skills/fullsee/references/connect.md)、[项目部署与更新](./skills/fullsee/references/deploy.md)和[真机调试与验证](./skills/fullsee/references/debug.md)。其中也写明了遇到连接被拒、预览失败或截图不完整时该怎么处理。
 
 **更新 Skill**　从 1.2.6 起，AI 会在你每天第一次使用 Fullsee Skill 时查看[公开版本](./version.json)，每个新版只提醒一次，确认后再更新。旧版用户可以直接告诉 AI「帮我更新 Fullsee Skill」。检查和更新都无需连接手机。
 
