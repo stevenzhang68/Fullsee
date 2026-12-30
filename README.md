@@ -4,7 +4,7 @@ English · [简体中文](./fullsee-readme.zh.md) · [日本語](./fullsee-readm
 
 **Full-screen & offline previews**
 
-Fullsee is a tool for previewing and debugging web demos in full screen. Whether you built your demo with an AI coding assistant or wrote the code yourself, you can check the layout, try the touch controls, and see how it feels in portrait and landscape on your phone. Fullsee is free to use, with no account required. **Fullsee pairs perfectly with an AI agent harness for previewing and testing web demos on mobile devices. You can use the app independently, and so can your AI agent.**
+Fullsee is a tool for previewing and debugging web demos in full screen. Whether you built your demo with an AI coding assistant or wrote the code yourself, you can check the layout, try the touch controls, and see how it feels in portrait and landscape on your phone. Fullsee is free to use, with no account required. **For previewing and testing web demos on mobile, Fullsee pairs perfectly with an AI agent harness. You and your AI agent can each use Fullsee independently.**
 
 You can preview and debug a web page yourself on an iPhone or iPad, or let your **AI coding agent** operate the app through the [Fullsee Skill](./skills/fullsee/SKILL.md). Your agent can install and debug the demo on your device, fix bugs in the source code on your computer, then deploy the updated demo to the same device to verify the fix.
 
