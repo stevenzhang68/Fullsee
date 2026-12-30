@@ -4,7 +4,7 @@
 
 **全屏预览与离线演示**
 
-Fullsee 是一款适用于 iPhone 和 iPad 的 WebDemo 全屏预览与调试工具，免费使用，无需注册 Fullsee 账号。首次配对后，你的 **Coding AI** 可以通过 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 自主操作 Fullsee App，在真机上安装和调试 Demo。AI 能结合页面截图和运行日志发现并定位 Bug，直接修改电脑上的项目源码，再把修复后的 Demo 部署到同一台设备上复测。**Fullsee 是 WebDemo 在手机端预览测试的 Harness 生态的完美搭配。**
+Fullsee 是一款适用于 iPhone 和 iPad 的 Web Demo 全屏预览与调试工具，免费使用，无需注册 Fullsee 账号。无论是自己写的网页，还是 AI 生成的作品，你都可以直接在真机上预览和调试。首次配对后，你的 **Coding AI** 也能通过 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 自主操作 Fullsee App，安装和调试 Demo。AI 可以结合截图和运行日志发现并定位 Bug，修改电脑上的项目源码，再把修复后的 Demo 部署到原设备上复测。**Fullsee 是 WebDemo 在手机端预览测试的 Harness 生态的完美搭配。**
 
 **连接电脑上的 AI**　开启「允许 AI 连接」，把 Fullsee 里的提示词发给你的 AI Coding Agent，首次连接时核对匹配码。配对后，保持开关开启，使用时让 Fullsee 留在前台，AI 就能自动找到设备并连接。更新同一个本地 Demo 时，Fullsee 会保留原有网页存档，方便用之前的数据复测。
 

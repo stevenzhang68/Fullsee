@@ -4,7 +4,7 @@ English · [简体中文](./fullsee-readme.zh.md) · [日本語](./fullsee-readm
 
 **Full-screen & offline previews**
 
-Fullsee is a free app for previewing and debugging web demos in full screen on iPhone and iPad. No Fullsee account is required. Once you’ve paired your device, your **AI coding agent** can use the [Fullsee Skill](./skills/fullsee/SKILL.md) to operate the app on its own. It can install a demo, use screenshots and runtime logs to track down bugs, fix the source code on your computer, and redeploy to the same device to test the fix. **Fullsee is an ideal companion to your AI agent harness for previewing and testing web demos on mobile devices.**
+Fullsee is a free app for previewing and debugging web demos in full screen on iPhone and iPad. No account required. Whether you wrote the code yourself or built the demo with AI, you can test it directly on your device. After pairing, your **AI coding agent** can use the [Fullsee Skill](./skills/fullsee/SKILL.md) to operate the app on its own. It can install a demo, use screenshots and runtime logs to track down bugs, fix the source code on your computer, and redeploy to the same device to verify the fix. **Fullsee is an ideal companion to your AI agent harness for previewing and testing web demos on mobile devices.**
 
 **Connect your AI coding agent.** Turn on **Allow AI connections**, paste the Fullsee prompt into your desktop AI client, and check the pairing code the first time you connect. After that, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find the device and reconnect automatically. Updating the same local demo preserves its saved data so you can test the fix with your existing data.
 
