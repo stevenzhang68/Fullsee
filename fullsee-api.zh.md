@@ -12,6 +12,10 @@ Fullsee API 让电脑上的 Coding Agent 或开发者通过 HTTPS 把 HTML 文�
 
 **示例约定**　`P`、`R`、`T`、`S` 分别替换为实际的 `projectId`、`revision`、`taskId`、`sessionId`。查询值按 UTF-8 做百分号编码。POST 按正文实际字节数填写 `Content-Length`。除文件上传外，发送 `application/json`，上限 64 KiB，打开项目和预览网址各 32 KiB。请求失败时先读 `error` 和 `message`。
 
+**Agent 操作次数**　手动使用 App 全免费。每台设备有 100 次免费 Agent 操作额度，所有配对电脑共用。VIP5 及以上不限次数。配对、重连、查询状态、读取日志和订阅事件不计次。部署、打开项目或预览网址在新任务受理时计一次，部署后自动打开不重复计次。调试操作按成功次数计算。
+
+收到 `402 agent_quota_exhausted` 时，停止重试，告诉用户仍可免费手动操作，也可以在「设置」中查看 VIP5 权益。
+
 ## 01 · 设备发现与身份确认
 
 | 请求 | 用途 | 输入参数 | 返回值与判断 |
