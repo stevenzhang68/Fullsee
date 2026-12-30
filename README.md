@@ -8,7 +8,7 @@ Fullsee is a tool for previewing and debugging web demos in full screen. Whether
 
 You can preview and debug a web page yourself on an iPhone or iPad, or let your **AI coding agent** operate the app through the [Fullsee Skill](./skills/fullsee/SKILL.md). Your agent can install and debug the demo on your device, fix bugs in the source code on your computer, then deploy the updated demo to the same device to verify the fix.
 
-**All features are free when you use the app yourself.** VIP5 unlocks unlimited AI agent actions. Each device includes 100 free AI agent actions.
+**All features are free when you use the app yourself.** Each device includes 100 free AI agent actions. VIP5 and above include unlimited agent actions for life.
 
 **Connect your AI coding agent.** Turn on **Allow AI connections**. On your computer, type the sentence shown in Fullsee into your AI chat. Check the pairing code the first time you connect. After that, leave the switch on and keep Fullsee in the foreground while you work. Your agent can find the device and reconnect automatically. Updating the same local demo preserves its saved data so you can test the fix with your existing data.
 
