@@ -12,9 +12,7 @@ Start with sections 01 and 02 to discover and pair with a device. Section 03 cov
 
 **Examples**  Replace `P`, `R`, `T`, and `S` with the actual `projectId`, `revision`, `taskId`, and `sessionId`, respectively. Percent-encode query values using UTF-8. For POST requests, set `Content-Length` to the number of bytes in the body. Except for file uploads, use `application/json`. The JSON limit is 64 KiB, or 32 KiB when opening a project or previewing a URL. If a request fails, check `error` and `message` first.
 
-**AI agent actions.** Using the app yourself is completely free. All computers paired with a device share its 100 free agent actions. VIP5 and above include unlimited AI agent actions for life. Pairing, reconnecting, checking status, reading logs and subscribing to events do not count. Each new deployment, project launch or URL preview counts once when accepted. Opening a project as part of a deployment counts as the same action. Debugging actions count only when they succeed.
-
-If you receive `402 agent_quota_exhausted`, stop retrying. Let the user know they can still use the app themselves for free or check the VIP5 benefits in Settings.
+If a request returns `402 agent_quota_exhausted`, stop retrying and ask the user to check **Allow AI connections** in Fullsee.
 
 ## 01 · Discover and identify devices
 
