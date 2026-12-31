@@ -6,7 +6,7 @@
 
 Fullsee 是一款 WebDemo 全屏预览与调试工具。无论是 AI 编程助手生成的代码，还是你亲手写的 WebApp/WebGame Demo 代码，都能在手机上运行，方便你检查布局、触摸交互和横竖屏体验。手动使用 App 全免费，无需注册 Fullsee 账号。**在手机上预览和测试 Web Demo 时，Fullsee 是 Harness 生态的完美搭档，也是一款人和 Agent 都能独立使用的 App。**
 
-你可以自己在 iPhone 或 iPad 上预览和调试网页，也可以通过 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 让你的 **Coding AI** 自主操作 Fullsee App。AI 可以在真机上安装和调试 Demo，发现 Bug 后直接修改电脑上的项目源码，再把修复后的 Demo 送回真机复测。
+你可以自己在 iPhone 或 iPad 上预览和调试网页，也可以通过 [Fullsee Skill](./skills/fullsee/SKILL.zh.md) 让电脑上的 AI 客户端连接 Fullsee App，自动安装 Demo、发现并修复 Bug，再自动更新并在真机上复测。
 
 无论是大人还是孩子，无论有无编程基础，都可以在 Fullsee 的帮助下，独立完成 Web Demo 的测试、调试与修改。
 
@@ -58,9 +58,9 @@ Codex、Claude Code、Gemini、DeepSeek、千问、豆包、Kimi、WorkBuddy 等
 
 ### **02 · AI 和 Fullsee 能自主协作到什么程度？**
 
-**从安装部署到真机调试，整个过程都可以交给 AI。** 当你让 AI 排查问题时，它可以自动连接 Fullsee，直接查看 Demo 在 iPhone 或 iPad 上的实际画面、页面元素和运行状态，实时获取日志、网络请求和报错信息。
+**从自动安装 Demo 到真机复测，都可以交给 AI。** 当你让 AI 排查问题时，电脑上的 AI 客户端可以通过 Fullsee Skill 连接 Fullsee App，直接查看 Demo 在 iPhone 或 iPad 上的实际画面、页面元素和运行状态，实时获取日志、网络请求和报错信息。
 
-结合这些调试信息和项目源码，AI 能更快地定位 Bug，修复问题并优化代码。它还可以把新版 Demo 重新部署到你的设备上，重复出错时的操作，验证修复效果。对于 AI 能自动复现的网页问题，全程无需你手动参与。
+AI 可以结合这些信息，在电脑上的项目源码中找到并修复 Bug。随后，它会自动更新同一个 Demo，在真机上重复出错时的操作，确认问题是否解决。对于 AI 能自动复现的网页问题，全程无需你手动参与。
 
 ---
 
@@ -91,7 +91,7 @@ Demo 自身的联网请求由网页代码决定。连接 AI 调试时，你授�
 ### **06 · 如何用 Fullsee 在真机上调试网页、定位 Bug？**
 
 - **手动调试**　打开预览菜单里的「页面调试台」（vConsole），查看页面元素、JavaScript 报错和网络请求。
-- **AI 调试**　保持预览页打开，告诉已连接的 AI 你遇到了什么问题。它可以结合真机画面、页面状态、运行日志和源码定位问题，修复后在原项目中验证。
+- **AI 调试**　保持预览页打开，告诉已连接的 AI 你遇到了什么问题。它可以结合真机画面、页面状态、运行日志和源码定位并修复 Bug，再自动更新同一个 Demo，在真机上复测。
 
 ---
 

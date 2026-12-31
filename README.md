@@ -6,7 +6,7 @@ English · [简体中文](./fullsee-readme.zh.md) · [日本語](./fullsee-readm
 
 Fullsee is a tool for previewing and debugging web demos in full screen. Whether you built your web app or web game demo with an AI coding assistant or wrote the code yourself, you can check the layout, try the touch controls, and see how it feels in portrait and landscape on your phone. Using the app yourself is free, and you don’t need a Fullsee account. **For previewing and testing web demos on mobile, Fullsee pairs perfectly with an AI agent harness. You and your AI agent can each use Fullsee independently.**
 
-You can preview and debug a web page yourself on an iPhone or iPad, or let your **AI coding agent** operate the app through the [Fullsee Skill](./skills/fullsee/SKILL.md). Your agent can install and debug the demo on your device, fix bugs in the source code on your computer, then deploy the updated demo to the same device to verify the fix.
+You can preview and debug web pages yourself on an iPhone or iPad. You can also use the [Fullsee Skill](./skills/fullsee/SKILL.md) to connect the AI client on your computer to the Fullsee app. Your AI assistant can automatically install your demo, find and fix bugs, then update the demo and retest it on your device.
 
 With Fullsee, adults and kids alike can test, debug, and modify web demos on their own, with or without coding experience.
 
@@ -58,9 +58,9 @@ You can use Codex, Claude Code, Gemini, DeepSeek, Qwen, Doubao, Kimi, WorkBuddy,
 
 ### **02 · How much can my AI assistant do on its own with Fullsee?**
 
-**Your assistant can handle everything from deployment to debugging on your device.** When you ask it to investigate a problem, it can connect to Fullsee, see how the demo looks on your iPhone or iPad, inspect page elements and runtime state, and follow logs, network requests, and errors in real time.
+**Your AI assistant can handle everything from installing your demo to retesting it on your device.** When you ask it to investigate a problem, the assistant on your computer can use the Fullsee Skill to connect to the Fullsee app. It can see how the demo looks on your iPhone or iPad, inspect page elements and runtime state, and follow logs, network requests, and errors in real time.
 
-Your assistant can compare those details with your source code to find bugs faster, improve the code, and redeploy the demo to the same device. It can then repeat the steps that triggered the bug to check the fix. If your assistant can reproduce the issue on its own, it can handle the whole process without your help.
+Your assistant can use this information to find and fix bugs in the source code on your computer. It can then automatically update the same demo on your device and repeat the steps that triggered the issue to check the fix. If your assistant can reproduce the issue on its own, you don’t need to step in.
 
 ---
 
@@ -91,7 +91,7 @@ Yes. Import the page along with all the assets it needs. Features that call a se
 ### **06 · How do I debug a web page on my iPhone or iPad?**
 
 - **On your device** — Open **Debug console** (vConsole) from the preview menu to inspect page elements, JavaScript errors, and network requests.
-- **With your AI assistant** — Keep the preview open and describe the problem. Your assistant can compare what’s on screen with the page state, logs, and source code, then fix the issue and test the change in the same project.
+- **With your AI assistant** — Keep the preview open and describe the problem. Your assistant can use what’s on screen, the page state, logs, and source code to find and fix the bug, then automatically update the same demo and retest it on your device.
 
 ---
 
